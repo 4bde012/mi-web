@@ -289,6 +289,10 @@ function respawnPlayer(p) {
     alive: true,
     yaw: 0,
     ammo: WEAPONS[p.weapon].ammo,
+    ammoByWeapon: {
+      ...(p.ammoByWeapon || {}),
+      [p.weapon]: WEAPONS[p.weapon].ammo
+    },
     lastShot: 0,
     lastMoveAt: Date.now()
   });
@@ -950,6 +954,8 @@ io.on("connection", socket => {
 
       target.weapon = weapon;
       target.ammo = WEAPONS[weapon].ammo;
+      target.ammoByWeapon ||= {};
+      target.ammoByWeapon[weapon] = target.ammo;
 
       io.to(target.id).emit("admin:weaponChanged", {
         weapon: target.weapon,
@@ -1082,8 +1088,9 @@ io.on("connection", socket => {
       return;
     }
 
+    p.ammoByWeapon ||= {};
     p.weapon = weapon;
-    p.ammo = WEAPONS[weapon].ammo;
+    p.ammo = p.ammoByWeapon[weapon] ?? WEAPONS[weapon].ammo;
 
     socket.emit("shotResult", {
       ok: true,
@@ -1129,6 +1136,8 @@ io.on("connection", socket => {
 
     p.lastShot = now;
     p.ammo--;
+    p.ammoByWeapon ||= {};
+    p.ammoByWeapon[p.weapon] = p.ammo;
 
     const shot = findHit(p, yaw, pitch, weapon.range || SHOT_RANGE);
 
@@ -1199,6 +1208,8 @@ io.on("connection", socket => {
     if (!p || !p.alive) return;
 
     p.ammo = WEAPONS[p.weapon].ammo;
+    p.ammoByWeapon ||= {};
+    p.ammoByWeapon[p.weapon] = p.ammo;
 
     socket.emit("shotResult", {
       ok: true,
