@@ -697,13 +697,13 @@ if(!window.THREE){
  }
 
  // ARENA NEÓN: suelo, perímetro y zonas de combate
- box(160,1,160,0,-.5,0,floorMat);
- box(160,12,1,0,6,-80,darkMat);
- box(160,12,1,0,6,80,darkMat);
- box(1,12,160,-80,6,0,darkMat);
- box(1,12,160,80,6,0,darkMat);
+ box(220,1,220,0,-.5,0,floorMat);
+ box(220,12,1,0,6,-110,darkMat);
+ box(220,12,1,0,6,110,darkMat);
+ box(1,12,220,-110,6,0,darkMat);
+ box(1,12,220,110,6,0,darkMat);
 
- const grid = new THREE.GridHelper(158,100,0x00dfff,0x1c3852);
+ const grid = new THREE.GridHelper(218,140,0x00dfff,0x1c3852);
  grid.position.y = .025;
 
  scene.add(grid);
@@ -715,13 +715,13 @@ if(!window.THREE){
   const m = new THREE.Mesh(new THREE.BoxGeometry(w,.035,d),mat);
   m.position.set(x,y,z); scene.add(m); return m;
  }
- groundLine(150,.18,0,-73,lineMat);
- groundLine(150,.18,0,73,lineMat);
- groundLine(.18,150,-73,0,pinkLineMat);
- groundLine(.18,150,73,0,pinkLineMat);
+ groundLine(210,.18,0,-103,lineMat);
+ groundLine(210,.18,0,103,lineMat);
+ groundLine(.18,210,-103,0,pinkLineMat);
+ groundLine(.18,210,103,0,pinkLineMat);
  // Carriles que conducen al centro
- for(const z of [-42,-21,21,42]) groundLine(118,.07,0,z,z===-21||z===21?pinkLineMat:lineMat,.04);
- for(const x of [-42,-21,21,42]) groundLine(.07,118,x,0,x===-21||x===21?pinkLineMat:lineMat,.04);
+ for(const z of [-72,-48,-24,24,48,72]) groundLine(180,.07,0,z,z===-21||z===21?pinkLineMat:lineMat,.04);
+ for(const x of [-72,-48,-24,24,48,72]) groundLine(.07,180,x,0,x===-21||x===21?pinkLineMat:lineMat,.04);
 
  // Gran plataforma central con anillos de luz
  box(28,.35,28,0,.08,0,darkMat);
@@ -867,6 +867,24 @@ if(!window.THREE){
   stripe.rotation.y=-a;
  }
 
+ // Nueva zona exterior: coberturas físicas y obstáculos sólidos.
+ // Las cajas tienen colisión tanto al caminar como al saltar a su altura.
+ const outerCoverMat=material(0x263e55,0x0b263d,.58,.34);
+ const outerGlowMat=material(0x00dfff,0x00aaff,.35,.2);
+ const addOuterCover=(x,z,w=11,d=3.8,h=2.8,accent=outerGlowMat)=>{
+  box(w,h,d,x,h/2,z,outerCoverMat);
+  registerObstacle(x,z,w+.45,d+.45,0,h+.12);
+  box(w+.12,.14,d+.12,x,h+.035,z,accent);
+  box(.14,h*.65,.14,x-w*.34,h*.38,z-d*.38,accent);
+  box(.14,h*.65,.14,x+w*.34,h*.38,z+d*.38,accent);
+ };
+ for(const side of [-1,1]){
+  addOuterCover(side*87,-48,12,3.8,2.8,side>0?pinkMat:cyanMat);
+  addOuterCover(side*87,48,12,3.8,2.8,side>0?cyanMat:pinkMat);
+  addOuterCover(-48,side*87,3.8,12,2.8,side>0?pinkMat:cyanMat);
+  addOuterCover(48,side*87,3.8,12,2.8,side>0?cyanMat:pinkMat);
+ }
+ // Límites de movimiento alineados con el nuevo perímetro de la arena.
  // Armas 3D de primera persona: siluetas y piezas distintas por categoría.
  const weaponGroup = new THREE.Group();
  camera.add(weaponGroup);
@@ -1661,9 +1679,9 @@ if(!window.THREE){
     return false;
    }
 
-   const tryX=THREE.MathUtils.clamp(oldX+moveX,-77,77);
+   const tryX=THREE.MathUtils.clamp(oldX+moveX,-107,107);
    if(!blockedAt(tryX,oldZ,oldX,oldZ)) player.x=tryX;
-   const tryZ=THREE.MathUtils.clamp(oldZ+moveZ,-77,77);
+   const tryZ=THREE.MathUtils.clamp(oldZ+moveZ,-107,107);
    if(!blockedAt(player.x,tryZ,player.x,oldZ)) player.z=tryZ;
 
    if(adminFlying && creatorVerified){
@@ -1685,8 +1703,8 @@ if(!window.THREE){
    if(player.y<=0){player.y=0;vy=0;grounded=true;}
    }
 
-   player.x = THREE.MathUtils.clamp(player.x,-77,77);
-   player.z = THREE.MathUtils.clamp(player.z,-77,77);
+   player.x = THREE.MathUtils.clamp(player.x,-107,107);
+   player.z = THREE.MathUtils.clamp(player.z,-107,107);
 
    // Realimentación de sprint y salto en la cámara: FOV dinámico y balanceo suave.
    const sprintFov=75+(sprinting&&moving?5:0);
