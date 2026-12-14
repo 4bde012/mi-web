@@ -178,6 +178,48 @@ button:focus-visible,input:focus-visible,select:focus-visible{
  .controlGuide b{font-size:9px}
 }
 
+
+/* LOBBY CINEMATICO ABDE: interfaz original con las skins existentes */
+#start{z-index:5;display:flex;align-items:stretch;justify-content:stretch;padding:0;background:linear-gradient(180deg,rgba(2,8,19,.32),rgba(2,8,19,.12) 48%,rgba(2,8,19,.72));backdrop-filter:saturate(1.15)}
+#lobby{width:100%;height:100%;display:flex;flex-direction:column;max-width:none;overflow:hidden;background:linear-gradient(180deg,rgba(3,10,22,.58),transparent 25%,rgba(3,10,22,.15) 70%,rgba(3,10,22,.65))}
+.lobbyTop{height:58px;flex-shrink:0;display:flex;align-items:center;gap:24px;padding:0 25px;background:linear-gradient(90deg,rgba(3,10,20,.94),rgba(5,20,37,.72));border-bottom:1px solid #8ceeff28;box-shadow:0 8px 30px #0004}
+.lobbyBrand{display:flex;align-items:center;gap:9px;font-weight:1000;letter-spacing:1.2px;font-size:15px;white-space:nowrap}.lobbyBrand b{color:#65efff}.brandMark{color:#ffe36b;font-size:24px;text-shadow:0 0 15px #ffd65a}
+.lobbyNav{display:flex;align-items:center;gap:7px;flex:1}.lobbyNav span{padding:10px 12px;color:#c5d6e5;font-size:10px;font-weight:900;letter-spacing:.8px;white-space:nowrap;border-radius:5px}.lobbyNav span.active{color:#08121b;background:#e9fbff;box-shadow:0 0 18px #65efff55}
+.lobbyProfile{display:flex;align-items:center;gap:13px;font-size:12px;font-weight:900}.profileDot{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:linear-gradient(135deg,#62eaff,#7563ff);color:#07121d;border:2px solid #ffffff99}
+.lobbyBody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(180px,23%) 1fr minmax(230px,27%);gap:10px;padding:22px 22px 8px}
+.lobbySide,.lobbyRight{display:flex;flex-direction:column;gap:13px;z-index:1}
+.lobbyPromo,.lobbyMode,.lobbySeason,.lobbySkinPanel,.lobbyWeaponPanel{border:1px solid #8ceeff35;background:linear-gradient(145deg,rgba(5,19,34,.88),rgba(7,13,28,.76));box-shadow:0 12px 30px #0004;backdrop-filter:blur(12px);border-radius:10px;padding:15px}
+.lobbyPromo{min-height:155px;background:linear-gradient(135deg,rgba(8,28,47,.88),rgba(10,12,34,.82)),radial-gradient(circle at 75% 20%,#2b8ab877,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;gap:7px}
+.lobbyPromo small,.lobbySeason small,.avatarCaption small{font-size:9px;letter-spacing:1.6px;color:#72eaff;font-weight:900}.lobbyPromo strong{font-size:clamp(22px,3vw,34px);line-height:.9;letter-spacing:1px;text-shadow:0 3px 15px #000}.lobbyPromo span{font-size:9px;color:#b5c8d8;letter-spacing:1px}
+.lobbyMode{margin-top:auto}.lobbyMode small,.lobbySkinPanel h3,.lobbyWeaponPanel h3{font-size:10px;letter-spacing:1.4px;color:#74eaff;margin:0 0 9px;font-weight:900}.lobbyMode h2{font-size:25px;margin:0 0 8px;color:white;letter-spacing:1px}.lobbyMode p,.lobbySeason p{font-size:11px;line-height:1.5;color:#b6c8d8}.lobbyOnline{font-size:9px;color:#9beacb;font-weight:900;letter-spacing:.8px;margin-top:16px}.lobbyOnline i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#56f0a6;box-shadow:0 0 9px #56f0a6;margin-right:6px}
+.lobbyShowcase{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}
+.showcaseGlow{position:absolute;width:min(55vw,480px);height:min(55vw,480px);border-radius:50%;background:radial-gradient(circle,#39cfff3d 0%,#1852a12a 42%,transparent 70%);filter:blur(9px)}
+.lobbyAvatar{--skin-glow:#00eaff;position:relative;width:170px;height:340px;z-index:1;filter:drop-shadow(0 0 16px var(--skin-glow));transform:scale(1.05);animation:avatarFloat 3.8s ease-in-out infinite}
+.avatarAura{position:absolute;bottom:2px;left:50%;width:180px;height:30px;transform:translateX(-50%);border-radius:50%;background:var(--skin-glow);filter:blur(18px);opacity:.5}
+.avatarHead{position:absolute;top:17px;left:62px;width:47px;height:56px;border-radius:45% 45% 38% 38%;background:linear-gradient(120deg,#e6b18d,#8c5a48);border:4px solid #253747;box-shadow:inset -8px -4px 0 #0002}
+.avatarHead:before{content:"";position:absolute;left:-4px;top:-7px;width:48px;height:22px;border-radius:60% 55% 20% 20%;background:#172a38;box-shadow:0 4px 0 var(--skin-glow)}
+.avatarTorso{position:absolute;top:73px;left:38px;width:96px;height:122px;border-radius:25px 25px 15px 15px;background:linear-gradient(100deg,#26394b,var(--skin-glow) 48%,#17283a 90%);border:4px solid #263d50;box-shadow:inset 0 0 22px #ffffff22}
+.avatarTorso:after{content:"";position:absolute;left:34px;top:12px;width:22px;height:88px;border-radius:8px;background:#d7e6ec33;border:1px solid #ffffff44}
+.avatarArm{position:absolute;top:82px;width:30px;height:115px;border-radius:17px;background:linear-gradient(90deg,#26394b,var(--skin-glow),#243447);border:3px solid #263d50}
+.avatarArm.left{left:15px;transform:rotate(13deg)}.avatarArm.right{right:13px;transform:rotate(-13deg)}
+.avatarLeg{position:absolute;top:185px;width:39px;height:135px;border-radius:12px 12px 9px 9px;background:linear-gradient(90deg,#1d2c3d,var(--skin-glow),#1a2939);border:4px solid #26394b}
+.avatarLeg.left{left:42px;transform:rotate(2deg)}.avatarLeg.right{right:40px;transform:rotate(-2deg)}
+.avatarCaption{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 18px;white-space:nowrap;border:1px solid #7beaff44;border-radius:9px;background:#061523c9;backdrop-filter:blur(10px);box-shadow:0 5px 25px #0006;z-index:2}
+.avatarCaption strong{font-size:14px;letter-spacing:1px}.avatarCaption span{font-size:9px;color:var(--skin-glow);letter-spacing:1px}
+.lobbyPlatforms{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px}.lobbyPlatforms i{width:clamp(65px,9vw,115px);height:22px;border-radius:50%;border:2px solid #6befff99;background:radial-gradient(ellipse,#49e9ff55,#07172788 68%);box-shadow:0 0 18px #00dfff55}
+.lobbySeason{padding:14px}.lobbySeason strong{display:block;font-size:22px;line-height:1.03;margin-top:10px;letter-spacing:.8px}.lobbySeason p{margin:8px 0 0}
+.lobbySkinPanel,.lobbyWeaponPanel{padding:12px}.lobbySkinPanel .choices,.lobbyWeaponPanel .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
+.lobbySkinPanel .choice,.lobbyWeaponPanel .choice{min-height:70px;padding:8px 4px;border-radius:7px}.lobbySkinPanel .swatch,.lobbyWeaponPanel .swatch{width:23px;height:23px;margin-bottom:5px}.lobbySkinPanel .choice b,.lobbyWeaponPanel .choice b{font-size:9px}.lobbySkinPanel .choice .small,.lobbyWeaponPanel .choice .small{font-size:8px;margin:3px 0 0}
+.lobbyBottom{flex-shrink:0;display:grid;grid-template-columns:minmax(180px,23%) 1fr;gap:20px;align-items:center;padding:10px 22px 16px;background:linear-gradient(0deg,rgba(2,8,19,.95),rgba(3,12,24,.7));border-top:1px solid #8ceeff25}
+.lobbyPlayer{display:grid;grid-template-columns:1fr;gap:4px}.lobbyPlayer label{font-size:9px;color:#79eaff;font-weight:900;letter-spacing:1px}.lobbyPlayer input{margin:0;padding:8px 10px;font-size:11px;background:#061321dd}.lobbyPlayer small{font-size:8px;color:#9db5c8}
+.lobbyActions{display:flex;align-items:center;gap:14px;min-width:0}.lobbyActions #message{flex:1;text-align:left;font-size:11px;min-width:0}.lobbyActions #play{width:auto;min-width:180px;margin:0;padding:16px 27px;background:linear-gradient(100deg,#c7ff39,#f2ff58);color:#101800;font-size:17px;letter-spacing:1.8px;border-radius:8px;box-shadow:0 7px 25px #c9ff3744}.lobbyActions #play:hover{filter:brightness(1.1);box-shadow:0 0 28px #d5ff3e77}
+.lobbyActions .controlGuide{margin:0;padding:0;border:0;background:none;justify-content:flex-end;gap:5px}.lobbyActions .controlGuide span{font-size:8px;padding:5px 6px;background:#ffffff0b}
+@keyframes avatarFloat{0%,100%{transform:translateY(0) scale(1.05)}50%{transform:translateY(-9px) scale(1.05)}}
+@media(max-width:850px){.lobbyTop{gap:10px;padding:0 12px}.lobbyNav{gap:0}.lobbyNav span{padding:9px 7px;font-size:8px}.lobbyBody{grid-template-columns:155px 1fr 205px;padding:12px 10px 4px;gap:6px}.lobbyAvatar{transform:scale(.85)}.lobbyActions .controlGuide{display:none}}
+@media(max-width:620px){.lobbyTop{height:48px;padding:0 8px}.lobbyBrand{font-size:11px}.lobbyNav span:not(.active){display:none}.lobbyProfile{font-size:10px}.lobbyBody{grid-template-columns:1fr 145px;padding:8px 7px 3px}.lobbySide{display:none}.lobbyShowcase{grid-column:1;grid-row:1}.lobbyRight{grid-column:2;grid-row:1;gap:6px}.lobbySeason{padding:8px}.lobbySeason strong{font-size:15px}.lobbySeason p{font-size:9px}.lobbySkinPanel,.lobbyWeaponPanel{padding:7px}.lobbySkinPanel h3,.lobbyWeaponPanel h3{font-size:8px;margin-bottom:6px}.lobbySkinPanel .choices,.lobbyWeaponPanel .choices{gap:4px}.lobbySkinPanel .choice,.lobbyWeaponPanel .choice{min-height:57px;padding:5px 2px}.lobbySkinPanel .choice b,.lobbyWeaponPanel .choice b{font-size:7px}.lobbySkinPanel .choice .small,.lobbyWeaponPanel .choice .small{display:none}.lobbySkinPanel .swatch,.lobbyWeaponPanel .swatch{width:17px;height:17px}.lobbyAvatar{transform:scale(.68)}.avatarCaption{bottom:4px;padding:6px 10px}.avatarCaption strong{font-size:10px}.lobbyPlatforms{bottom:1%}.lobbyPlatforms i{width:40px;height:12px}.lobbyBottom{grid-template-columns:125px 1fr;gap:8px;padding:7px}.lobbyPlayer input{padding:6px;font-size:9px}.lobbyPlayer small{display:none}.lobbyActions{gap:6px;flex-direction:column;align-items:stretch}.lobbyActions #message{font-size:9px;min-height:12px;margin:0}.lobbyActions #play{min-width:0;width:100%;padding:12px 6px;font-size:13px}.lobbyActions .controlGuide{display:none}}
+@media(max-height:560px){.lobbyTop{height:42px}.lobbyBody{padding-top:5px}.lobbyPromo{min-height:90px}.lobbyMode{padding:9px}.lobbyAvatar{transform:scale(.78)}.lobbyBottom{padding-top:5px;padding-bottom:7px}.lobbySkinPanel .choice,.lobbyWeaponPanel .choice{min-height:55px}}
+@media(prefers-reduced-motion:reduce){.lobbyAvatar{animation:none}}
+
 </style>
 </head>
 <body>
@@ -249,20 +291,33 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 </div>
 
 <div id="start">
- <div id="card">
-  <h1>LEGENDS OF ABDE</h1>
-  <p class="small">MULTIPLAYER FUTURISTA · ARENA 3D</p>
-  <div class="controlGuide" aria-label="Controles del juego"><strong>CONTROLES</strong><span><b>W A S D</b> Mover</span><span><b>RATÓN</b> Apuntar</span><span><b>CLIC</b> Disparar</span><span><b>SHIFT</b> Correr</span><span><b>ESPACIO</b> Saltar</span><span><b>R</b> Recargar</span><span><b>1 · 2 · 3</b> Cambiar arma</span></div>
-  <h2>ELIGE TU ARMADURA</h2>
-  <div class="choices" id="skinChoices"></div>
-  <h2>ELIGE TU ARMA</h2>
-  <div class="choices" id="weaponChoices"></div>
-  <h2>ACCESO DEL CREADOR</h2>
-  <input id="playerName" maxlength="16" placeholder="Tu nombre de jugador" value="Jugador">
-  <input id="creatorKey" type="password" autocomplete="off" placeholder="Clave privada del creador (opcional)">
-  <p class="small">La clave se valida en el servidor. No la publiques.</p>
-  <p id="message">Preparando el juego...</p>
-  <button id="play" disabled>PREPARANDO...</button>
+ <div id="lobby">
+  <header class="lobbyTop">
+   <div class="lobbyBrand"><span class="brandMark">✦</span><span>LEGENDS <b>OF ABDE</b></span></div>
+   <nav class="lobbyNav" aria-label="Menú principal"><span class="active">JUGAR</span><span>TAQUILLA</span><span>TIENDA</span><span>PASE</span><span>CLASIFICACIÓN</span></nav>
+   <div class="lobbyProfile"><span>◈ 0</span><span class="profileDot">A</span></div>
+  </header>
+  <div class="lobbyBody">
+   <aside class="lobbySide">
+    <div class="lobbyPromo"><small>DESTACADO</small><strong>ABDE<br>ARENA</strong><span>UNA NUEVA TEMPORADA</span></div>
+    <div class="lobbyMode"><small>MODO DE JUEGO</small><h2>ARENA 3D</h2><p>Entra con tu skin favorita y juega con otros usuarios.</p><div class="lobbyOnline"><i></i> SERVIDOR MULTIJUGADOR</div></div>
+   </aside>
+   <main class="lobbyShowcase">
+    <div class="showcaseGlow"></div>
+    <div class="lobbyAvatar" id="lobbyAvatar" aria-label="Vista previa de tu skin"><div class="avatarAura"></div><div class="avatarHead"></div><div class="avatarTorso"></div><div class="avatarArm left"></div><div class="avatarArm right"></div><div class="avatarLeg left"></div><div class="avatarLeg right"></div></div>
+    <div class="avatarCaption"><small>SKIN EQUIPADA</small><strong id="lobbySkinName">CYBER NEXUS</strong><span id="lobbySkinColor">◆ NEON EDITION</span></div>
+    <div class="lobbyPlatforms"><i></i><i></i><i></i></div>
+   </main>
+   <aside class="lobbyRight">
+    <div class="lobbySeason"><small>LEGENDS · TEMPORADA 01</small><strong>ELIGE TU<br>LEYENDA</strong><p>Tu estilo. Tu arena.</p></div>
+    <div class="lobbySkinPanel"><h3>TUS SKINS</h3><div id="skinChoices" class="choices"></div></div>
+    <div class="lobbyWeaponPanel"><h3>EQUIPAMIENTO</h3><div id="weaponChoices" class="choices"></div></div>
+   </aside>
+  </div>
+  <footer class="lobbyBottom">
+   <div class="lobbyPlayer"><label for="playerName">NOMBRE DE JUGADOR</label><input id="playerName" maxlength="16" placeholder="Tu nombre" value="Jugador"><input id="creatorKey" type="password" autocomplete="off" placeholder="Clave privada del creador (opcional)"><small>La clave se valida en el servidor. No la publiques.</small></div>
+   <div class="lobbyActions"><p id="message">Preparando el juego...</p><button id="play" disabled>PREPARANDO...</button><div class="controlGuide" aria-label="Controles del juego"><span><b>WASD</b> Mover</span><span><b>RATÓN</b> Mirar</span><span><b>CLIC</b> Acción</span><span><b>SHIFT</b> Correr</span><span><b>ESPACIO</b> Saltar</span></div></div>
+  </footer>
  </div>
 </div>
 
@@ -351,6 +406,9 @@ function makeChoices(){
 }
 
 function updateLabels(){
+ const skin=SKINS[selectedSkin];
+ const avatar=$("lobbyAvatar");
+ if(avatar){avatar.style.setProperty("--skin-glow","#"+skin.color.toString(16).padStart(6,"0"));$("lobbySkinName").textContent=skin.name;$("lobbySkinColor").textContent="◆ "+(skin.name==="CYBER NEXUS"?"NEON EDITION":skin.name+" EDITION");}
  $("skinName").textContent = SKINS[selectedSkin].name;
  $("weaponName").textContent = WEAPONS[selectedWeapon].name;
  document.querySelectorAll(".weaponSlot").forEach(slot=>{
