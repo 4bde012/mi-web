@@ -291,16 +291,21 @@ function getTarget(socket, data) {
 }
 
 function randomPosition() {
-  for (let i = 0; i < 150; i++) {
-    const x = Math.random() * 270 - 135;
-    const z = Math.random() * 270 - 135;
-
-    if (Math.hypot(x, z) > 14) {
+  // Apariciones cerca del centro para entrar rápido en la partida.
+  // Se evita la plataforma central y las cuatro plataformas diagonales.
+  for (let i = 0; i < 250; i++) {
+    const x = Math.random() * 64 - 32;
+    const z = Math.random() * 64 - 32;
+    const radius = Math.hypot(x, z);
+    const onCornerPlatform = Math.abs(x) > 27 && Math.abs(x) < 43 &&
+      Math.abs(z) > 27 && Math.abs(z) < 43;
+    const onSidePlatform = Math.abs(x) > 29 && Math.abs(x) < 43 &&
+      Math.abs(z) < 7;
+    if (radius > 17 && radius < 34 && !onCornerPlatform && !onSidePlatform) {
       return { x, y: 0, z };
     }
   }
-
-  return { x: 0, y: 0, z: 20 };
+  return { x: 0, y: 0, z: 22 };
 }
 
 function respawnPlayer(p) {
