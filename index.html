@@ -347,6 +347,43 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 @media(max-width:620px){#lobby:after{inset:48px 0 0;opacity:.25}.lobbyShowcase:before{width:55vw;height:55vw}.lobbyAvatar{animation:avatarEntrance .9s .15s both,avatarFloat 4s 1.1s ease-in-out infinite}.lobbyBottom{animation-delay:.08s}}
 @media(prefers-reduced-motion:reduce){#lobby:before,#lobby:after,.lobbyTop,.lobbyBrand .brandMark,.lobbyNav button,.lobbySide .lobbyPromo,.lobbySide .lobbyMode,.lobbyRight .lobbySeason,.lobbyRight .lobbySkinPanel,.lobbyRight .lobbyWeaponPanel,.lobbyShowcase:before,.showcaseGlow,.lobbyAvatar,.avatarCaption,.lobbyPlatforms i,.lobbyBottom,.lobbyActions #play,.lobbyPromo strong{animation:none!important;transition:none!important}}
 
+
+/* REFINAMIENTO EXTRA: jerarquia, profundidad y microinteracciones */
+#lobby{--ui-cyan:#77edff;--ui-gold:#ffe28a}
+#lobby:after{mix-blend-mode:screen}
+.lobbyBrand{letter-spacing:1.6px;text-shadow:0 2px 18px #65eaff33}
+.lobbyBrand b{color:#eafaff}
+.lobbyNav{scrollbar-width:none}
+.lobbyNav::-webkit-scrollbar{display:none}
+.lobbyNav button{flex:0 0 auto;min-height:34px}
+.lobbyProfile{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.lobbyProfile .profileDot{display:grid;place-items:center;width:29px;height:29px;border:1px solid #8ceeff88;border-radius:50%;background:linear-gradient(145deg,#24536b,#101c31);box-shadow:0 0 16px #00dfff22}
+.lobbyBody{position:relative}
+.lobbySide,.lobbyRight{align-content:center}
+.lobbyPromo,.lobbyMode,.lobbySeason,.lobbySkinPanel,.lobbyWeaponPanel{border-radius:11px;box-shadow:0 12px 30px #0003,inset 0 1px #ffffff0b}
+.lobbyPromo{min-height:145px}
+.lobbyPromo small,.lobbySeason small{letter-spacing:1.8px}
+.lobbyMode{transition:transform .22s,border-color .22s,box-shadow .22s}
+.lobbyMode:hover,.lobbyPromo:hover,.lobbySeason:hover{transform:translateY(-2px);border-color:#75eaff77;box-shadow:0 15px 34px #0005,0 0 18px #00dfff12}
+.lobbyShowcase{min-height:300px}
+.lobbyShowcase .avatarCaption{backdrop-filter:blur(12px);background:linear-gradient(110deg,#061522e8,#102b40d9)}
+.lobbyRight{min-width:0}
+.lobbySkinPanel .choice,.lobbyWeaponPanel .choice{min-height:72px}
+.lobbyBottom{backdrop-filter:blur(15px)}
+.lobbyPlayer input{min-height:39px}
+.lobbyActions #play{min-height:54px}
+.lobbyActions #play:focus-visible,.lobbyNav button:focus-visible,.lobbyPlayer input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#hubPanel{animation:hubAppear .28s cubic-bezier(.2,.8,.2,1) both}
+.hubCard{transition:transform .2s,border-color .2s,box-shadow .2s}
+.hubCard:hover{transform:translateY(-3px);border-color:#7beaff77;box-shadow:0 12px 26px #0005,0 0 17px #00dfff12}
+.hubAction button,.hubHeader button{transition:transform .18s,filter .18s,background .18s}
+.hubAction button:hover,.hubHeader button:hover{filter:brightness(1.18);transform:translateY(-1px)}
+.hubContent{scrollbar-color:#39728a #071321;scrollbar-width:thin}
+@keyframes hubAppear{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:850px){.lobbyBody{grid-template-columns:145px minmax(0,1fr) 195px}.lobbyNav button{padding:8px 6px;font-size:8px}.lobbyProfile{gap:5px}}
+@media(max-width:620px){.lobbyBody{grid-template-columns:minmax(0,1fr);overflow-y:auto}.lobbySide{display:none}.lobbyShowcase{min-height:245px}.lobbyRight{display:grid;grid-template-columns:1fr;gap:8px}.lobbyBottom{grid-template-columns:1fr;gap:8px;padding:9px 12px 12px}.lobbyActions{gap:8px}.lobbyActions #play{min-width:125px;flex:1;padding:13px 15px;font-size:14px}.lobbyActions #message{font-size:9px}.lobbyProfile #hubCoins{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#hubPanel,.hubCard,.hubAction button,.hubHeader button,.lobbyMode,.lobbyPromo,.lobbySeason{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
