@@ -979,7 +979,7 @@ if(!window.THREE){
   socket.on("playerHit",data=>{
    if(!data || data.id!==myId) return;
    health=data.health; updateHealthBar(health);
-   if(health<=0){setToast("Te han eliminado");setTimeout(()=>socket?.emit("respawn"),2700);}
+   if(health<=0){setToast("Te han eliminado");}
   });
   socket.on("elimination",data=>{
    if(!data) return;
