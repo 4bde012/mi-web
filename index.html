@@ -573,6 +573,7 @@ let myId = null;
 let yaw = 0, pitch = 0, vy = 0, cameraMotionY = 0;
 let grounded = true;
 let lastShot = 0, lastMove = 0;
+let mouseHeld = false;
 let weaponRecoil = 0, reloadStartedAt = 0, reloadDuration = 1150;
 let health = 100, ammo = 30, kills = 0, deaths = 0;
 let creatorVerified = false;
@@ -1542,22 +1543,28 @@ if(!window.THREE){
    if(direction.lengthSq()<.0001) return;
    direction.normalize();
    const distance=Math.max(1,Number(data.distance)||60);
-   const speed=155;
+   // Proyectil grande, brillante y con halo para que se distinga a simple vista.
+   const speed=92;
    const bullet=new THREE.Mesh(
-    new THREE.CylinderGeometry(.026,.026,.30,8),
-    new THREE.MeshStandardMaterial({color:0xd9b875,metalness:.78,roughness:.28})
+    new THREE.CylinderGeometry(.052,.052,.62,10),
+    new THREE.MeshStandardMaterial({color:0xffd45c,emissive:0xff9d24,emissiveIntensity:2.1,metalness:.35,roughness:.2})
    );
-   bullet.rotation.x=Math.PI/2;
    bullet.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction);
    bullet.position.copy(start);
    scene.add(bullet);
    const tip=new THREE.Mesh(
-    new THREE.SphereGeometry(.035,8,6),
-    new THREE.MeshBasicMaterial({color:0xffe6a1})
+    new THREE.SphereGeometry(.075,10,8),
+    new THREE.MeshBasicMaterial({color:0xffffff})
    );
-   tip.position.copy(start).addScaledVector(direction,.16);
+   tip.position.copy(start).addScaledVector(direction,.31);
    bullet.add(tip);
-   tracers.push({bullet,start,direction,speed,travel:Math.min(distance,speed*.32),born:performance.now(),until:performance.now()+Math.min(320,distance/speed*1000)});
+   const halo=new THREE.Mesh(
+    new THREE.SphereGeometry(.105,8,6),
+    new THREE.MeshBasicMaterial({color:0xffb52e,transparent:true,opacity:.48,depthWrite:false})
+   );
+   halo.position.copy(start).addScaledVector(direction,-.12);
+   bullet.add(halo);
+   tracers.push({bullet,start,direction,speed,travel:Math.min(distance,speed*.72),born:performance.now(),until:performance.now()+Math.min(780,distance/speed*1000)});
    const flash=new THREE.PointLight(0xffd18a,2.2,2.2);
    flash.position.copy(start); scene.add(flash); setTimeout(()=>scene.remove(flash),45);
    if(data.hit) setToast("¡Impacto!");
@@ -1666,12 +1673,19 @@ if(!window.THREE){
 
  renderer.domElement.addEventListener("mousedown",e=>{
   if(e.button !== 0 || !started) return;
-
+  e.preventDefault();
+  mouseHeld=true;
   if(document.pointerLockElement !== renderer.domElement){
    renderer.domElement.requestPointerLock();
   }else{
    shoot();
   }
+ });
+ // Mantener pulsado dispara en ráfaga según la cadencia del arma; soltar dispara una sola vez.
+ document.addEventListener("mouseup",e=>{if(e.button===0)mouseHeld=false;});
+ window.addEventListener("blur",()=>{mouseHeld=false;});
+ document.addEventListener("pointerlockchange",()=>{
+  if(document.pointerLockElement!==renderer.domElement)mouseHeld=false;
  });
 
  let previousTime = performance.now();
@@ -1745,6 +1759,7 @@ if(!window.THREE){
   }
 
   if(started && !deathCam){
+   if(mouseHeld && document.pointerLockElement===renderer.domElement) shoot();
    const sprinting=!!(keys.ShiftLeft||keys.ShiftRight);
    const moving=!!(keys.KeyW||keys.ArrowUp||keys.KeyS||keys.ArrowDown||keys.KeyA||keys.ArrowLeft||keys.KeyD||keys.ArrowRight);
    const speed=sprinting?13:8;
