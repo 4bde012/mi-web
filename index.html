@@ -54,6 +54,45 @@ h1{color:var(--cyan);text-shadow:0 0 18px #00bfff;margin:4px;font-size:clamp(26p
 h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
 @media(max-width:560px){.choice{min-height:102px;padding:12px 6px}.swatch{height:33px;width:33px}}
 
+
+/* HUD compacto: sin instrucciones que tapen la partida */
+#help{display:none!important}
+#stats{top:58px;left:14px;gap:6px}
+#stats .panel,#right .panel{background:linear-gradient(115deg,rgba(5,16,30,.88),rgba(12,35,53,.78));border:1px solid rgba(78,206,230,.38);box-shadow:0 5px 18px #0003;backdrop-filter:blur(12px)}
+#right{top:14px;right:14px;gap:5px}
+#combatHud{left:16px;bottom:112px;width:232px;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:7px}
+.combatVitals{box-sizing:border-box;width:100%;padding:10px 12px;background:linear-gradient(120deg,rgba(5,20,34,.94),rgba(9,43,59,.88));border:1px solid #43cfe2;border-radius:10px;box-shadow:0 7px 22px #0005,0 0 16px #00dfff1c;transform:none}
+.vitalHead{font-size:11px;letter-spacing:1.2px;color:#c5f8ff}
+.vitalHead strong{font-size:15px;color:#fff}
+.healthTrack{height:11px;border:1px solid #5b8296;background:#142b3b;border-radius:3px}
+.healthFill{background:linear-gradient(90deg,#14c979,#a6f36b);box-shadow:0 0 12px #42f5a366}
+.combatAmmo{box-sizing:border-box;min-width:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:linear-gradient(110deg,rgba(5,18,31,.95),rgba(13,40,58,.9));border:1px solid #416d83;border-radius:9px;box-shadow:0 5px 18px #0004}
+.combatAmmo strong{font-size:22px}
+#inventory{left:16px;bottom:16px;transform:none;gap:5px;padding:6px;background:linear-gradient(120deg,rgba(4,13,25,.94),rgba(10,31,48,.9));border:1px solid #47758a;border-radius:10px;box-shadow:0 8px 26px #0006;backdrop-filter:blur(12px)}
+.weaponSlot{width:50px;height:62px;border:1px solid #526c7c;border-radius:7px;background:linear-gradient(145deg,rgba(30,53,72,.96),rgba(7,18,31,.98))}
+.weaponSlot:hover{transform:translateY(-3px);border-color:#00eaff;box-shadow:0 0 14px #00dfff55}
+.weaponSlot.selected{border:2px solid #ffe36b;background:linear-gradient(145deg,#344d42,#152b30);box-shadow:0 0 16px #ffe36b66,inset 0 0 12px #ffe36b18}
+.weaponSlot .slotIcon{font-size:20px}
+.weaponSlot b{font-size:8px;white-space:nowrap}
+.weaponSlot em{font-size:9px}
+#crosshair{font-size:23px;text-shadow:0 0 8px #00eaff,0 0 18px #00cfff}
+#toast{padding:8px 16px;border:1px solid #ffcf5a55;border-radius:8px;background:#061321bb;backdrop-filter:blur(8px)}
+@media(max-width:650px){
+ #stats{top:56px;left:8px;max-width:42vw}
+ #right{right:8px;top:8px;max-width:42vw}
+ #combatHud{left:8px;bottom:94px;width:min(210px,58vw);gap:5px}
+ .combatVitals{padding:8px 10px}
+ .combatAmmo{padding:7px 10px}
+ #inventory{left:8px;bottom:8px;gap:3px;padding:4px}
+ .weaponSlot{width:clamp(43px,12vw,50px);height:57px;padding:4px 2px}
+ .weaponSlot .slotIcon{font-size:18px}
+}
+@media(max-height:500px){
+ #combatHud{bottom:82px;width:190px}
+ #inventory{bottom:6px}
+ .weaponSlot{height:48px}
+}
+
 </style>
 </head>
 <body>
@@ -80,15 +119,6 @@ h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
   <div class="panel">Skin: <span id="skinName">CYBER NEXUS</span></div>
  </div>
  <div id="crosshair">+</div>
- <div id="help">
-  WASD: moverte<br>
-  Ratón: mirar<br>
-  Espacio: saltar<br>
-  Shift: correr<br>
-  Clic: disparar<br>
-  R: recargar<br>
-  ESC: liberar ratón
- </div>
  <div id="toast"></div>
 </div>
 <div id="damageLayer" aria-hidden="true"></div>
