@@ -424,6 +424,13 @@ input::placeholder{color:#8fa9bb;opacity:1}
 #creatorKey:focus-visible{outline:2px solid #ffe28a;outline-offset:3px}
 #toast{max-height:24vh;overflow:auto}
 
+
+/* Radar táctico: orientación y jugadores cercanos */
+#radar{position:fixed;right:16px;bottom:18px;z-index:3;width:164px;padding:7px;border:1px solid #65eaff77;border-radius:12px;background:linear-gradient(145deg,rgba(4,17,31,.88),rgba(7,29,44,.78));box-shadow:0 8px 26px #0007,0 0 18px #00dfff1c;backdrop-filter:blur(10px);pointer-events:none}
+.radarHead{display:flex;justify-content:space-between;padding:0 4px 5px;color:#8ff4ff;font-size:9px;font-weight:900;letter-spacing:1.5px}.radarHead span{color:#8aa9ba;font-weight:600}
+#radarCanvas{display:block;width:100%;height:auto;border-radius:50%;background:#071a28}
+@media(max-width:650px){#radar{right:8px;bottom:82px;width:112px;padding:5px}.radarHead{font-size:8px;padding-bottom:3px}}
+@media(max-height:500px){#radar{width:104px;bottom:62px}}
 </style>
 </head>
 <body>
@@ -448,6 +455,10 @@ input::placeholder{color:#8fa9bb;opacity:1}
   <div class="panel">Jugadores: <span id="players">0/40</span></div>
   <div class="panel">Servidor: <span id="connection">Desconectado</span></div>
   <div class="panel">Skin: <span id="skinName">CYBER NEXUS</span></div>
+ </div>
+ <div id="radar" aria-label="Radar de la arena" title="Radar: tu posición y jugadores cercanos">
+  <div class="radarHead">RADAR <span>ARENA</span></div>
+  <canvas id="radarCanvas" width="180" height="180"></canvas>
  </div>
  <div id="crosshair">+</div>
  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -959,6 +970,31 @@ if(!window.THREE){
  const hand = new THREE.Mesh(new THREE.BoxGeometry(.16,.15,.18),handMat);
  hand.position.set(.43,-.42,-.58);weaponGroup.add(hand);
  const player = {x:0,y:0,z:55};
+
+ function updateRadar(){
+  const canvas=$("radarCanvas");
+  if(!canvas || !started)return;
+  const ctx=canvas.getContext("2d");
+  const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,range=58,scale=(w*.43)/range;
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="#071a28";ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle="rgba(89,220,239,.28)";ctx.lineWidth=1;
+  for(const r of [20,40,58]){ctx.beginPath();ctx.arc(cx,cy,r*scale,0,Math.PI*2);ctx.stroke();}
+  ctx.beginPath();ctx.moveTo(cx,8);ctx.lineTo(cx,h-8);ctx.moveTo(8,cy);ctx.lineTo(w-8,cy);ctx.stroke();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(-yaw);
+  ctx.fillStyle="#5cf4c1";ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(-6,7);ctx.lineTo(0,4);ctx.lineTo(6,7);ctx.closePath();ctx.fill();
+  ctx.restore();
+  for(const entry of remotePlayers.values()){
+   if(!entry || !entry.model || entry.deathAt)continue;
+   const dx=entry.model.position.x-player.x,dz=entry.model.position.z-player.z;
+   const dist=Math.hypot(dx,dz);if(dist>range)continue;
+   const px=cx+dx*scale,pz=cy+dz*scale;
+   ctx.fillStyle=dist<18?"#ff668d":"#ffd76b";
+   ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=8;
+   ctx.beginPath();ctx.arc(px,pz,3.8,0,Math.PI*2);ctx.fill();
+  }
+  ctx.shadowBlur=0;
+ }
 
  function syncCamera(){
   camera.position.set(player.x,player.y+1.7+cameraMotionY,player.z);
@@ -1783,6 +1819,8 @@ if(!window.THREE){
     camera.lookAt(lookX,lookY,lookZ);
    }
   }
+
+  if(Math.floor(now/120)!==Math.floor((now-dt*1000)/120)) updateRadar();
 
   frameCount++;
   fpsTime += dt;
