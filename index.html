@@ -12,7 +12,7 @@
 <style>
 :root{color-scheme:dark;--cyan:#41e8ff;--pink:#ff45d2;--gold:#ffd65a;--panel:rgba(6,16,31,.92);--line:rgba(65,232,255,.55)}
 *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#050a18;color:#f4fbff;font-family:Inter,Arial,sans-serif}
-canvas{display:block}button,input{font:inherit}button{cursor:pointer}
+canvas{display:block;position:fixed;inset:0;z-index:0;pointer-events:auto}button,input{font:inherit}button{cursor:pointer}
 #hud{position:fixed;inset:0;z-index:2;pointer-events:none}
 #brand{position:absolute;top:14px;left:16px;color:var(--cyan);font-size:clamp(16px,2vw,24px);font-weight:900;letter-spacing:1.5px;text-shadow:0 0 14px #00bfff}
 #stats,#right{position:absolute;top:58px;display:grid;gap:7px;max-width:min(240px,47vw)}#stats{left:12px}#right{right:12px;text-align:right;top:14px}
@@ -36,7 +36,7 @@ canvas{display:block}button,input{font:inherit}button{cursor:pointer}
 #adminToggle:hover{background:#5a430c;transform:translateY(-1px)}
 #adminPanel{position:fixed;z-index:55;top:4vh;left:50%;transform:translateX(-50%);display:none;width:min(1080px,96vw);max-height:92vh;overflow:auto;padding:22px;background:linear-gradient(145deg,rgba(8,22,40,.99),rgba(3,9,20,.99));border:1px solid #ffd65a;border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.72),0 0 55px #ffc92844;pointer-events:auto;overscroll-behavior:contain;scrollbar-color:#42647e #071321}
 .adminHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adminTitle{margin:0;color:var(--gold);font-size:20px;letter-spacing:1px}.adminSub{font-size:12px;color:#a9bfd0;margin:5px 0 14px}.adminGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.adminStat{padding:13px;border-radius:11px;border:1px solid #35516b;background:linear-gradient(145deg,#10243a,#091525);box-shadow:inset 0 1px #ffffff0a}.adminStat small{display:block;color:#9eb3c9}.adminStat strong{display:block;margin-top:5px;font-size:18px;color:#fff;overflow-wrap:anywhere}.adminList{display:grid;gap:7px;margin-top:10px}.adminPlayer{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,auto);gap:12px;align-items:center;padding:13px;border:1px solid #29445f;border-radius:11px;background:linear-gradient(110deg,#0d1d30,#081321);transition:border-color .15s,background .15s}.adminPlayer:hover{border-color:#4b9db9;background:#10243a}.adminPlayer strong{display:block;overflow-wrap:anywhere}.adminPlayer small{display:block;color:#9bb3c9;margin-top:3px;overflow-wrap:anywhere}.adminActions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.adminPlayerButtons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:440px}.adminPlayerButtons .adminBtn{font-size:11px;padding:7px 8px}.adminBtn.danger{border-color:#ff5d72;color:#ff8795;background:#35121c}.adminBtn.green{border-color:#52e0a2;color:#7af0b9}.adminToolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0}.adminToolbar input{margin:0}.adminSectionTitle{margin:18px 0 8px;color:var(--cyan);font-size:13px}.adminStatus{font-size:12px;color:#a9bfd0;min-height:18px;margin:8px 0}.adminPlayer.selected{border-color:var(--gold);box-shadow:0 0 0 1px #ffd65a44}.adminBtn{border:1px solid #3e7892;background:#10283a;color:#eafaff;border-radius:8px;padding:9px 11px}.adminBtn.gold{border-color:var(--gold);color:var(--gold)}.adminNotice{border:1px solid #38536c;border-radius:10px;padding:12px;font-size:12px;color:#b8cbdc;line-height:1.55;margin:10px 0;background:#0b1a2b}.adminRosterHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}.adminRosterHead h2{margin:8px 0;color:var(--cyan)}.adminRosterTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;flex:1}.adminRosterTools input{width:min(320px,100%);margin:8px 0;background:#071321}.adminRosterTools select{min-width:145px}.adminRosterSummary{font-size:11px;color:#8fb4c9;padding:7px 2px;border-bottom:1px solid #29445f;margin-bottom:8px}.adminHead{position:sticky;top:-22px;z-index:2;padding:4px 0 10px;background:linear-gradient(180deg,#081629 80%,transparent)}.blueTick{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;border-radius:50%;background:#168bff;color:#fff;font:bold 12px Arial;box-shadow:0 0 8px #168bff66;flex-shrink:0}.sponsorButton{font-size:11px;white-space:nowrap;padding:7px 8px}
-#start{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at 50% 20%,#174369 0%,#091225 48%,#030611 100%);overflow:auto}
+#start{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at 50% 20%,#174369 0%,#091225 48%,#030611 100%);overflow:auto}
 #card{width:min(720px,100%);max-height:96vh;overflow:auto;text-align:center;padding:22px;background:rgba(9,19,35,.97);border:1px solid #35dfff;border-radius:18px;box-shadow:0 0 40px #00bfff24}
 h1{color:var(--cyan);text-shadow:0 0 18px #00bfff;margin:4px;font-size:clamp(26px,5vw,38px);letter-spacing:2px}h2{font-size:14px;color:#78eaff;margin:16px 0 8px;letter-spacing:1px}.small{font-size:12px;color:#a8c8dc}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.choice{padding:12px 6px;border:1px solid #38516b;border-radius:10px;background:#0b1321;cursor:pointer;font-size:12px;transition:transform .12s,border-color .12s}.choice:hover{transform:translateY(-2px);border-color:#78eaff}.choice.selected{border:2px solid var(--cyan);box-shadow:0 0 12px #00bfff55}.swatch{height:30px;width:30px;border-radius:50%;margin:0 auto 7px;box-shadow:0 0 12px currentColor}input{width:100%;padding:12px;margin:5px 0;background:#070d18;border:1px solid #38516b;border-radius:8px;color:white;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00dfff22}#play{border:0;border-radius:9px;padding:13px 22px;background:linear-gradient(100deg,#00b8e8,#73efff);font-weight:900;color:#03101a;width:100%;margin-top:6px}#play:disabled{opacity:.5;cursor:wait}#message{color:#8defff;min-height:20px;font-size:13px;line-height:1.5}
 @media(max-width:650px){.adminGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.adminPlayer{grid-template-columns:1fr}.adminPlayerButtons{justify-content:flex-start;max-width:none}.adminToolbar{grid-template-columns:1fr}#adminPanel{padding:13px;max-height:92vh}}
@@ -384,7 +384,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 @media(max-width:620px){.lobbyBody{grid-template-columns:minmax(0,1fr);overflow-y:auto}.lobbySide{display:none}.lobbyShowcase{min-height:245px}.lobbyRight{display:grid;grid-template-columns:1fr;gap:8px}.lobbyBottom{grid-template-columns:1fr;gap:8px;padding:9px 12px 12px}.lobbyActions{gap:8px}.lobbyActions #play{min-width:125px;flex:1;padding:13px 15px;font-size:14px}.lobbyActions #message{font-size:9px}.lobbyProfile #hubCoins{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#hubPanel,.hubCard,.hubAction button,.hubHeader button,.lobbyMode,.lobbyPromo,.lobbySeason{animation:none!important;transition:none!important}}
 
- #creatorKey,#creatorKey+small{display:none}#creatorKey.creatorAccess,#creatorKey.creatorAccess+small{display:block}
+ #creatorKey,#creatorKey+small{display:none}#creatorKey.creatorAccess{display:block}#creatorKey.creatorAccess+small{display:block}#creatorAccessButton{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;padding:7px 10px;border:1px solid #ffd65a;border-radius:8px;background:#30270e;color:#ffe08a;font-size:10px;font-weight:900;letter-spacing:.5px}#creatorAccessButton:hover{background:#514016}
 </style>
 </head>
 <body>
@@ -480,7 +480,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
    </aside>
   </div>
   <footer class="lobbyBottom">
-   <div class="lobbyPlayer"><label for="playerName">NOMBRE DE JUGADOR</label><input id="playerName" maxlength="16" placeholder="Tu nombre" value="Jugador"><input id="creatorKey" type="password" autocomplete="off" placeholder="Introduce tu código de admin/creador"><small>El código se valida en el servidor al pulsar JUGAR. No lo compartas ni lo escribas en chats.</small></div>
+   <div class="lobbyPlayer"><label for="playerName">NOMBRE DE JUGADOR</label><input id="playerName" maxlength="16" placeholder="Tu nombre" value="Jugador"><button id="creatorAccessButton" type="button">🔐 ACCESO CREADOR</button><input id="creatorKey" type="password" autocomplete="off" placeholder="Introduce tu código de admin/creador"><small>El código se valida en el servidor al pulsar JUGAR. No lo compartas ni lo escribas en chats.</small></div>
    <div class="lobbyActions"><p id="message">Preparando el juego...</p><button id="play" disabled>PREPARANDO...</button><div class="controlGuide" aria-label="Controles del juego"><span><b>WASD</b> Mover</span><span><b>RATÓN</b> Mirar</span><span><b>CLIC</b> Acción</span><span><b>SHIFT</b> Correr</span><span><b>ESPACIO</b> Saltar</span></div></div>
   </footer>
  </div>
@@ -1265,10 +1265,8 @@ if(!window.THREE){
    // Compatibilidad con servidores que aún no emiten creatorVerified:
    // el rango aquí viene del servidor, no de lo que escriba el navegador.
    creatorVerified = p.rank === "CREADOR";
-   $("adminToggle").style.display = "block";
-   $("adminToggle").textContent = creatorVerified
-     ? "⚙ PANEL CREADOR · F2"
-     : "🔒 PANEL CREADOR";
+   $("adminToggle").style.display = creatorVerified ? "block" : "none";
+   $("adminToggle").textContent = "⚙ PANEL CREADOR · F2";
    myId=socket.id || p.id || myId;
    player.x=Number(p.x)||0;
    player.y=Number(p.y)||0;
@@ -1291,10 +1289,8 @@ if(!window.THREE){
   });
   socket.on("creatorVerified",data=>{
    creatorVerified=Boolean(data && data.ok);
-   $("adminToggle").style.display="block";
-   $("adminToggle").textContent = creatorVerified
-     ? "⚙ PANEL CREADOR · F2"
-     : "🔒 PANEL CREADOR";
+   $("adminToggle").style.display=creatorVerified ? "block" : "none";
+   $("adminToggle").textContent = "⚙ PANEL CREADOR · F2";
    if(!creatorVerified){
     $("adminPanel").style.display="none";
     return;
@@ -1413,6 +1409,7 @@ if(!window.THREE){
   socket.emit("shoot",{yaw,pitch});
  }
 
+ $("creatorAccessButton").addEventListener("click",()=>{const key=$("creatorKey");key.classList.add("creatorAccess");key.focus();$("message").textContent="Introduce tu código privado y pulsa JUGAR. El servidor comprobará el acceso.";});
  document.addEventListener("keydown",e=>{
   if(e.ctrlKey && e.shiftKey && e.code==="KeyA" && !creatorVerified){e.preventDefault();const key=$("creatorKey");key.classList.add("creatorAccess");key.focus();$("message").textContent="Acceso de creador: introduce tu código privado y pulsa JUGAR.";return;}
   if(e.code==="F2" && creatorVerified){e.preventDefault();toggleAdminPanel();return;}
