@@ -976,6 +976,8 @@ if(!window.THREE){
   const x=gx*30+((gz%2)*5), z=gz*30;
   if(Math.hypot(x,z)<58) continue;
   const near=(cx,cz,r)=>Math.hypot(x-cx,z-cz)<r;
+  // Mantener despejadas las zonas de aparición de power-ups.
+  if([[0,-96],[96,0],[0,96],[-96,0],[112,0],[-112,0],[0,112],[0,-112]].some(([cx,cz])=>near(cx,cz,15)))continue;
   if([[108,108],[-108,108],[108,-108],[-108,-108],[132,92],[-132,92],[132,-92],[-132,-92],[140,140],[-140,140],[140,-140],[-140,-140]].some(([cx,cz])=>near(cx,cz,22)))continue;
   if([[87,48],[-87,48],[87,-48],[-87,-48],[48,87],[-48,87],[48,-87],[-48,-87]].some(([cx,cz])=>near(cx,cz,16)))continue;
   const pattern=Math.abs(gx*7+gz*11)%4;
