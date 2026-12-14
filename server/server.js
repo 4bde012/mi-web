@@ -32,6 +32,7 @@ const WEAPONS = {
     ammo: 30,
     rate: 220,
     damage: 25,
+    range: 78,
     color: "#00dfff"
   },
   plasma: {
@@ -39,6 +40,7 @@ const WEAPONS = {
     ammo: 12,
     rate: 500,
     damage: 50,
+    range: 66,
     color: "#b45cff"
   },
   rapid: {
@@ -46,6 +48,7 @@ const WEAPONS = {
     ammo: 50,
     rate: 100,
     damage: 10,
+    range: 48,
     color: "#ff4545"
   },
   creator: {
@@ -53,6 +56,7 @@ const WEAPONS = {
     ammo: 40,
     rate: 120,
     damage: 20,
+    range: 82,
     color: "#ffd700"
   }
 };
@@ -378,11 +382,13 @@ function rayBox(origin, dir, box, maxDistance) {
     : (minT >= 0 ? minT : maxT);
 }
 
-function findHit(shooter, yaw, pitch) {
-  const origin = {
-    x: shooter.x,
-    y: shooter.y + 1.55,
-    z: shooter.z
+function findHit(shooter, yaw, pitch, maxRange = SHOT_RANGE) {
+  const forwardX=-Math.sin(yaw), forwardZ=-Math.cos(yaw);
+  const rightX=Math.cos(yaw), rightZ=-Math.sin(yaw);
+  const origin={
+    x:shooter.x+forwardX*.62+rightX*.34,
+    y:shooter.y+1.40,
+    z:shooter.z+forwardZ*.62+rightZ*.34
   };
 
   const dir = {
@@ -392,7 +398,7 @@ function findHit(shooter, yaw, pitch) {
   };
 
   let nearest = null;
-  let bestDistance = SHOT_RANGE;
+  let bestDistance = maxRange;
 
   for (const target of players.values()) {
     if (target.id === shooter.id || !target.alive) {
@@ -1121,7 +1127,7 @@ io.on("connection", socket => {
     p.lastShot = now;
     p.ammo--;
 
-    const shot = findHit(p, yaw, pitch);
+    const shot = findHit(p, yaw, pitch, weapon.range || SHOT_RANGE);
 
     io.emit("shotEffect", {
       shooterId: p.id,
