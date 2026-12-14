@@ -709,7 +709,7 @@ if(!window.THREE){
   entry.lastX=x;entry.lastZ=z;entry.lastAt=now;
   model.userData.walkParts.baseY=y;
   model.position.set(x,y,z);
-  model.rotation.y=Number(p.yaw)||0;
+  model.rotation.y=(Number(p.yaw)||0)+Math.PI;
  }
 
 
