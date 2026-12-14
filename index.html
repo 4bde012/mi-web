@@ -19,12 +19,12 @@ canvas{display:block}button,input{font:inherit}button{cursor:pointer}
 #toast{position:absolute;top:67%;left:50%;transform:translateX(-50%);max-width:90vw;color:var(--gold);font-weight:900;text-align:center;text-shadow:0 0 12px #ffae00;white-space:pre-wrap}
 #adminToggle{position:fixed;z-index:60;top:14px;right:14px;pointer-events:auto;display:block;border:2px solid #ffd65a;background:rgba(52,39,7,.97);color:#ffdf7a;border-radius:10px;padding:10px 14px;font-weight:900;box-shadow:0 0 22px #ffc92877;cursor:pointer}
 #adminToggle:hover{background:#5a430c;transform:translateY(-1px)}
-#adminPanel{position:fixed;z-index:55;top:6vh;left:50%;transform:translateX(-50%);display:none;width:min(980px,96vw);max-height:88vh;overflow:auto;padding:20px;background:rgba(5,13,27,.985);border:2px solid var(--gold);border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.62),0 0 45px #ffc92866;pointer-events:auto;overscroll-behavior:contain}
-.adminHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adminTitle{margin:0;color:var(--gold);font-size:20px;letter-spacing:1px}.adminSub{font-size:12px;color:#a9bfd0;margin:5px 0 14px}.adminGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.adminStat{padding:10px;border-radius:9px;border:1px solid #53657b;background:#0c1b2e}.adminStat small{display:block;color:#9eb3c9}.adminStat strong{display:block;margin-top:5px;font-size:18px;color:#fff;overflow-wrap:anywhere}.adminList{display:grid;gap:7px;margin-top:10px}.adminPlayer{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,auto);gap:12px;align-items:center;padding:12px;border:1px solid #243d56;border-radius:8px;background:#091525}.adminPlayer strong{display:block;overflow-wrap:anywhere}.adminPlayer small{display:block;color:#9bb3c9;margin-top:3px;overflow-wrap:anywhere}.adminActions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.adminPlayerButtons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:440px}.adminPlayerButtons .adminBtn{font-size:11px;padding:7px 8px}.adminBtn.danger{border-color:#ff5d72;color:#ff8795;background:#35121c}.adminBtn.green{border-color:#52e0a2;color:#7af0b9}.adminToolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0}.adminToolbar input{margin:0}.adminSectionTitle{margin:18px 0 8px;color:var(--cyan);font-size:13px}.adminStatus{font-size:12px;color:#a9bfd0;min-height:18px;margin:8px 0}.adminPlayer.selected{border-color:var(--gold);box-shadow:0 0 0 1px #ffd65a44}.adminBtn{border:1px solid #3e7892;background:#10283a;color:#eafaff;border-radius:8px;padding:9px 11px}.adminBtn.gold{border-color:var(--gold);color:var(--gold)}.adminNotice{border:1px solid #4d6073;border-radius:8px;padding:10px;font-size:12px;color:#adbed0;line-height:1.5;margin:10px 0}.blueTick{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;border-radius:50%;background:#168bff;color:#fff;font:bold 12px Arial;box-shadow:0 0 8px #168bff66;flex-shrink:0}.sponsorButton{font-size:11px;white-space:nowrap;padding:7px 8px}
+#adminPanel{position:fixed;z-index:55;top:4vh;left:50%;transform:translateX(-50%);display:none;width:min(1080px,96vw);max-height:92vh;overflow:auto;padding:22px;background:linear-gradient(145deg,rgba(8,22,40,.99),rgba(3,9,20,.99));border:1px solid #ffd65a;border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.72),0 0 55px #ffc92844;pointer-events:auto;overscroll-behavior:contain;scrollbar-color:#42647e #071321}
+.adminHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adminTitle{margin:0;color:var(--gold);font-size:20px;letter-spacing:1px}.adminSub{font-size:12px;color:#a9bfd0;margin:5px 0 14px}.adminGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.adminStat{padding:13px;border-radius:11px;border:1px solid #35516b;background:linear-gradient(145deg,#10243a,#091525);box-shadow:inset 0 1px #ffffff0a}.adminStat small{display:block;color:#9eb3c9}.adminStat strong{display:block;margin-top:5px;font-size:18px;color:#fff;overflow-wrap:anywhere}.adminList{display:grid;gap:7px;margin-top:10px}.adminPlayer{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,auto);gap:12px;align-items:center;padding:13px;border:1px solid #29445f;border-radius:11px;background:linear-gradient(110deg,#0d1d30,#081321);transition:border-color .15s,background .15s}.adminPlayer:hover{border-color:#4b9db9;background:#10243a}.adminPlayer strong{display:block;overflow-wrap:anywhere}.adminPlayer small{display:block;color:#9bb3c9;margin-top:3px;overflow-wrap:anywhere}.adminActions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.adminPlayerButtons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:440px}.adminPlayerButtons .adminBtn{font-size:11px;padding:7px 8px}.adminBtn.danger{border-color:#ff5d72;color:#ff8795;background:#35121c}.adminBtn.green{border-color:#52e0a2;color:#7af0b9}.adminToolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0}.adminToolbar input{margin:0}.adminSectionTitle{margin:18px 0 8px;color:var(--cyan);font-size:13px}.adminStatus{font-size:12px;color:#a9bfd0;min-height:18px;margin:8px 0}.adminPlayer.selected{border-color:var(--gold);box-shadow:0 0 0 1px #ffd65a44}.adminBtn{border:1px solid #3e7892;background:#10283a;color:#eafaff;border-radius:8px;padding:9px 11px}.adminBtn.gold{border-color:var(--gold);color:var(--gold)}.adminNotice{border:1px solid #38536c;border-radius:10px;padding:12px;font-size:12px;color:#b8cbdc;line-height:1.55;margin:10px 0;background:#0b1a2b}.adminRosterHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}.adminRosterHead h2{margin:8px 0;color:var(--cyan)}.adminRosterHead input{width:min(360px,100%);margin:8px 0;background:#071321}.adminHead{position:sticky;top:-22px;z-index:2;padding:4px 0 10px;background:linear-gradient(180deg,#081629 80%,transparent)}.blueTick{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;border-radius:50%;background:#168bff;color:#fff;font:bold 12px Arial;box-shadow:0 0 8px #168bff66;flex-shrink:0}.sponsorButton{font-size:11px;white-space:nowrap;padding:7px 8px}
 #start{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at 50% 20%,#174369 0%,#091225 48%,#030611 100%);overflow:auto}
 #card{width:min(720px,100%);max-height:96vh;overflow:auto;text-align:center;padding:22px;background:rgba(9,19,35,.97);border:1px solid #35dfff;border-radius:18px;box-shadow:0 0 40px #00bfff24}
 h1{color:var(--cyan);text-shadow:0 0 18px #00bfff;margin:4px;font-size:clamp(26px,5vw,38px);letter-spacing:2px}h2{font-size:14px;color:#78eaff;margin:16px 0 8px;letter-spacing:1px}.small{font-size:12px;color:#a8c8dc}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.choice{padding:12px 6px;border:1px solid #38516b;border-radius:10px;background:#0b1321;cursor:pointer;font-size:12px;transition:transform .12s,border-color .12s}.choice:hover{transform:translateY(-2px);border-color:#78eaff}.choice.selected{border:2px solid var(--cyan);box-shadow:0 0 12px #00bfff55}.swatch{height:30px;width:30px;border-radius:50%;margin:0 auto 7px;box-shadow:0 0 12px currentColor}input{width:100%;padding:12px;margin:5px 0;background:#070d18;border:1px solid #38516b;border-radius:8px;color:white;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00dfff22}#play{border:0;border-radius:9px;padding:13px 22px;background:linear-gradient(100deg,#00b8e8,#73efff);font-weight:900;color:#03101a;width:100%;margin-top:6px}#play:disabled{opacity:.5;cursor:wait}#message{color:#8defff;min-height:20px;font-size:13px;line-height:1.5}
-@media(max-width:650px){.adminGrid{grid-template-columns:1fr}.adminPlayer{grid-template-columns:1fr}.adminPlayerButtons{justify-content:flex-start;max-width:none}.adminToolbar{grid-template-columns:1fr}#adminPanel{padding:13px;max-height:92vh}}
+@media(max-width:650px){.adminGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.adminPlayer{grid-template-columns:1fr}.adminPlayerButtons{justify-content:flex-start;max-width:none}.adminToolbar{grid-template-columns:1fr}#adminPanel{padding:13px;max-height:92vh}}
 @media(max-width:560px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}#brand{font-size:14px;letter-spacing:.5px;top:8px;left:8px}#stats{top:45px;left:7px;gap:4px}#right{top:7px;right:7px;gap:4px}.panel{font-size:10px;padding:6px 7px}#help{font-size:10px;bottom:7px;left:7px;padding:7px}#adminToggle{top:10px;right:8px;font-size:10px;padding:8px 9px;max-width:48vw}.adminGrid{grid-template-columns:1fr}.adminTitle{font-size:17px}#adminPanel{top:5vh;width:96vw;max-height:90vh;padding:12px}}
 
 /* Skin select: acabado premium y mejor lectura */
@@ -89,7 +89,8 @@ h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
  <div class="adminGrid">
   <div class="adminStat"><small>Socket ID</small><strong id="adminSocketId">—</strong></div>
   <div class="adminStat"><small>Conexión</small><strong id="adminConnStatus">Desconectado</strong></div>
-  <div class="adminStat"><small>Jugadores detectados</small><strong id="adminPlayerCount">0</strong></div>
+  <div class="adminStat"><small>Jugadores conectados</small><strong id="adminPlayerCount">0</strong></div>
+  <div class="adminStat"><small>En partida</small><strong id="adminAliveCount">0</strong></div>
  </div>
  <div class="adminActions">
   <button class="adminBtn" id="adminRefresh" type="button">↻ Actualizar jugadores</button>
@@ -100,7 +101,10 @@ h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
  <h3 class="adminSectionTitle">MENSAJE PARA TODOS</h3>
  <div class="adminToolbar"><input id="adminBroadcastText" maxlength="180" placeholder="Escribe un aviso para todos los jugadores"><button class="adminBtn gold" id="adminBroadcastSend" type="button">Enviar aviso</button></div>
  <div id="adminStatus" class="adminStatus" aria-live="polite">Panel listo.</div>
- <h2>JUGADORES EN EL SERVIDOR</h2>
+ <div class="adminRosterHead">
+  <h2>JUGADORES EN EL SERVIDOR</h2>
+  <input id="adminPlayerFilter" type="search" maxlength="40" placeholder="Buscar por nombre, rango o ID…">
+ </div>
  <div id="adminPlayerList" class="adminList"><div class="adminNotice">Esperando el primer estado del servidor…</div></div>
 </div>
 
@@ -589,20 +593,27 @@ if(!window.THREE){
    mesh.castShadow = true; group.add(mesh); return mesh;
   }
 
-  // Silueta de armadura reforzada
+  // Torso y cuello: la cabeza queda centrada sobre el pecho, sin flotar.
   part(.78,.78,.44,0,1.05,0,armor);
-  part(.58,.52,.55,0,1.69,0,dark);
-  part(.46,.13,.09,0,1.73,.315,neon);
+  part(.22,.20,.22,0,1.49,0,dark);
+  part(.58,.56,.55,0,1.82,0,dark);
+  // Visor frontal y marco del casco, mirando hacia el frente (+Z).
+  part(.46,.29,.075,0,1.84,.292,neon);
+  part(.34,.18,.035,0,1.84,.337,dark);
+  part(.11,.055,.025,-.105,1.88,.36,trim);
+  part(.11,.055,.025,.105,1.88,.36,trim);
+  part(.52,.09,.58,0,2.12,0,armor);
+  part(.24,.075,.035,0,1.55,.29,trim);
   part(.24,.27,.09,0,1.12,.265,neon);
   part(.46,.48,.19,0,1.13,-.30,dark);
   part(.66,.12,.48,0,.62,0,trim);
   part(.48,.08,.08,0,1.36,.255,neon);
 
-  // Casco con cresta y laterales luminosos
-  part(.12,.34,.16,0,2.08,-.015,neon);
+  // Cresta superior compacta y centrada en el casco.
+  part(.12,.22,.16,0,2.27,-.015,neon);
   for(const side of [-1,1]){
-   part(.12,.28,.18,side*.31,1.68,0,trim);
-   part(.08,.18,.10,side*.34,1.69,.08,neon);
+   part(.13,.25,.20,side*.32,1.82,0,trim);
+   part(.08,.16,.12,side*.37,1.82,.07,neon);
    // Brazos en postura de combate, extendidos hacia el frente.
    part(.39,.27,.43,side*.55,1.40,0,armor);
    part(.25,.13,.45,side*.55,1.49,.015,neon);
@@ -637,12 +648,12 @@ if(!window.THREE){
 
   // Identidad visual exclusiva de cada armadura
   if(skinId === "cyber"){
-   part(.08,.42,.12,-.39,1.82,0,neon);
-   part(.08,.42,.12,.39,1.82,0,neon);
-   part(.72,.07,.12,0,1.91,.02,trim);
+   part(.08,.34,.12,-.39,1.96,0,neon);
+   part(.08,.34,.12,.39,1.96,0,neon);
+   part(.72,.07,.12,0,2.08,.02,trim);
   }else if(skinId === "shadow"){
    for(const side of [-1,1]){
-    const fin=part(.16,.62,.18,side*.48,1.76,-.04,neon);
+    const fin=part(.16,.54,.18,side*.48,1.98,-.04,neon);
     fin.rotation.z=side*-.24;
    }
    part(.68,.08,.12,0,1.93,-.02,neon);
@@ -651,19 +662,19 @@ if(!window.THREE){
     part(.16,.38,.16,side*.55,1.72,-.02,neon);
     part(.12,.22,.12,side*.62,1.53,.08,trim);
    }
-   part(.56,.10,.12,0,1.94,.02,neon);
+   part(.56,.10,.12,0,2.12,.02,neon);
   }else if(skinId === "gold" || skinId === "creator"){
-   part(.76,.10,.52,0,1.49,0,goldMat);
-   part(.13,.38,.14,-.42,1.78,-.02,goldMat);
-   part(.13,.38,.14,.42,1.78,-.02,goldMat);
-   part(.16,.34,.14,0,2.12,0,goldMat);
-   part(.72,.08,.08,0,1.98,.02,goldMat);
+   part(.76,.10,.52,0,2.04,0,goldMat);
+   part(.13,.30,.14,-.42,1.98,-.02,goldMat);
+   part(.13,.30,.14,.42,1.98,-.02,goldMat);
+   part(.16,.25,.14,0,2.30,0,goldMat);
+   part(.72,.08,.08,0,2.18,.02,goldMat);
   }
   if(skinId === "creator"){
-   part(.98,.09,.52,0,1.48,0,goldMat);
-   part(.16,.68,.16,-.43,1.08,-.02,goldMat);
-   part(.16,.68,.16,.43,1.08,-.02,goldMat);
-   sphere(.13,0,2.22,0,goldMat,1,1.25,1);
+   part(.98,.09,.52,0,2.02,0,goldMat);
+   part(.16,.48,.16,-.43,1.88,-.02,goldMat);
+   part(.16,.48,.16,.43,1.88,-.02,goldMat);
+   sphere(.13,0,2.40,0,goldMat,1,1.25,1);
   }
 
   group.add(makeNameTag(name,rank,skinId,sponsored));
@@ -700,15 +711,26 @@ if(!window.THREE){
   const playerList = $("adminPlayerList");
   if(!playerList) return;
   const safeList = Array.isArray(list) ? list.filter(p=>p && p.id) : [];
+  const query=($("adminPlayerFilter")?.value||"").trim().toLowerCase();
   $("adminSocketId").textContent = myId || "—";
   $("adminConnStatus").textContent = socket?.connected ? "Conectado" : "Desconectado";
   $("adminPlayerCount").textContent = String(safeList.length);
+  $("adminAliveCount").textContent = String(safeList.filter(p=>p.alive!==false).length);
   playerList.replaceChildren();
   if(!safeList.length){
    const empty=document.createElement("div"); empty.className="adminNotice";
    empty.textContent="Todavía no hay jugadores conectados."; playerList.appendChild(empty); return;
   }
-  for(const p of safeList){
+  const visibleList=safeList.filter(p=>{
+   const haystack=[p.name,p.rank,p.id,p.weapon].map(v=>String(v||"")).join(" ").toLowerCase();
+   return haystack.includes(query);
+  });
+  if(!visibleList.length){
+   const empty=document.createElement("div");empty.className="adminNotice";
+   empty.textContent=query?"No hay jugadores que coincidan con la búsqueda.":"Todavía no hay jugadores conectados.";
+   playerList.appendChild(empty);return;
+  }
+  for(const p of visibleList){
    const row=document.createElement("div"); row.className="adminPlayer"+(selectedAdminPlayerId===p.id?" selected":"");
    const left=document.createElement("div");
    const name=document.createElement("strong"); name.textContent=String(p.name||"Jugador");
@@ -746,7 +768,8 @@ if(!window.THREE){
  }
  $("adminToggle").addEventListener("click",()=>toggleAdminPanel());
  $("adminClose").addEventListener("click",()=>toggleAdminPanel(false));
- $("adminRefresh").addEventListener("click",()=>updateAdminPanel(lastServerPlayers));
+ $("adminRefresh").addEventListener("click",()=>{if(socket?.connected)socket.emit("admin:getPlayers");updateAdminPanel(lastServerPlayers);});
+ $("adminPlayerFilter").addEventListener("input",()=>updateAdminPanel(lastServerPlayers));
  $("adminCopy").addEventListener("click",async()=>{
   const report=[
    "LEGENDS OF ABDE - INFORME DEL CLIENTE",
