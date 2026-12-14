@@ -27,7 +27,8 @@ canvas{display:block;position:fixed;inset:0;z-index:0;pointer-events:auto}button
 .weaponSlot>small{position:absolute;top:3px;left:5px;color:#a8c1d0;font-size:10px}.slotIcon{font-size:24px;color:#00eaff;text-shadow:0 0 9px currentColor}.weaponSlot b{font-size:9px;letter-spacing:.4px}.weaponSlot em{font-size:10px;font-style:normal;color:#c2d4df}.creatorSlot .slotIcon{color:#ffd447}
 @media(max-width:650px){#combatHud{left:8px;bottom:100px;min-width:0;gap:6px}.combatVitals{width:42vw;padding:8px}.combatAmmo{min-width:94px;padding:7px}.combatAmmo strong{font-size:19px}#inventory{bottom:8px;gap:3px;padding:4px}.weaponSlot{width:clamp(55px,17vw,72px);height:66px}.weaponSlot b{font-size:8px}#help{display:none}}
 .panel{padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);box-shadow:0 0 14px #00bfff0d;backdrop-filter:blur(8px);font-size:13px;line-height:1.25}
-.healthTrack{height:7px;width:150px;max-width:34vw;margin-top:6px;background:#233247;border-radius:99px;overflow:hidden;border:1px solid #456078}.healthFill{height:100%;width:100%;background:linear-gradient(90deg,#39f29b,#c6ff69);border-radius:99px;transition:width .16s,background .16s}#damageLayer{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}.damageNumber{position:absolute;color:#fff;font-weight:1000;font-size:22px;letter-spacing:.4px;text-shadow:0 2px 3px #000,0 0 10px #ff3d61;transform:translate(-50%,-50%);animation:damageFloat .85s ease-out forwards;white-space:nowrap}.damageNumber small{display:block;font-size:11px;text-align:center;color:#ffd65a;text-shadow:0 1px 3px #000}@keyframes damageFloat{0%{opacity:0;translate:0 10px;scale:.7}15%{opacity:1;scale:1.15}100%{opacity:0;translate:0 -48px;scale:.9}}
+.healthTrack{height:7px;width:150px;max-width:34vw;margin-top:6px;background:#233247;border-radius:99px;overflow:hidden;border:1px solid #456078}.healthFill{height:100%;width:100%;background:linear-gradient(90deg,#39f29b,#c6ff69);border-radius:99px;transition:width .16s,background .16s}#killFeed{position:fixed;z-index:7;top:104px;left:50%;transform:translateX(-50%);width:min(360px,88vw);display:grid;gap:5px;pointer-events:none;text-align:center}.killFeedItem{padding:7px 10px;border:1px solid #65eaff55;border-radius:8px;background:rgba(4,15,28,.88);color:#eafaff;font-size:12px;font-weight:800;text-shadow:0 1px 3px #000;box-shadow:0 5px 16px #0004;animation:feedIn .2s ease-out}.killFeedItem b{color:#66efff}.killFeedItem .streak{color:#ffd65a}@keyframes feedIn{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+#damageLayer{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}.damageNumber{position:absolute;color:#fff;font-weight:1000;font-size:22px;letter-spacing:.4px;text-shadow:0 2px 3px #000,0 0 10px #ff3d61;transform:translate(-50%,-50%);animation:damageFloat .85s ease-out forwards;white-space:nowrap}.damageNumber small{display:block;font-size:11px;text-align:center;color:#ffd65a;text-shadow:0 1px 3px #000}@keyframes damageFloat{0%{opacity:0;translate:0 10px;scale:.7}15%{opacity:1;scale:1.15}100%{opacity:0;translate:0 -48px;scale:.9}}
 
 #crosshair{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:27px;font-weight:bold;color:white;text-shadow:0 0 8px var(--cyan);user-select:none}
 #help{position:absolute;bottom:12px;left:12px;padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-radius:9px;font-size:12px;line-height:1.7;box-shadow:0 0 15px #00bfff12}
@@ -470,6 +471,7 @@ input::placeholder{color:#8fa9bb;opacity:1}
  <div id="crosshair">+</div>
  <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </div>
+<div id="killFeed" aria-live="polite" aria-label="Eliminaciones recientes"></div>
 <div id="damageLayer" aria-hidden="true"></div>
 
 <button id="adminToggle" type="button" title="Panel del creador (F2)">⚙ PANEL CREADOR · F2</button>
@@ -1666,13 +1668,26 @@ if(!window.THREE){
   });
   socket.on("elimination",data=>{
    if(!data) return;
-   if(data.attacker===myId){kills=data.attackerKills ?? kills+1;$("kills").textContent=kills;setToast("¡Eliminación!");}
+   if(data.attacker===myId){
+    kills=data.attackerKills ?? kills+1;$("kills").textContent=kills;
+    setToast(data.killStreak>=3?"¡RACHA x"+data.killStreak+"!":"¡Eliminación!");
+   }
    if(data.victim===myId){
     deaths++;$("deaths").textContent=deaths;setToast("Has sido eliminado");
     if(data.attacker){
      deathCam={killerId:String(data.attacker),until:performance.now()+3000};
      if(document.pointerLockElement)document.exitPointerLock();
     }
+   }
+   const feed=$("killFeed");
+   if(feed){
+    const row=document.createElement("div");row.className="killFeedItem";
+    const attacker=document.createElement("b");attacker.textContent=data.attackerName||"Entorno";
+    const victimName=document.createElement("span");victimName.textContent="  ✦  "+(data.victimName||"Jugador");
+    row.append(attacker,victimName);
+    if(data.killStreak>=3){const streak=document.createElement("span");streak.className="streak";streak.textContent="  ·  RACHA x"+data.killStreak;row.append(streak);}
+    feed.prepend(row);while(feed.children.length>4)feed.lastElementChild.remove();
+    setTimeout(()=>row.remove(),4800);
    }
    const victim=remotePlayers.get(String(data.victim));
    if(victim&&!victim.deathAt){victim.deathAt=performance.now();victim.deathBaseY=victim.model.position.y;victim.deathSide=1;}
