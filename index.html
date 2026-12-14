@@ -220,6 +220,62 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 @media(max-height:560px){.lobbyTop{height:42px}.lobbyBody{padding-top:5px}.lobbyPromo{min-height:90px}.lobbyMode{padding:9px}.lobbyAvatar{transform:scale(.78)}.lobbyBottom{padding-top:5px;padding-bottom:7px}.lobbySkinPanel .choice,.lobbyWeaponPanel .choice{min-height:55px}}
 @media(prefers-reduced-motion:reduce){.lobbyAvatar{animation:none}}
 
+
+/* ACABADO ELITE: profundidad, jerarquia visual y microdetalles */
+#lobby{position:relative;isolation:isolate}
+#lobby:before{content:"";position:absolute;inset:58px 0 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#1b75a326,transparent 42%),radial-gradient(ellipse at 8% 85%,#00c8ff12,transparent 28%),radial-gradient(ellipse at 95% 15%,#a34cff16,transparent 30%);opacity:.95}
+.lobbyTop{position:relative}
+.lobbyTop:after{content:"";position:absolute;bottom:-1px;left:0;width:38%;height:1px;background:linear-gradient(90deg,transparent,#67efff,transparent);filter:drop-shadow(0 0 5px #67efff)}
+.lobbyNav span{position:relative;cursor:default;transition:color .18s,background .18s,transform .18s}
+.lobbyNav span.active:after{content:"";position:absolute;left:20%;right:20%;bottom:3px;height:2px;border-radius:4px;background:#1a2933;box-shadow:0 0 8px #fff}
+.lobbyProfile{padding:5px 8px 5px 12px;border:1px solid #8ceeff2b;border-radius:30px;background:#06152399}
+.lobbyPromo,.lobbyMode,.lobbySeason,.lobbySkinPanel,.lobbyWeaponPanel{position:relative;overflow:hidden}
+.lobbyPromo:after,.lobbySeason:after{content:"";position:absolute;right:-35px;top:-42px;width:110px;height:110px;border:1px solid #73eaff25;border-radius:50%;box-shadow:0 0 0 12px #73eaff08,0 0 0 25px #73eaff06}
+.lobbyPromo{background:linear-gradient(135deg,rgba(8,28,47,.94),rgba(10,12,34,.84)),radial-gradient(circle at 75% 20%,#2b8ab877,transparent 55%)}
+.lobbyMode{border-left:2px solid #6beaff}
+.lobbyOnline{display:flex;align-items:center}
+.lobbyOnline i{animation:onlinePulse 1.8s ease-in-out infinite}
+.lobbySeason{border-color:#d5b75d66;background:linear-gradient(145deg,#241e2bcf,#081626eF)}
+.lobbySeason small{color:#ffe28a}
+.lobbySeason strong{letter-spacing:1.4px;text-shadow:0 4px 18px #000}
+.lobbySkinPanel,.lobbyWeaponPanel{background:linear-gradient(145deg,rgba(7,22,39,.94),rgba(4,11,22,.86))}
+.lobbySkinPanel h3,.lobbyWeaponPanel h3{display:flex;align-items:center;gap:8px}
+.lobbySkinPanel h3:after,.lobbyWeaponPanel h3:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#61eaff66,transparent)}
+.lobbySkinPanel .choice,.lobbyWeaponPanel .choice{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;border-color:#8ebbd026;background:linear-gradient(150deg,#193149d9,#091625f2);transition:transform .18s,border-color .18s,box-shadow .18s,background .18s}
+.lobbySkinPanel .choice:hover,.lobbyWeaponPanel .choice:hover{transform:translateY(-3px);border-color:#73eaffaa;background:linear-gradient(150deg,#21425b,#0b1a2a);box-shadow:0 8px 18px #0005}
+.lobbySkinPanel .choice.selected,.lobbyWeaponPanel .choice.selected{border:1px solid #77f0ff;background:linear-gradient(145deg,#174157,#0c2030);box-shadow:inset 0 0 18px #45eaff20,0 0 14px #45eaff24}
+.lobbySkinPanel .choice.selected:after{content:"EQUIPADA";position:absolute;top:5px;right:5px;font-size:6px;letter-spacing:.5px;color:#c7fbff;background:#1b7183;border-radius:3px;padding:3px 4px}
+.lobbySkinPanel .choice.selected .swatch{box-shadow:0 0 0 3px #ffffff18,0 0 18px currentColor}
+.lobbySkinPanel .choice b,.lobbyWeaponPanel .choice b{letter-spacing:.45px}
+.lobbySkinPanel .choice .small,.lobbyWeaponPanel .choice .small{color:#8daec2}
+.lobbyAvatar{filter:drop-shadow(0 0 18px var(--skin-glow)) drop-shadow(0 12px 20px #0009)}
+.avatarAura{height:36px;opacity:.65;filter:blur(22px)}
+.avatarHead{box-shadow:inset -8px -4px 0 #0002,0 0 0 2px #ffffff10}
+.avatarHead:after{content:"";position:absolute;left:5px;top:28px;width:31px;height:8px;border-radius:3px;background:linear-gradient(90deg,#142c40,var(--skin-glow));box-shadow:0 0 10px var(--skin-glow)}
+.avatarTorso{background:linear-gradient(100deg,#172c40 0%,var(--skin-glow) 45%,#20364a 58%,#101d2d 100%);box-shadow:inset 0 0 22px #ffffff22,0 8px 15px #0005}
+.avatarTorso:before{content:"";position:absolute;left:-9px;top:4px;width:106px;height:24px;border-radius:9px 9px 5px 5px;background:linear-gradient(90deg,#20384d,var(--skin-glow),#1a2d41);border:2px solid #324c60}
+.avatarTorso:after{left:34px;top:12px;width:22px;height:88px;border-radius:8px;background:linear-gradient(180deg,#d7e6ec44,#ffffff0a);border:1px solid #ffffff44}
+.avatarArm{box-shadow:inset 5px 0 8px #ffffff15,0 5px 12px #0004}
+.avatarLeg{box-shadow:inset 5px 0 8px #ffffff10,0 7px 12px #0005}
+.avatarLeg:after{content:"";position:absolute;bottom:-3px;left:-5px;width:43px;height:13px;border-radius:5px 5px 3px 3px;background:#111e2c;border:1px solid #527184}
+.avatarCaption{border-color:#8ceeff66;box-shadow:0 8px 30px #0008,0 0 22px #00dfff1a}
+.avatarCaption strong{letter-spacing:1.5px;text-shadow:0 0 14px var(--skin-glow)}
+.lobbyPlatforms i:first-child,.lobbyPlatforms i:last-child{opacity:.55;transform:scale(.82)}
+.lobbyPlatforms i:nth-child(2){height:27px;border-color:#b8faff;background:radial-gradient(ellipse,#66efff77,#07172788 68%);box-shadow:0 0 28px #00dfff88,inset 0 0 15px #8df7ff44}
+.lobbyBottom{border-top-color:#8ceeff3a;box-shadow:0 -12px 32px #0003}
+.lobbyPlayer label{display:flex;align-items:center;gap:7px}
+.lobbyPlayer label:before{content:"";width:6px;height:6px;border-radius:50%;background:#71eaff;box-shadow:0 0 8px #71eaff}
+.lobbyPlayer input{border-color:#52758b88;background:linear-gradient(100deg,#071523,#0b1d30);transition:border-color .18s,box-shadow .18s}
+.lobbyPlayer input:focus{border-color:#6beaff;box-shadow:0 0 0 3px #00dfff20,0 0 18px #00dfff18}
+.lobbyActions #play{position:relative;overflow:hidden;border:1px solid #f5ff9b;transition:transform .18s,filter .18s,box-shadow .18s}
+.lobbyActions #play:before{content:"";position:absolute;top:-60%;left:-35%;width:24%;height:220%;transform:rotate(22deg);background:#ffffff55;filter:blur(8px);transition:left .45s}
+.lobbyActions #play:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 9px 30px #d5ff3e66}
+.lobbyActions #play:hover:before{left:115%}
+.lobbyActions #play:focus-visible,.lobbySkinPanel .choice:focus-visible,.lobbyWeaponPanel .choice:focus-visible{outline:2px solid white;outline-offset:3px}
+@keyframes onlinePulse{0%,100%{opacity:1;box-shadow:0 0 8px #56f0a6}50%{opacity:.55;box-shadow:0 0 2px #56f0a6}}
+@media(max-width:620px){#lobby:before{inset:48px 0 0}.lobbySeason{border-color:#d5b75d55}.lobbySkinPanel .choice.selected:after{font-size:5px;top:3px;right:3px;padding:2px}.lobbyActions #play{letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){.lobbyOnline i{animation:none}.lobbyActions #play:before{display:none}}
+
 </style>
 </head>
 <body>
