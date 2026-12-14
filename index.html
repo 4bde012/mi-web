@@ -431,6 +431,10 @@ input::placeholder{color:#8fa9bb;opacity:1}
 #radarCanvas{display:block;width:100%;height:auto;border-radius:50%;background:#071a28}
 @media(max-width:650px){#radar{right:8px;bottom:82px;width:112px;padding:5px}.radarHead{font-size:8px;padding-bottom:3px}}
 @media(max-height:500px){#radar{width:104px;bottom:62px}}
+/* Radar mejor colocado: compacto, siempre dentro del HUD y sin tapar controles */
+#radar{right:18px;bottom:20px;width:148px;z-index:6;border-color:#65eaff99}
+@media(max-width:650px){#radar{right:10px;bottom:86px;width:108px}}
+@media(max-height:500px){#radar{right:10px;bottom:62px;width:100px}}
 </style>
 </head>
 <body>
@@ -693,6 +697,7 @@ if(!window.THREE){
  const columnBodyMat = material(0x354f68,0x102337,.4,.42);
  const solidPlatforms = [];
  const solidObstacles = [];
+ const solidRamps = [];
 
  // Colisiones físicas de bloques y columnas: dimensiones y altura reales.
  function registerObstacle(x,z,w,d,bottomY,topY){
@@ -841,6 +846,46 @@ if(!window.THREE){
  }
  addBattlePlatform(-36,0,11,9,1.05,pinkMat);
  addBattlePlatform(36,0,11,9,1.05,cyanMat);
+
+ // Rampas transitables: malla sólida visual y superficie inclinada usada por la física.
+ function addArenaRamp(x,z,width,length,height,highAtZ){
+  const halfW=width/2,halfL=length/2;
+  const heightAt=(zz)=>height*(.5-highAtZ*(zz-z)/length);
+  const yHigh=heightAt(z-halfL),yLow=heightAt(z+halfL);
+  const vertices=[
+   -halfW,yHigh,-halfL, halfW,yHigh,-halfL, halfW,yLow,halfL, -halfW,yLow,halfL,
+   -halfW,0,-halfL, halfW,0,-halfL, halfW,0,halfL, -halfW,0,halfL
+  ];
+  const indices=[
+   0,2,1,0,3,2, 4,5,6,4,6,7,
+   0,1,5,0,5,4, 1,2,6,1,6,5,
+   2,3,7,2,7,6, 3,0,4,3,4,7
+  ];
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));
+  geo.setIndex(indices);geo.computeVertexNormals();
+  const rampMesh=new THREE.Mesh(geo,platformSideMat);
+  rampMesh.position.set(x,0,z);rampMesh.castShadow=true;rampMesh.receiveShadow=true;scene.add(rampMesh);
+  // Carriles luminosos laterales y marcas transversales antideslizantes.
+  for(const side of [-1,1]){
+   const rail=box(.16,.12,length,x+side*(halfW-.12),height/2,z,side<0?cyanMat:pinkMat);
+   rail.rotation.x=Math.atan2(height,length)*highAtZ;
+  }
+  for(let i=1;i<=3;i++){
+   const t=i/4,zz=z+highAtZ*(.5-t)*length,yy=height*t;
+   const stripe=box(width-.35,.055,.12,x,yy+.025,zz,goldMat);
+   stripe.rotation.x=Math.atan2(height,length)*highAtZ;
+  }
+  solidRamps.push({x,z,width,length,height,highAtZ});
+ }
+ // Una rampa de acceso para cada plataforma de las cuatro esquinas.
+ for(const sx of [-1,1]) for(const sz of [-1,1]){
+  addArenaRamp(sx*34,sz*45,5.2,9,1.2,sz);
+ }
+ // Dos accesos adicionales a las plataformas laterales.
+ addArenaRamp(-36,10,5,9,1.05,1);
+ addArenaRamp(36,-10,5,9,1.05,-1);
+
  // Al aterrizar se comprueba primero la superficie más alta.
  solidPlatforms.sort((a,b)=>b.topY-a.topY);
 
@@ -988,7 +1033,9 @@ if(!window.THREE){
    if(!entry || !entry.model || entry.deathAt)continue;
    const dx=entry.model.position.x-player.x,dz=entry.model.position.z-player.z;
    const dist=Math.hypot(dx,dz);if(dist>range)continue;
-   const px=cx+dx*scale,pz=cy+dz*scale;
+   // El mapa gira con la cámara: el triángulo siempre apunta hacia delante.
+   const px=cx+(dx*Math.cos(yaw)-dz*Math.sin(yaw))*scale;
+   const pz=cy+(dx*Math.sin(yaw)+dz*Math.cos(yaw))*scale;
    ctx.fillStyle=dist<18?"#ff668d":"#ffd76b";
    ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=8;
    ctx.beginPath();ctx.arc(px,pz,3.8,0,Math.PI*2);ctx.fill();
@@ -1759,10 +1806,22 @@ if(!window.THREE){
    const tryZ=THREE.MathUtils.clamp(oldZ+moveZ,-107,107);
    if(!blockedAt(player.x,tryZ,player.x,oldZ)) player.z=tryZ;
 
+   // Si el jugador pisa una rampa, acompaña su pendiente y no atraviesa la malla.
+   let onRamp=false;
+   for(const ramp of solidRamps){
+    const dx=Math.abs(player.x-ramp.x),dz=player.z-ramp.z;
+    if(dx<=ramp.width/2-PLAYER_RADIUS*.25 && Math.abs(dz)<=ramp.length/2){
+     const surface=ramp.height*(.5-ramp.highAtZ*dz/ramp.length);
+     if(player.y<=surface+.32 && player.y>=surface-.48){
+      player.y=surface;vy=0;grounded=true;onRamp=true;break;
+     }
+    }
+   }
+
    if(adminFlying && creatorVerified){
     const vertical=(keys.Space?1:0)-((keys.ControlLeft||keys.ControlRight)?1:0);
     player.y=THREE.MathUtils.clamp(player.y+vertical*12*dt,0,29.5);vy=0;grounded=false;
-   } else {
+   } else if(!onRamp) {
    if(keys.Space && grounded){vy=9.2;grounded=false;}
    const previousY=player.y;
    vy-=22*dt;
