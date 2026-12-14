@@ -870,6 +870,8 @@ if(!window.THREE){
   for(const side of [-1,1]){
    const rail=box(.16,.12,length,x+side*(halfW-.12),height/2,z,side<0?cyanMat:pinkMat);
    rail.rotation.x=Math.atan2(height,length)*highAtZ;
+   // Laterales con colisión para que no se pueda atravesar el borde de la rampa.
+   registerObstacle(x+side*(halfW-.12),z,.34,length,0,height+.18);
   }
   for(let i=1;i<=3;i++){
    const t=i/4,zz=z+highAtZ*(.5-t)*length,yy=height*t;
