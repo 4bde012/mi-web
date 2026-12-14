@@ -981,6 +981,7 @@ if(!window.THREE){
   socket.on("shotResult",data=>{
    if(data && data.ammo!==undefined){ammo=data.ammo;$("ammo").textContent=ammo;}
    if(data?.weapon&&WEAPONS[data.weapon]){selectedWeapon=data.weapon;updateWeaponAppearance();}
+   updateLabels();
    if(data && data.ok===false && ammo<=0) setToast("Munición agotada");
   });
   socket.on("shotEffect",data=>{
