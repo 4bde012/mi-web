@@ -26,6 +26,39 @@ canvas{display:block}button,input{font:inherit}button{cursor:pointer}
 h1{color:var(--cyan);text-shadow:0 0 18px #00bfff;margin:4px;font-size:clamp(26px,5vw,38px);letter-spacing:2px}h2{font-size:14px;color:#78eaff;margin:16px 0 8px;letter-spacing:1px}.small{font-size:12px;color:#a8c8dc}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.choice{padding:12px 6px;border:1px solid #38516b;border-radius:10px;background:#0b1321;cursor:pointer;font-size:12px;transition:transform .12s,border-color .12s}.choice:hover{transform:translateY(-2px);border-color:#78eaff}.choice.selected{border:2px solid var(--cyan);box-shadow:0 0 12px #00bfff55}.swatch{height:30px;width:30px;border-radius:50%;margin:0 auto 7px;box-shadow:0 0 12px currentColor}input{width:100%;padding:12px;margin:5px 0;background:#070d18;border:1px solid #38516b;border-radius:8px;color:white;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00dfff22}#play{border:0;border-radius:9px;padding:13px 22px;background:linear-gradient(100deg,#00b8e8,#73efff);font-weight:900;color:#03101a;width:100%;margin-top:6px}#play:disabled{opacity:.5;cursor:wait}#message{color:#8defff;min-height:20px;font-size:13px;line-height:1.5}
 @media(max-width:650px){.adminGrid{grid-template-columns:1fr}.adminPlayer{grid-template-columns:1fr}.adminPlayerButtons{justify-content:flex-start;max-width:none}.adminToolbar{grid-template-columns:1fr}#adminPanel{padding:13px;max-height:92vh}}
 @media(max-width:560px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}#brand{font-size:14px;letter-spacing:.5px;top:8px;left:8px}#stats{top:45px;left:7px;gap:4px}#right{top:7px;right:7px;gap:4px}.panel{font-size:10px;padding:6px 7px}#help{font-size:10px;bottom:7px;left:7px;padding:7px}#adminToggle{top:10px;right:8px;font-size:10px;padding:8px 9px;max-width:48vw}.adminGrid{grid-template-columns:1fr}.adminTitle{font-size:17px}#adminPanel{top:5vh;width:96vw;max-height:90vh;padding:12px}}
+
+/* Admin dashboard refresh: information-only layout */
+#adminPanel{width:min(1040px,96vw);padding:clamp(16px,2.4vw,28px);background:radial-gradient(ellipse at 85% 0%,rgba(0,214,255,.13),transparent 38%),linear-gradient(145deg,#071426 0%,#050b17 72%);border:1px solid rgba(65,232,255,.62);border-radius:20px;box-shadow:0 0 0 9999px rgba(0,0,0,.72),0 22px 80px #000b,0 0 38px #00dfff22}
+.adminEyebrow{font-size:10px;font-weight:900;letter-spacing:2.4px;color:#65eaff;margin-bottom:7px}
+.adminTitle{font-size:clamp(19px,3vw,27px);letter-spacing:1.3px;color:#f3fbff;text-shadow:0 0 18px #00cfff55}
+.adminSub{font-size:12px;color:#91a9c1;margin-top:7px}
+.adminHead{padding-bottom:17px;border-bottom:1px solid #24415b}
+.adminGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.adminStat{position:relative;min-width:0;padding:16px;border:1px solid #254660;border-radius:13px;background:linear-gradient(145deg,#10263b,#091727);box-shadow:inset 0 1px #ffffff08}
+.adminStat small{font-size:10px;font-weight:800;letter-spacing:1.1px;color:#85a9c4}
+.adminStat strong{font-size:clamp(17px,2.5vw,24px);color:#eafaff}
+.adminStatHint{display:block;margin-top:5px;font-size:10px;color:#6f8da7}
+.adminToolbar{grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:13px 0}
+.adminToolbar input{min-width:0;margin:0;background:#071321;border-color:#294b64}
+.adminBtn{border-color:#32627e;background:linear-gradient(135deg,#12344a,#0b2031);transition:transform .15s,border-color .15s,filter .15s}
+.adminBtn:hover{transform:translateY(-1px);border-color:#60e9ff;filter:brightness(1.15)}
+.adminBtn.gold{background:linear-gradient(135deg,#4a3a12,#241d0b);border-color:#e5c34c;color:#ffe58a}
+.adminSectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.adminSectionTitle{margin:16px 0 8px;color:#65eaff;font-size:11px;letter-spacing:1.4px}
+.adminSectionHead .adminSectionTitle{margin:0}
+.adminListMeta{font-size:10px;color:#7996ae}
+.adminList{gap:8px;margin-top:10px}
+.adminPlayer{grid-template-columns:minmax(0,1fr);padding:13px 15px;border-color:#1d3b53;border-radius:11px;background:linear-gradient(100deg,#0c1e30,#091523);transition:border-color .15s}
+.adminPlayer:hover{border-color:#3a819d}
+.adminPlayer strong{font-size:13px;color:#e9f8ff}
+.adminPlayer small{font-size:10px;color:#8da9bf}
+.adminPlayerButtons{display:none!important}
+.adminNotice{border-color:#28465e;background:#0b1c2b;color:#9eb8ca}
+.adminStatus{padding:9px 11px;border:1px solid #203e55;border-radius:8px;background:#081624}
+.adminFooter{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:13px;border-top:1px solid #203b51}
+.adminFooter span{font-size:9px;font-weight:800;letter-spacing:1.4px;color:#64849c}
+@media(max-width:650px){.adminGrid{grid-template-columns:1fr}.adminToolbar{grid-template-columns:1fr}.adminFooter{align-items:stretch}.adminFooter .adminBtn{width:100%}}
+
 </style>
 </head>
 <body>
@@ -63,27 +96,27 @@ h1{color:var(--cyan);text-shadow:0 0 18px #00bfff;margin:4px;font-size:clamp(26p
 <div id="adminPanel" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
  <div class="adminHead">
   <div>
-   <h2 class="adminTitle" id="adminTitle">PANEL DEL CREADOR</h2>
-   <div class="adminSub">Solo se muestra cuando Render confirma tu rango de creador.</div>
+   <div class="adminEyebrow">LEGENDS OF ABDE / CONTROL CENTER</div>
+   <h2 class="adminTitle" id="adminTitle">CENTRO DE ADMINISTRACIÓN</h2>
+   <div class="adminSub">Vista de estado del servidor y actividad de jugadores.</div>
   </div>
   <button class="adminBtn gold" id="adminClose" type="button">Cerrar · F2</button>
  </div>
  <div class="adminGrid">
-  <div class="adminStat"><small>Socket ID</small><strong id="adminSocketId">—</strong></div>
-  <div class="adminStat"><small>Conexión</small><strong id="adminConnStatus">Desconectado</strong></div>
-  <div class="adminStat"><small>Jugadores detectados</small><strong id="adminPlayerCount">0</strong></div>
+  <div class="adminStat"><small>ESTADO DE RED</small><strong id="adminConnStatus">Desconectado</strong><span class="adminStatHint">Socket.IO</span></div>
+  <div class="adminStat"><small>JUGADORES CONECTADOS</small><strong id="adminPlayerCount">0</strong><span class="adminStatHint">Usuarios en esta sesión</span></div>
+  <div class="adminStat"><small>IDENTIFICADOR DE SESIÓN</small><strong id="adminSocketId">—</strong><span class="adminStatHint">ID de conexión actual</span></div>
  </div>
- <div class="adminActions">
-  <button class="adminBtn" id="adminRefresh" type="button">↻ Actualizar jugadores</button>
-  <button class="adminBtn" id="adminCopy" type="button">Copiar informe</button>
-  <button class="adminBtn green" id="adminFly" type="button">✈ Activar vuelo</button>
+ <div class="adminToolbar">
+  <input id="adminSearch" type="search" maxlength="40" placeholder="Buscar jugador por nombre o rango" aria-label="Buscar jugador">
+  <button class="adminBtn" id="adminRefresh" type="button">↻ Actualizar vista</button>
  </div>
- <div class="adminNotice">Selecciona un jugador y usa sus acciones. El tick azul se guarda en el servidor. El vuelo es solo para el creador: ESPACIO sube y CTRL baja. No compartas tu clave privada.</div>
- <h3 class="adminSectionTitle">MENSAJE PARA TODOS</h3>
+ <div class="adminSectionHead"><h3 class="adminSectionTitle">JUGADORES EN LÍNEA</h3><span id="adminListMeta" class="adminListMeta">Esperando datos…</span></div>
+ <div id="adminPlayerList" class="adminList"><div class="adminNotice">Esperando el primer estado del servidor…</div></div>
+ <h3 class="adminSectionTitle">AVISO GLOBAL</h3>
  <div class="adminToolbar"><input id="adminBroadcastText" maxlength="180" placeholder="Escribe un aviso para todos los jugadores"><button class="adminBtn gold" id="adminBroadcastSend" type="button">Enviar aviso</button></div>
  <div id="adminStatus" class="adminStatus" aria-live="polite">Panel listo.</div>
- <h2>JUGADORES EN EL SERVIDOR</h2>
- <div id="adminPlayerList" class="adminList"><div class="adminNotice">Esperando el primer estado del servidor…</div></div>
+ <div class="adminFooter"><span>SESIÓN PRIVADA DEL CREADOR</span><button class="adminBtn" id="adminCopy" type="button">Copiar informe de estado</button></div>
 </div>
 
 <div id="start">
@@ -632,39 +665,33 @@ if(!window.THREE){
   $("adminSocketId").textContent = myId || "—";
   $("adminConnStatus").textContent = socket?.connected ? "Conectado" : "Desconectado";
   $("adminPlayerCount").textContent = String(safeList.length);
+  const search = ($("adminSearch")?.value || "").trim().toLocaleLowerCase();
+  const visible = safeList.filter(p => {
+   const name = String(p.name || "Jugador").toLocaleLowerCase();
+   const rank = String(p.rank || "JUGADOR").toLocaleLowerCase();
+   return !search || name.includes(search) || rank.includes(search);
+  });
+  const meta = $("adminListMeta");
+  if(meta) meta.textContent = search ? visible.length + " de " + safeList.length + " coincidencias" : "Actualizado en tiempo real";
   playerList.replaceChildren();
-  if(!safeList.length){
+  if(!visible.length){
    const empty=document.createElement("div"); empty.className="adminNotice";
-   empty.textContent="Todavía no hay jugadores conectados."; playerList.appendChild(empty); return;
+   empty.textContent=search ? "No hay jugadores que coincidan con la búsqueda." : "Todavía no hay jugadores conectados.";
+   playerList.appendChild(empty); return;
   }
-  for(const p of safeList){
-   const row=document.createElement("div"); row.className="adminPlayer"+(selectedAdminPlayerId===p.id?" selected":"");
+  for(const p of visible){
+   const row=document.createElement("div"); row.className="adminPlayer";
    const left=document.createElement("div");
    const name=document.createElement("strong"); name.textContent=String(p.name||"Jugador");
    if(isSponsored(p)){const tick=document.createElement("span");tick.className="blueTick";tick.textContent="✓";tick.title="Tick azul";name.appendChild(tick);}
-   const meta=document.createElement("small");
-   meta.textContent=`${p.rank||"JUGADOR"}${p.id===myId?" · TÚ":""} · ${p.alive===false?"ELIMINADO":"VIVO"} · ${p.health??"—"} HP · Bajas ${p.kills??0} · Muertes ${p.deaths??0} · Arma ${p.weapon||"—"}`;
-   const pos=document.createElement("small");pos.textContent=`ID: ${p.id} · Posición ${(Number(p.x)||0).toFixed(1)}, ${(Number(p.y)||0).toFixed(1)}, ${(Number(p.z)||0).toFixed(1)}`;
-   left.append(name,meta,pos);
-   const actions=document.createElement("div");actions.className="adminPlayerButtons";
-   const addAction=(label,event,cls="")=>{const b=document.createElement("button");b.type="button";b.className="adminBtn "+cls;b.textContent=label;b.addEventListener("click",()=>{selectedAdminPlayerId=p.id;runAdminAction(event,{targetId:String(p.id)});});actions.appendChild(b);};
-   const tickBtn=document.createElement("button");tickBtn.type="button";tickBtn.className="adminBtn sponsorButton"+(isSponsored(p)?" gold":"");tickBtn.textContent=isSponsored(p)?"✓ Quitar tick":"✓ Dar tick";tickBtn.addEventListener("click",()=>{selectedAdminPlayerId=p.id;if(!socket?.connected){adminMessage("Servidor desconectado.",true);return;}socket.emit("sponsor:set",{playerId:String(p.id),sponsored:!isSponsored(p)});});actions.appendChild(tickBtn);
-   if(p.id!==myId && !p.isCreator){
-    addAction("Eliminar","admin:kill","danger");
-    addAction("Curar","admin:heal","green");
-    addAction("Revivir","admin:revive");
-    addAction("Traer aquí","admin:teleport");
-    addAction("Expulsar","admin:kick","danger");
-    const select=document.createElement("select");select.className="adminBtn";select.setAttribute("aria-label","Cambiar arma");
-    [["pulse","Pulse Rifle"],["plasma","Plasma Destroyer"],["rapid","Neon Rapid SMG"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;if(p.weapon===v)o.selected=true;select.appendChild(o);});
-    select.addEventListener("change",()=>{selectedAdminPlayerId=p.id;runAdminAction("admin:setWeapon",{targetId:String(p.id),weapon:select.value});});actions.appendChild(select);
-   }
-   row.append(left,actions);row.addEventListener("click",e=>{if(e.target===row||e.target===left||e.target===name||e.target===meta||e.target===pos){selectedAdminPlayerId=p.id;updateAdminPanel(lastServerPlayers);}});playerList.appendChild(row);
+   const metaLine=document.createElement("small");
+   metaLine.textContent=String(p.rank||"JUGADOR") + (p.id===myId ? " · ESTA SESIÓN" : "") + (p.isCreator ? " · CREADOR" : "");
+   left.append(name,metaLine);
+   row.append(left); playerList.appendChild(row);
   }
- }
+ } 
  function adminMessage(message,isError=false){const el=$("adminStatus");if(el){el.textContent=message;el.style.color=isError?"#ff8795":"#7af0b9";}setToast(message);}
  function runAdminAction(event,payload){if(!socket?.connected){adminMessage("Servidor desconectado.",true);return;}if(!creatorVerified){adminMessage("No tienes permisos de creador.",true);return;}socket.emit(event,payload);}
- $("adminFly").addEventListener("click",()=>{adminFlying=!adminFlying;runAdminAction("admin:toggleFly",{enabled:adminFlying});});
  $("adminBroadcastSend").addEventListener("click",()=>{const message=$("adminBroadcastText").value.trim();if(!message){adminMessage("Escribe un aviso primero.",true);return;}runAdminAction("admin:broadcast",{message});$("adminBroadcastText").value="";});
  function toggleAdminPanel(force){
   if(!creatorVerified){ setToast("No eres creador verificado. Antes de entrar, escribe la CREATOR_KEY de Render en el campo de clave."); return; }
@@ -676,6 +703,7 @@ if(!window.THREE){
  $("adminToggle").addEventListener("click",()=>toggleAdminPanel());
  $("adminClose").addEventListener("click",()=>toggleAdminPanel(false));
  $("adminRefresh").addEventListener("click",()=>updateAdminPanel(lastServerPlayers));
+ $("adminSearch").addEventListener("input",()=>updateAdminPanel(lastServerPlayers));
  $("adminCopy").addEventListener("click",async()=>{
   const report=[
    "LEGENDS OF ABDE - INFORME DEL CLIENTE",
@@ -747,7 +775,6 @@ if(!window.THREE){
   });
   socket.on("admin:actionResult",data=>{if(!data)return;adminMessage(data.message|| (data.ok?"Acción completada.":"La acción ha fallado."),!data.ok);if(creatorVerified)socket.emit("admin:getPlayers");});
   socket.on("admin:error",message=>adminMessage(String(message||"Permiso denegado."),true));
-  socket.on("admin:flyStatus",data=>{adminFlying=Boolean(data?.enabled);$("adminFly").textContent=adminFlying?"✈ Desactivar vuelo":"✈ Activar vuelo";adminMessage(adminFlying?"Vuelo activado: ESPACIO sube, CTRL baja.":"Vuelo desactivado.");});
   socket.on("admin:teleported",p=>{if(!p)return;player.x=Number(p.x)||0;player.y=Number(p.y)||0;player.z=Number(p.z)||0;syncCamera();});
   socket.on("admin:weaponChanged",data=>{if(data?.weapon&&WEAPONS[data.weapon]){selectedWeapon=data.weapon;ammo=Number(data.ammo)||0;updateWeaponAppearance();}});
   socket.on("joined",data=>{
