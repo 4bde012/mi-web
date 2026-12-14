@@ -867,31 +867,78 @@ if(!window.THREE){
   stripe.rotation.y=-a;
  }
 
- // Arma en primera persona
+ // Armas 3D de primera persona: siluetas y piezas distintas por categoría.
  const weaponGroup = new THREE.Group();
  camera.add(weaponGroup);
  scene.add(camera);
-
  const handMat = material(0x956044);
- const gunBody = new THREE.Mesh(new THREE.BoxGeometry(.30,.22,.78),material(0x152335));
- gunBody.position.set(.43,-.34,-.76); weaponGroup.add(gunBody);
- const gunBarrel = new THREE.Mesh(new THREE.CylinderGeometry(.052,.072,.58,14),cyanMat);
- gunBarrel.rotation.x=Math.PI/2; gunBarrel.position.set(.43,-.30,-1.24); weaponGroup.add(gunBarrel);
- const gunTop = new THREE.Mesh(new THREE.BoxGeometry(.14,.075,.48),goldMat);
- gunTop.position.set(.43,-.19,-.84); weaponGroup.add(gunTop);
- const gunGrip = new THREE.Mesh(new THREE.BoxGeometry(.13,.25,.16),material(0x101b2a));
- gunGrip.position.set(.43,-.52,-.62); gunGrip.rotation.x=-.18; weaponGroup.add(gunGrip);
- const gunStock = new THREE.Mesh(new THREE.BoxGeometry(.24,.18,.25),material(0x263b50));
- gunStock.position.set(.43,-.33,-.36); weaponGroup.add(gunStock);
- const gunSight = new THREE.Mesh(new THREE.BoxGeometry(.08,.10,.10),material(0xffffff,0x00dfff));
- gunSight.position.set(.43,-.105,-.93); weaponGroup.add(gunSight);
- const muzzleGlow = new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),new THREE.MeshBasicMaterial({color:0x00eaff}));
- muzzleGlow.position.set(.43,-.30,-1.54); weaponGroup.add(muzzleGlow);
+ const weaponModels = {};
+ const weaponAccents = {};
+ const weaponPart = (group,geometry,mat,x,y,z,rx=0,ry=0,rz=0) => {
+  const mesh=new THREE.Mesh(geometry,mat);
+  mesh.position.set(x,y,z);mesh.rotation.set(rx,ry,rz);
+  mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);return mesh;
+ };
+ const makeWeaponModel = (id,color) => {
+  const group=new THREE.Group();
+  const dark=new THREE.MeshStandardMaterial({color:0x101b2b,metalness:.82,roughness:.27});
+  const body=new THREE.MeshStandardMaterial({color:0x20364a,metalness:.72,roughness:.3});
+  const accent=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.05,metalness:.35,roughness:.22});
+  const glass=new THREE.MeshStandardMaterial({color:0x9df8ff,emissive:color,emissiveIntensity:.65,metalness:.15,roughness:.12});
+  weaponAccents[id]=accent;
+  const box=(w,h,d,x,y,z,mat=body)=>weaponPart(group,new THREE.BoxGeometry(w,h,d),mat,x,y,z);
+  const tube=(r1,r2,len,x,y,z,mat=accent,segments=16)=>weaponPart(group,new THREE.CylinderGeometry(r1,r2,len,segments),mat,x,y,z,Math.PI/2);
+  // Receptor, empuñadura y apoyo común.
+  box(.34,.23,.70,.43,-.35,-.78,dark);
+  box(.29,.12,.43,.43,-.245,-.82,body);
+  box(.14,.28,.18,.43,-.53,-.60,dark);
+  box(.25,.13,.28,.43,-.34,-.39,body);
+  box(.08,.07,.45,.43,-.205,-.84,accent);
+  if(id==="pulse"){
+   box(.13,.13,.62,.43,-.29,-1.22,body);
+   tube(.065,.075,.62,.43,-.30,-1.48,accent,20);
+   box(.12,.10,.46,.43,-.13,-1.04,accent);
+   box(.10,.09,.28,.43,-.075,-.86,glass);
+   for(const side of [-1,1]){box(.055,.20,.48,.43+side*.19,-.32,-.83,dark);box(.035,.12,.35,.43+side*.19,-.31,-.85,accent);}
+   box(.22,.07,.28,.43,-.17,-.47,body);
+  }else if(id==="plasma"){
+   box(.39,.30,.64,.43,-.32,-1.05,body);
+   tube(.13,.16,.58,.43,-.30,-1.48,accent,20);
+   tube(.19,.19,.09,.43,-.30,-1.26,glass,24);
+   for(let i=0;i<3;i++){const coil=weaponPart(group,new THREE.TorusGeometry(.105,.025,8,20),accent,.43,-.30,-.91-i*.16,Math.PI/2);coil.scale.set(1,1,.8);}
+   box(.28,.10,.32,.43,-.10,-.91,accent);
+   box(.20,.08,.20,.43,-.045,-.91,glass);
+   for(const side of [-1,1])box(.08,.20,.40,.43+side*.23,-.33,-1.02,dark);
+  }else if(id==="rapid"){
+   box(.27,.20,.53,.43,-.34,-.92,body);
+   tube(.045,.055,.38,.43,-.30,-1.30,accent,14);
+   box(.10,.10,.34,.43,-.18,-.99,accent);
+   box(.18,.30,.17,.43,-.55,-.84,dark);
+   box(.22,.09,.20,.43,-.18,-.56,body);
+   for(let i=0;i<4;i++)box(.035,.08,.18,.43-.12+i*.08,-.22,-1.10,accent);
+   box(.08,.08,.26,.43,-.12,-.75,glass);
+  }else{
+   box(.40,.27,.76,.43,-.34,-.91,dark);
+   box(.30,.12,.55,.43,-.20,-.97,accent);
+   tube(.085,.10,.68,.43,-.30,-1.48,accent,20);
+   tube(.15,.15,.07,.43,-.30,-1.25,glass,24);
+   box(.16,.12,.52,.43,-.10,-.94,accent);
+   box(.20,.10,.20,.43,-.035,-.78,glass);
+   for(const side of [-1,1]){box(.09,.24,.55,.43+side*.24,-.31,-.88,accent);box(.07,.08,.30,.43+side*.29,-.20,-.88,glass);}
+   box(.22,.12,.30,.43,-.53,-.52,accent);
+  }
+  const muzzle=weaponPart(group,new THREE.SphereGeometry(id==="plasma"?.105:.075,14,10),new THREE.MeshBasicMaterial({color}),.43,-.30,-1.82);
+  muzzle.userData.isMuzzle=true;
+  group.userData.muzzle=muzzle;
+  group.visible=false;
+  weaponGroup.add(group);
+  weaponModels[id]=group;
+ };
+ for(const [id,data] of Object.entries(WEAPONS))makeWeaponModel(id,data.color);
  const forearm = new THREE.Mesh(new THREE.BoxGeometry(.19,.22,.48),handMat);
- forearm.position.set(.43,-.48,-.30); forearm.rotation.x=-.22; weaponGroup.add(forearm);
+ forearm.position.set(.43,-.48,-.30);forearm.rotation.x=-.22;weaponGroup.add(forearm);
  const hand = new THREE.Mesh(new THREE.BoxGeometry(.16,.15,.18),handMat);
- hand.position.set(.43,-.42,-.58); weaponGroup.add(hand);
-
+ hand.position.set(.43,-.42,-.58);weaponGroup.add(hand);
  const player = {x:0,y:0,z:55};
 
  function syncCamera(){
@@ -904,11 +951,18 @@ if(!window.THREE){
  function updateWeaponAppearance(){
   const skin = SKINS[selectedSkin];
   const weapon = WEAPONS[selectedWeapon];
-  gunBarrel.material=material(weapon.color,weapon.color,.55,.18);
-  gunBody.material=material(skin.armor,skin.glow,.75,.22);
-  gunTop.material=material(weapon.color,weapon.color,.5,.2);
-  gunSight.material=material(0xffffff,weapon.color);
-  muzzleGlow.material.color.setHex(weapon.color);
+  for(const [id,model] of Object.entries(weaponModels)){
+   model.visible=id===selectedWeapon;
+   if(id===selectedWeapon){
+    model.traverse(part=>{
+     if(part.isMesh && part.material && part.material.emissive){
+      part.material.emissive.setHex(weapon.color);
+     }
+    });
+   }
+  }
+  weaponGroup.position.y=selectedWeapon==="plasma"?-.025:0;
+  weaponGroup.position.x=selectedWeapon==="rapid"?.015:0;
   updateLabels();
   $("ammo").textContent=ammo;
  }
