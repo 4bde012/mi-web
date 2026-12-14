@@ -19,12 +19,12 @@ canvas{display:block}button,input{font:inherit}button{cursor:pointer}
 #toast{position:absolute;top:67%;left:50%;transform:translateX(-50%);max-width:90vw;color:var(--gold);font-weight:900;text-align:center;text-shadow:0 0 12px #ffae00;white-space:pre-wrap}
 #adminToggle{position:fixed;z-index:60;top:14px;right:14px;pointer-events:auto;display:block;border:2px solid #ffd65a;background:rgba(52,39,7,.97);color:#ffdf7a;border-radius:10px;padding:10px 14px;font-weight:900;box-shadow:0 0 22px #ffc92877;cursor:pointer}
 #adminToggle:hover{background:#5a430c;transform:translateY(-1px)}
-#adminPanel{position:fixed;z-index:55;top:6vh;left:50%;transform:translateX(-50%);display:none;width:min(980px,96vw);max-height:88vh;overflow:auto;padding:20px;background:rgba(5,13,27,.985);border:2px solid var(--gold);border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.62),0 0 45px #ffc92866;pointer-events:auto;overscroll-behavior:contain}
-.adminHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adminTitle{margin:0;color:var(--gold);font-size:20px;letter-spacing:1px}.adminSub{font-size:12px;color:#a9bfd0;margin:5px 0 14px}.adminGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.adminStat{padding:10px;border-radius:9px;border:1px solid #53657b;background:#0c1b2e}.adminStat small{display:block;color:#9eb3c9}.adminStat strong{display:block;margin-top:5px;font-size:18px;color:#fff;overflow-wrap:anywhere}.adminList{display:grid;gap:7px;margin-top:10px}.adminPlayer{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,auto);gap:12px;align-items:center;padding:12px;border:1px solid #243d56;border-radius:8px;background:#091525}.adminPlayer strong{display:block;overflow-wrap:anywhere}.adminPlayer small{display:block;color:#9bb3c9;margin-top:3px;overflow-wrap:anywhere}.adminActions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.adminPlayerButtons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:440px}.adminPlayerButtons .adminBtn{font-size:11px;padding:7px 8px}.adminBtn.danger{border-color:#ff5d72;color:#ff8795;background:#35121c}.adminBtn.green{border-color:#52e0a2;color:#7af0b9}.adminToolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0}.adminToolbar input{margin:0}.adminSectionTitle{margin:18px 0 8px;color:var(--cyan);font-size:13px}.adminStatus{font-size:12px;color:#a9bfd0;min-height:18px;margin:8px 0}.adminPlayer.selected{border-color:var(--gold);box-shadow:0 0 0 1px #ffd65a44}.adminBtn{border:1px solid #3e7892;background:#10283a;color:#eafaff;border-radius:8px;padding:9px 11px}.adminBtn.gold{border-color:var(--gold);color:var(--gold)}.adminNotice{border:1px solid #4d6073;border-radius:8px;padding:10px;font-size:12px;color:#adbed0;line-height:1.5;margin:10px 0}.blueTick{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;border-radius:50%;background:#168bff;color:#fff;font:bold 12px Arial;box-shadow:0 0 8px #168bff66;flex-shrink:0}.sponsorButton{font-size:11px;white-space:nowrap;padding:7px 8px}
+#adminPanel{position:fixed;z-index:55;top:4vh;left:50%;transform:translateX(-50%);display:none;width:min(1080px,96vw);max-height:92vh;overflow:auto;padding:22px;background:linear-gradient(145deg,rgba(8,22,40,.99),rgba(3,9,20,.99));border:1px solid #ffd65a;border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.72),0 0 55px #ffc92844;pointer-events:auto;overscroll-behavior:contain;scrollbar-color:#42647e #071321}
+.adminHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adminTitle{margin:0;color:var(--gold);font-size:20px;letter-spacing:1px}.adminSub{font-size:12px;color:#a9bfd0;margin:5px 0 14px}.adminGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0}.adminStat{padding:13px;border-radius:11px;border:1px solid #35516b;background:linear-gradient(145deg,#10243a,#091525);box-shadow:inset 0 1px #ffffff0a}.adminStat small{display:block;color:#9eb3c9}.adminStat strong{display:block;margin-top:5px;font-size:18px;color:#fff;overflow-wrap:anywhere}.adminList{display:grid;gap:7px;margin-top:10px}.adminPlayer{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,auto);gap:12px;align-items:center;padding:13px;border:1px solid #29445f;border-radius:11px;background:linear-gradient(110deg,#0d1d30,#081321);transition:border-color .15s,background .15s}.adminPlayer:hover{border-color:#4b9db9;background:#10243a}.adminPlayer strong{display:block;overflow-wrap:anywhere}.adminPlayer small{display:block;color:#9bb3c9;margin-top:3px;overflow-wrap:anywhere}.adminActions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.adminPlayerButtons{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:440px}.adminPlayerButtons .adminBtn{font-size:11px;padding:7px 8px}.adminBtn.danger{border-color:#ff5d72;color:#ff8795;background:#35121c}.adminBtn.green{border-color:#52e0a2;color:#7af0b9}.adminToolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0}.adminToolbar input{margin:0}.adminSectionTitle{margin:18px 0 8px;color:var(--cyan);font-size:13px}.adminStatus{font-size:12px;color:#a9bfd0;min-height:18px;margin:8px 0}.adminPlayer.selected{border-color:var(--gold);box-shadow:0 0 0 1px #ffd65a44}.adminBtn{border:1px solid #3e7892;background:#10283a;color:#eafaff;border-radius:8px;padding:9px 11px}.adminBtn.gold{border-color:var(--gold);color:var(--gold)}.adminNotice{border:1px solid #38536c;border-radius:10px;padding:12px;font-size:12px;color:#b8cbdc;line-height:1.55;margin:10px 0;background:#0b1a2b}.adminRosterHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}.adminRosterHead h2{margin:8px 0;color:var(--cyan)}.adminRosterHead input{width:min(360px,100%);margin:8px 0;background:#071321}.adminHead{position:sticky;top:-22px;z-index:2;padding:4px 0 10px;background:linear-gradient(180deg,#081629 80%,transparent)}.blueTick{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;border-radius:50%;background:#168bff;color:#fff;font:bold 12px Arial;box-shadow:0 0 8px #168bff66;flex-shrink:0}.sponsorButton{font-size:11px;white-space:nowrap;padding:7px 8px}
 #start{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at 50% 20%,#174369 0%,#091225 48%,#030611 100%);overflow:auto}
 #card{width:min(720px,100%);max-height:96vh;overflow:auto;text-align:center;padding:22px;background:rgba(9,19,35,.97);border:1px solid #35dfff;border-radius:18px;box-shadow:0 0 40px #00bfff24}
 h1{color:var(--cyan);text-shadow:0 0 18px #00bfff;margin:4px;font-size:clamp(26px,5vw,38px);letter-spacing:2px}h2{font-size:14px;color:#78eaff;margin:16px 0 8px;letter-spacing:1px}.small{font-size:12px;color:#a8c8dc}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.choice{padding:12px 6px;border:1px solid #38516b;border-radius:10px;background:#0b1321;cursor:pointer;font-size:12px;transition:transform .12s,border-color .12s}.choice:hover{transform:translateY(-2px);border-color:#78eaff}.choice.selected{border:2px solid var(--cyan);box-shadow:0 0 12px #00bfff55}.swatch{height:30px;width:30px;border-radius:50%;margin:0 auto 7px;box-shadow:0 0 12px currentColor}input{width:100%;padding:12px;margin:5px 0;background:#070d18;border:1px solid #38516b;border-radius:8px;color:white;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00dfff22}#play{border:0;border-radius:9px;padding:13px 22px;background:linear-gradient(100deg,#00b8e8,#73efff);font-weight:900;color:#03101a;width:100%;margin-top:6px}#play:disabled{opacity:.5;cursor:wait}#message{color:#8defff;min-height:20px;font-size:13px;line-height:1.5}
-@media(max-width:650px){.adminGrid{grid-template-columns:1fr}.adminPlayer{grid-template-columns:1fr}.adminPlayerButtons{justify-content:flex-start;max-width:none}.adminToolbar{grid-template-columns:1fr}#adminPanel{padding:13px;max-height:92vh}}
+@media(max-width:650px){.adminGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.adminPlayer{grid-template-columns:1fr}.adminPlayerButtons{justify-content:flex-start;max-width:none}.adminToolbar{grid-template-columns:1fr}#adminPanel{padding:13px;max-height:92vh}}
 @media(max-width:560px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}#brand{font-size:14px;letter-spacing:.5px;top:8px;left:8px}#stats{top:45px;left:7px;gap:4px}#right{top:7px;right:7px;gap:4px}.panel{font-size:10px;padding:6px 7px}#help{font-size:10px;bottom:7px;left:7px;padding:7px}#adminToggle{top:10px;right:8px;font-size:10px;padding:8px 9px;max-width:48vw}.adminGrid{grid-template-columns:1fr}.adminTitle{font-size:17px}#adminPanel{top:5vh;width:96vw;max-height:90vh;padding:12px}}
 
 /* Skin select: acabado premium y mejor lectura */
@@ -89,7 +89,8 @@ h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
  <div class="adminGrid">
   <div class="adminStat"><small>Socket ID</small><strong id="adminSocketId">—</strong></div>
   <div class="adminStat"><small>Conexión</small><strong id="adminConnStatus">Desconectado</strong></div>
-  <div class="adminStat"><small>Jugadores detectados</small><strong id="adminPlayerCount">0</strong></div>
+  <div class="adminStat"><small>Jugadores conectados</small><strong id="adminPlayerCount">0</strong></div>
+  <div class="adminStat"><small>En partida</small><strong id="adminAliveCount">0</strong></div>
  </div>
  <div class="adminActions">
   <button class="adminBtn" id="adminRefresh" type="button">↻ Actualizar jugadores</button>
@@ -100,7 +101,10 @@ h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
  <h3 class="adminSectionTitle">MENSAJE PARA TODOS</h3>
  <div class="adminToolbar"><input id="adminBroadcastText" maxlength="180" placeholder="Escribe un aviso para todos los jugadores"><button class="adminBtn gold" id="adminBroadcastSend" type="button">Enviar aviso</button></div>
  <div id="adminStatus" class="adminStatus" aria-live="polite">Panel listo.</div>
- <h2>JUGADORES EN EL SERVIDOR</h2>
+ <div class="adminRosterHead">
+  <h2>JUGADORES EN EL SERVIDOR</h2>
+  <input id="adminPlayerFilter" type="search" maxlength="40" placeholder="Buscar por nombre, rango o ID…">
+ </div>
  <div id="adminPlayerList" class="adminList"><div class="adminNotice">Esperando el primer estado del servidor…</div></div>
 </div>
 
@@ -568,108 +572,111 @@ if(!window.THREE){
  }
 
  function createAvatar(skinId,name,rank,sponsored=false,weaponId="pulse"){
-  const s = SKINS[skinId] || SKINS.cyber;
-  const group = new THREE.Group();
-  const armor = material(s.armor,s.glow,.72,.24);
-  const neon = material(s.color,s.glow,.48,.2);
-  const dark = material(0x080f1c,0x071827,.72,.3);
-  const trim = material(0x9bb7ca,s.glow,.82,.2);
+  const skin=SKINS[skinId]||SKINS.cyber;
+  const group=new THREE.Group();
+  const armor=material(skin.armor,skin.glow,.72,.24);
+  const neon=material(skin.color,skin.glow,.48,.2);
+  const dark=material(0x080f1c,0x071827,.72,.3);
+  const trim=material(0x9bb7ca,skin.glow,.82,.2);
+  const gold=goldMat;
+  const makePart=(parent,w,h,d,x,y,z,mat)=>{
+   const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+   mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
+  };
+  const makeSphere=(parent,r,x,y,z,mat,sx=1,sy=1,sz=1)=>{
+   const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,14,12),mat);
+   mesh.position.set(x,y,z);mesh.scale.set(sx,sy,sz);mesh.castShadow=true;parent.add(mesh);return mesh;
+  };
 
-  function part(w,h,d,x,y,z,mat,bevel=.035){
-   const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
-   mesh.position.set(x,y,z);
-   mesh.castShadow = true;
-   mesh.receiveShadow = true;
-   group.add(mesh);
-   return mesh;
-  }
-  function sphere(radius,x,y,z,mat,scaleX=1,scaleY=1,scaleZ=1){
-   const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius,12,10),mat);
-   mesh.position.set(x,y,z); mesh.scale.set(scaleX,scaleY,scaleZ);
-   mesh.castShadow = true; group.add(mesh); return mesh;
-  }
+  // Cuerpo: torso compacto y cuello corto para que el casco apoye sobre los hombros.
+  makePart(group,.78,.76,.44,0,1.08,0,armor);
+  makePart(group,.58,.20,.48,0,1.47,0,dark);
+  makePart(group,.82,.20,.48,0,1.43,0,trim);
+  makePart(group,.46,.48,.18,0,1.10,-.30,dark);
+  makePart(group,.48,.62,.20,0,1.22,-.34,dark);
+  makePart(group,.24,.42,.07,0,1.22,-.455,neon);
+  makeSphere(group,.105,0,1.13,.255,neon,1,1,.55);
+  makePart(group,.66,.12,.48,0,.68,0,trim);
 
-  // Silueta de armadura reforzada
-  part(.78,.78,.44,0,1.05,0,armor);
-  part(.58,.52,.55,0,1.69,0,dark);
-  part(.46,.13,.09,0,1.73,.315,neon);
-  part(.24,.27,.09,0,1.12,.265,neon);
-  part(.46,.48,.19,0,1.13,-.30,dark);
-  part(.66,.12,.48,0,.62,0,trim);
-  part(.48,.08,.08,0,1.36,.255,neon);
-
-  // Casco con cresta y laterales luminosos
-  part(.12,.34,.16,0,2.08,-.015,neon);
+  // Casco reconstruido como una sola pieza centrada: sin placas sueltas ni cabeza flotante.
+  const head=new THREE.Group();
+  head.position.set(0,1.91,0);group.add(head);
+  makePart(head,.64,.62,.58,0,0,0,armor);
+  makePart(head,.49,.32,.055,0,-.015,.306,neon);
+  makePart(head,.37,.20,.025,0,-.02,.342,dark);
+  makePart(head,.12,.055,.018,-.115,.015,.36,trim);
+  makePart(head,.12,.055,.018,.115,.015,.36,trim);
+  makePart(head,.43,.12,.075,0,-.245,.29,trim);
+  makePart(head,.70,.09,.62,0,.315,0,armor);
+  makePart(head,.15,.13,.16,0,.425,-.015,neon);
   for(const side of [-1,1]){
-   part(.12,.28,.18,side*.31,1.68,0,trim);
-   part(.08,.18,.10,side*.34,1.69,.08,neon);
-   // Brazos en postura de combate, extendidos hacia el frente.
-   part(.39,.27,.43,side*.55,1.40,0,armor);
-   part(.25,.13,.45,side*.55,1.49,.015,neon);
-   const upper=part(.24,.39,.27,side*.51,1.16,-.12,dark); upper.rotation.x=-.30;
-   const fore=part(.22,.34,.25,side*.49,1.02,-.34,armor); fore.rotation.x=-.48;
-   part(.27,.16,.25,side*.49,.91,-.48,trim);
+   makePart(head,.15,.29,.46,side*.37,-.015,0,dark);
+   makePart(head,.08,.20,.12,side*.40,-.015,.08,neon);
+  }
+  if(skinId==="cyber"){
+   for(const side of [-1,1])makePart(head,.09,.30,.13,side*.40,.12,-.02,neon);
+   makePart(head,.66,.055,.12,0,.25,.02,trim);
+  }else if(skinId==="shadow"){
+   for(const side of [-1,1]){
+    const fin=makePart(head,.14,.48,.16,side*.43,.39,-.04,neon);
+    fin.rotation.z=side*-.20;
+   }
+   makePart(head,.62,.07,.12,0,.25,-.04,neon);
+  }else if(skinId==="inferno"){
+   for(const side of [-1,1]){
+    makePart(head,.15,.30,.15,side*.43,.25,-.02,neon);
+    makePart(head,.10,.18,.12,side*.46,.02,.08,trim);
+   }
+   makePart(head,.48,.09,.13,0,.28,.02,neon);
+  }else if(skinId==="gold"||skinId==="creator"){
+   makePart(head,.72,.10,.60,0,.34,0,gold);
+   for(const side of [-1,1])makePart(head,.13,.34,.15,side*.43,.34,-.02,gold);
+   makePart(head,.16,.22,.14,0,.49,0,gold);
+   if(skinId==="creator")makeSphere(head,.12,0,.60,0,gold,1,1.2,1);
+  }
+
+  // Brazos articulados. El arma queda unida a la mano derecha y apunta al frente (+Z).
+  const arms=[];
+  for(const side of [-1,1]){
+   const pivot=new THREE.Group();pivot.position.set(side*.49,1.39,0);group.add(pivot);
+   makePart(pivot,.38,.25,.40,side*.025,-.015,0,armor);
+   makePart(pivot,.23,.40,.25,0,-.22,.025,dark);
+   const forearm=new THREE.Group();forearm.position.set(0,-.40,.10);pivot.add(forearm);
+   makePart(forearm,.22,.36,.24,0,-.17,.06,armor);
+   makePart(forearm,.25,.13,.26,0,-.30,.09,trim);
+   makePart(forearm,.16,.15,.18,0,-.34,.22,skinId==="gold"?gold:trim);
    if(side===1){
-    const gun=new THREE.Group();
+    const gun=new THREE.Group();gun.position.set(0,-.31,.27);forearm.add(gun);
     const gunDark=material(0x101a2a,0x071827,.82,.22);
-    const gunColor=(WEAPONS[weaponId]||WEAPONS.pulse).color;
-    const gunGlow=material(gunColor,gunColor,.55,.18);
-    const body=new THREE.Mesh(new THREE.BoxGeometry(.24,.20,.62),gunDark); body.position.set(0,0,-.18); gun.add(body);
-    const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.48,12),gunGlow); barrel.rotation.x=Math.PI/2; barrel.position.set(0,.015,-.66); gun.add(barrel);
-    const top=new THREE.Mesh(new THREE.BoxGeometry(.12,.07,.36),gunGlow); top.position.set(0,.13,-.22); gun.add(top);
-    const grip=new THREE.Mesh(new THREE.BoxGeometry(.12,.22,.14),gunDark); grip.position.set(0,-.17,-.08); grip.rotation.x=-.18; gun.add(grip);
-    const sight=new THREE.Mesh(new THREE.BoxGeometry(.07,.08,.08),trim); sight.position.set(0,.14,-.38); gun.add(sight);
-    gun.position.set(side*.49,.94,-.53); gun.rotation.x=-.08;
-    gun.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
-    group.add(gun);
+    const weaponColor=(WEAPONS[weaponId]||WEAPONS.pulse).color;
+    const gunGlow=material(weaponColor,weaponColor,.55,.18);
+    makePart(gun,.24,.19,.48,0,.01,.23,gunDark);
+    makePart(gun,.13,.09,.34,0,.14,.22,gunGlow);
+    const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.42,12),gunGlow);
+    barrel.rotation.x=Math.PI/2;barrel.position.set(0,.015,.66);barrel.castShadow=true;gun.add(barrel);
+    makePart(gun,.13,.22,.14,0,-.15,.12,gunDark);
+    makePart(gun,.07,.07,.09,0,.20,.26,trim);
    }
-   part(.28,.65,.32,side*.20,.36,0,armor);
-   part(.31,.17,.35,side*.20,.66,.025,neon);
-   part(.32,.13,.42,side*.20,.08,.025,dark);
-   // Placas de muslo
-   part(.31,.28,.12,side*.20,.43,.18,trim);
+   arms.push({pivot,forearm,side});
   }
 
-  // Mochila tecnológica y núcleo del pecho
-  part(.48,.62,.20,0,1.22,-.34,dark);
-  part(.24,.42,.07,0,1.22,-.455,neon);
-  sphere(.105,0,1.13,.325,neon,1,1,.5);
-
-  // Identidad visual exclusiva de cada armadura
-  if(skinId === "cyber"){
-   part(.08,.42,.12,-.39,1.82,0,neon);
-   part(.08,.42,.12,.39,1.82,0,neon);
-   part(.72,.07,.12,0,1.91,.02,trim);
-  }else if(skinId === "shadow"){
-   for(const side of [-1,1]){
-    const fin=part(.16,.62,.18,side*.48,1.76,-.04,neon);
-    fin.rotation.z=side*-.24;
-   }
-   part(.68,.08,.12,0,1.93,-.02,neon);
-  }else if(skinId === "inferno"){
-   for(const side of [-1,1]){
-    part(.16,.38,.16,side*.55,1.72,-.02,neon);
-    part(.12,.22,.12,side*.62,1.53,.08,trim);
-   }
-   part(.56,.10,.12,0,1.94,.02,neon);
-  }else if(skinId === "gold" || skinId === "creator"){
-   part(.76,.10,.52,0,1.49,0,goldMat);
-   part(.13,.38,.14,-.42,1.78,-.02,goldMat);
-   part(.13,.38,.14,.42,1.78,-.02,goldMat);
-   part(.16,.34,.14,0,2.12,0,goldMat);
-   part(.72,.08,.08,0,1.98,.02,goldMat);
-  }
-  if(skinId === "creator"){
-   part(.98,.09,.52,0,1.48,0,goldMat);
-   part(.16,.68,.16,-.43,1.08,-.02,goldMat);
-   part(.16,.68,.16,.43,1.08,-.02,goldMat);
-   sphere(.13,0,2.22,0,goldMat,1,1.25,1);
+  // Piernas articuladas con botas anchas para que el ciclo de caminar se lea claramente.
+  const legs=[];
+  for(const side of [-1,1]){
+   const pivot=new THREE.Group();pivot.position.set(side*.21,.72,0);group.add(pivot);
+   makePart(pivot,.30,.38,.30,0,-.19,0,armor);
+   makePart(pivot,.31,.14,.33,0,-.08,.025,neon);
+   makePart(pivot,.27,.35,.28,0,-.53,.015,dark);
+   makePart(pivot,.31,.14,.40,0,-.72,.09,trim);
+   makePart(pivot,.20,.06,.12,0,-.78,.23,neon);
+   legs.push({pivot,side});
   }
 
-  group.add(makeNameTag(name,rank,skinId,sponsored));
+  const tag=makeNameTag(name,rank,skinId,sponsored);
+  tag.position.y=2.92;group.add(tag);
+  group.userData.walkParts={arms,legs,phase:0,blend:0,target:0,baseY:0};
   return group;
  }
-
  function updateRemote(p){
   if(!p || !p.id || p.id === myId) return;
 
@@ -690,9 +697,19 @@ if(!window.THREE){
    remotePlayers.set(p.id,{model,signature});
   }
 
-  const model = remotePlayers.get(p.id).model;
-  model.position.set(Number(p.x)||0,Number(p.y)||0,Number(p.z)||0);
-  model.rotation.y = Number(p.yaw)||0;
+  const entry=remotePlayers.get(p.id);
+  const model=entry.model;
+  const now=performance.now();
+  const x=Number(p.x)||0,z=Number(p.z)||0,y=Number(p.y)||0;
+  if(entry.lastAt){
+   const elapsed=Math.max(.04,(now-entry.lastAt)/1000);
+   const distance=Math.hypot(x-entry.lastX,z-entry.lastZ);
+   model.userData.walkParts.target=distance>.018?THREE.MathUtils.clamp(distance/elapsed/4.2,0,1):0;
+  }
+  entry.lastX=x;entry.lastZ=z;entry.lastAt=now;
+  model.userData.walkParts.baseY=y;
+  model.position.set(x,y,z);
+  model.rotation.y=(Number(p.yaw)||0)+Math.PI;
  }
 
 
@@ -700,15 +717,26 @@ if(!window.THREE){
   const playerList = $("adminPlayerList");
   if(!playerList) return;
   const safeList = Array.isArray(list) ? list.filter(p=>p && p.id) : [];
+  const query=($("adminPlayerFilter")?.value||"").trim().toLowerCase();
   $("adminSocketId").textContent = myId || "—";
   $("adminConnStatus").textContent = socket?.connected ? "Conectado" : "Desconectado";
   $("adminPlayerCount").textContent = String(safeList.length);
+  $("adminAliveCount").textContent = String(safeList.filter(p=>p.alive!==false).length);
   playerList.replaceChildren();
   if(!safeList.length){
    const empty=document.createElement("div"); empty.className="adminNotice";
    empty.textContent="Todavía no hay jugadores conectados."; playerList.appendChild(empty); return;
   }
-  for(const p of safeList){
+  const visibleList=safeList.filter(p=>{
+   const haystack=[p.name,p.rank,p.id,p.weapon].map(v=>String(v||"")).join(" ").toLowerCase();
+   return haystack.includes(query);
+  });
+  if(!visibleList.length){
+   const empty=document.createElement("div");empty.className="adminNotice";
+   empty.textContent=query?"No hay jugadores que coincidan con la búsqueda.":"Todavía no hay jugadores conectados.";
+   playerList.appendChild(empty);return;
+  }
+  for(const p of visibleList){
    const row=document.createElement("div"); row.className="adminPlayer"+(selectedAdminPlayerId===p.id?" selected":"");
    const left=document.createElement("div");
    const name=document.createElement("strong"); name.textContent=String(p.name||"Jugador");
@@ -746,7 +774,8 @@ if(!window.THREE){
  }
  $("adminToggle").addEventListener("click",()=>toggleAdminPanel());
  $("adminClose").addEventListener("click",()=>toggleAdminPanel(false));
- $("adminRefresh").addEventListener("click",()=>updateAdminPanel(lastServerPlayers));
+ $("adminRefresh").addEventListener("click",()=>{if(socket?.connected)socket.emit("admin:getPlayers");updateAdminPanel(lastServerPlayers);});
+ $("adminPlayerFilter").addEventListener("input",()=>updateAdminPanel(lastServerPlayers));
  $("adminCopy").addEventListener("click",async()=>{
   const report=[
    "LEGENDS OF ABDE - INFORME DEL CLIENTE",
@@ -1001,6 +1030,22 @@ if(!window.THREE){
 
   const dt = Math.min((now-previousTime)/1000,.04);
   previousTime = now;
+
+  // Animación procedural de caminata para todos los avatares online.
+  for(const entry of remotePlayers.values()){
+   const model=entry.model,walk=model.userData.walkParts;
+   if(!walk)continue;
+   walk.blend+=(walk.target-walk.blend)*Math.min(1,dt*12);
+   walk.phase+=dt*(8+walk.blend*5)*walk.blend;
+   const swing=Math.sin(walk.phase)*.62*walk.blend;
+   for(const leg of walk.legs)leg.pivot.rotation.x=swing*leg.side;
+   for(const arm of walk.arms){
+    const amount=arm.side===1?.13:.48;
+    arm.pivot.rotation.x=-swing*arm.side*amount;
+    arm.forearm.rotation.x=arm.side===1?-.10-swing*.08:-.48;
+   }
+   model.position.y=walk.baseY+Math.abs(Math.sin(walk.phase*2))*.045*walk.blend;
+  }
 
   // Eliminar trazadores antiguos
   for(let i=tracers.length-1;i>=0;i--){
