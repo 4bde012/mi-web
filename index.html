@@ -1812,7 +1812,7 @@ if(!window.THREE){
     const dx=Math.abs(player.x-ramp.x),dz=player.z-ramp.z;
     if(dx<=ramp.width/2-PLAYER_RADIUS*.25 && Math.abs(dz)<=ramp.length/2){
      const surface=ramp.height*(.5-ramp.highAtZ*dz/ramp.length);
-     if(player.y<=surface+.32 && player.y>=surface-.48){
+     if(player.y<=surface+.32 && player.y>=surface-1.25){
       player.y=surface;vy=0;grounded=true;onRamp=true;break;
      }
     }
@@ -1821,8 +1821,9 @@ if(!window.THREE){
    if(adminFlying && creatorVerified){
     const vertical=(keys.Space?1:0)-((keys.ControlLeft||keys.ControlRight)?1:0);
     player.y=THREE.MathUtils.clamp(player.y+vertical*12*dt,0,29.5);vy=0;grounded=false;
-   } else if(!onRamp) {
-   if(keys.Space && grounded){vy=9.2;grounded=false;}
+   } else {
+   if(keys.Space && grounded){vy=9.2;grounded=false;onRamp=false;}
+   if(!onRamp){
    const previousY=player.y;
    vy-=22*dt;
    const nextY=player.y+vy*dt;
@@ -1835,6 +1836,7 @@ if(!window.THREE){
    }
    if(!landed){player.y=nextY;grounded=false;}
    if(player.y<=0){player.y=0;vy=0;grounded=true;}
+   }
    }
 
    player.x = THREE.MathUtils.clamp(player.x,-107,107);
