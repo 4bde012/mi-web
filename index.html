@@ -558,6 +558,7 @@ let myId = null;
 let yaw = 0, pitch = 0, vy = 0, cameraMotionY = 0;
 let grounded = true;
 let lastShot = 0, lastMove = 0;
+let weaponRecoil = 0, reloadStartedAt = 0, reloadDuration = 1150;
 let health = 100, ammo = 30, kills = 0, deaths = 0;
 let creatorVerified = false;
 let adminFlying = false;
@@ -1444,6 +1445,7 @@ if(!window.THREE){
   });
   socket.on("shotResult",data=>{
    if(data && data.ammo!==undefined){ammo=data.ammo;$("ammo").textContent=ammo;}
+   if(data && data.ok===false && reloadStartedAt){reloadStartedAt=0;setToast(data.message||"No se pudo recargar");}
    if(data?.weapon&&WEAPONS[data.weapon]){selectedWeapon=data.weapon;updateWeaponAppearance();}
    updateLabels();
    if(data && data.ok===false && ammo<=0) setToast("Munición agotada");
@@ -1531,7 +1533,9 @@ if(!window.THREE){
    return;
   }
 
+  if(reloadStartedAt) return;
   lastShot = now;
+  weaponRecoil=Math.min(.24,weaponRecoil+.115);
   socket.emit("shoot",{yaw,pitch});
  }
 
@@ -1542,8 +1546,11 @@ if(!window.THREE){
   if(e.code==="Escape" && $("adminPanel").style.display==="block"){toggleAdminPanel(false);}
   keys[e.code] = true;
 
-  if(e.code === "KeyR" && started && socket?.connected){
+  if(e.code === "KeyR" && started && socket?.connected && !reloadStartedAt){
+   reloadStartedAt=performance.now();
+   weaponRecoil=Math.max(weaponRecoil,.08);
    socket.emit("reload");
+   setToast("Recargando…");
   }
   const weaponKeys={Digit1:"pulse",Digit2:"plasma",Digit3:"rapid",Digit4:"creator"};
   if(weaponKeys[e.code])selectCombatWeapon(weaponKeys[e.code]);
@@ -1592,6 +1599,18 @@ if(!window.THREE){
 
   const dt = Math.min((now-previousTime)/1000,.04);
   previousTime = now;
+
+  // Retroceso suave, balanceo al caminar y animación de recarga del arma en primera persona.
+  weaponRecoil=Math.max(0,weaponRecoil-dt*1.9);
+  const reloadProgress=reloadStartedAt?Math.min(1,(now-reloadStartedAt)/reloadDuration):1;
+  if(reloadStartedAt && reloadProgress>=1) reloadStartedAt=0;
+  const reloadDip=reloadStartedAt?Math.sin(reloadProgress*Math.PI)*.48:0;
+  const movingForSway=started && (keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight);
+  const sway=movingForSway?Math.sin(now*.012)*.012:Math.sin(now*.002)*.003;
+  weaponGroup.position.y=(selectedWeapon==="plasma"?-.025:0)-reloadDip+sway;
+  weaponGroup.position.z=-weaponRecoil*.72;
+  weaponGroup.rotation.x=weaponRecoil*.8+(reloadStartedAt?Math.sin(reloadProgress*Math.PI)*.22:0);
+  weaponGroup.rotation.z=reloadStartedAt?Math.sin(reloadProgress*Math.PI)*.16:sway*.8;
 
   // Animación procedural de caminata para todos los avatares online.
   for(const entry of remotePlayers.values()){
