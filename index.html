@@ -436,6 +436,52 @@ input::placeholder{color:#8fa9bb;opacity:1}
 #radar{right:18px;bottom:20px;width:148px;z-index:6;border-color:#65eaff99}
 @media(max-width:650px){#radar{right:10px;bottom:86px;width:108px}}
 @media(max-height:500px){#radar{right:10px;bottom:62px;width:100px}}
+
+/* TEMPORADA NEON: acabado visual mejorado */
+#start{
+ background:
+  radial-gradient(ellipse at 50% 12%,rgba(0,218,255,.19),transparent 38%),
+  radial-gradient(ellipse at 12% 85%,rgba(119,74,255,.16),transparent 35%),
+  radial-gradient(ellipse at 90% 78%,rgba(255,66,190,.12),transparent 32%),
+  linear-gradient(135deg,#030713 0%,#09182c 48%,#08091c 100%);
+}
+#lobby{position:relative;isolation:isolate}
+#lobby:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.24;background-image:radial-gradient(1px 1px at 12% 22%,#fff 99%,transparent),radial-gradient(1px 1px at 77% 18%,#8ceeff 99%,transparent),radial-gradient(1px 1px at 42% 73%,#fff 99%,transparent),radial-gradient(2px 2px at 88% 62%,#ffe36b 99%,transparent),radial-gradient(1px 1px at 24% 88%,#8ceeff 99%,transparent);background-size:230px 190px}
+.lobbyTop{backdrop-filter:blur(18px);border-bottom-color:#69eaff55;box-shadow:0 10px 35px #0007,inset 0 -1px #ffffff0b}
+.lobbyBrand{font-size:16px;text-shadow:0 0 18px #42dfff55}
+.brandMark{display:grid;place-items:center;width:32px;height:32px;border:1px solid #ffe36b88;border-radius:10px;background:linear-gradient(145deg,#ffe36b22,#ff9b2922);animation:brandPulse 3s ease-in-out infinite}
+.lobbyNav button{position:relative;overflow:hidden;border:1px solid transparent;background:transparent;color:#bfd2e3;padding:10px 12px;border-radius:7px;font-size:10px;font-weight:900;letter-spacing:.8px;transition:color .2s,background .2s,border-color .2s,transform .2s}
+.lobbyNav button:hover{color:#fff;border-color:#65efff66;background:#65efff12;transform:translateY(-2px)}
+.lobbyNav button.active{color:#07131e;background:linear-gradient(110deg,#b8f8ff,#65eaff 55%,#c9b9ff);border-color:#d8fbff;box-shadow:0 0 22px #65eaff55}
+.lobbyProfile{padding:6px 9px;border:1px solid #8ceeff35;border-radius:999px;background:#061426aa;box-shadow:inset 0 1px #ffffff0c}
+.profileDot{box-shadow:0 0 16px #62eaff88}
+.lobbyBody{gap:15px}
+.lobbyPromo,.lobbyMode,.lobbySeason,.lobbySkinPanel,.lobbyWeaponPanel{position:relative;overflow:hidden;border-color:#80eaff55!important;background-color:#07182bd9!important;box-shadow:0 12px 30px #0005,inset 0 1px #ffffff12;backdrop-filter:blur(12px);transition:transform .22s,border-color .22s,box-shadow .22s}
+.lobbyPromo:hover,.lobbyMode:hover,.lobbySeason:hover,.lobbySkinPanel:hover,.lobbyWeaponPanel:hover{transform:translateY(-3px);border-color:#8df5ff!important;box-shadow:0 16px 38px #0007,0 0 22px #3adfff20,inset 0 1px #ffffff18}
+.lobbyPromo:after{content:"✦  ✧  ✦";position:absolute;right:14px;top:14px;color:#ffe36b;font-size:17px;letter-spacing:7px;text-shadow:0 0 14px #ffd65a;animation:twinkle 2.8s ease-in-out infinite}
+.lobbyShowcase{isolation:isolate}
+.lobbyShowcase:before,.lobbyShowcase:after{content:"";position:absolute;left:50%;top:50%;width:min(43vw,390px);aspect-ratio:1;border:1px solid #68eaff38;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);box-shadow:0 0 28px #31dfff17,inset 0 0 28px #31dfff0c;pointer-events:none;z-index:0}
+.lobbyShowcase:after{width:min(54vw,490px);border-color:#b78aff25;transform:translate(-50%,-50%) rotateX(68deg) rotate(25deg);animation:orbitGlow 16s linear infinite}
+.showcaseGlow{background:radial-gradient(circle,#39cfff55 0%,#1852a133 43%,#8e4dff12 62%,transparent 72%);animation:glowBreath 4s ease-in-out infinite}
+.lobbyAvatar{filter:drop-shadow(0 0 20px var(--skin-glow)) drop-shadow(0 0 42px #38dfff55)}
+.avatarCaption{filter:drop-shadow(0 3px 8px #000)}
+.lobbyOnline i{box-shadow:0 0 12px #63ffc0;animation:onlinePulse 1.8s ease-in-out infinite}
+#play{position:relative;overflow:hidden;border:1px solid #d5fbff;background:linear-gradient(105deg,#00b8e8,#75efff 48%,#c6b8ff);box-shadow:0 8px 26px #00cfff33, inset 0 1px #fff9;letter-spacing:.7px;transition:transform .18s,filter .18s,box-shadow .18s}
+#play:hover{transform:translateY(-3px) scale(1.015);filter:brightness(1.12);box-shadow:0 12px 34px #00cfff55}
+#play:active{transform:translateY(0) scale(.99)}
+.lobbyNav button:focus-visible,#play:focus-visible{outline:2px solid #ffe36b;outline-offset:3px}
+#inventory .weaponSlot{backdrop-filter:blur(8px);box-shadow:0 7px 20px #0005,inset 0 1px #ffffff12}
+#inventory .weaponSlot:hover{border-color:#70edff;box-shadow:0 0 18px #40dfff38;transform:translateY(-5px)}
+#inventory .weaponSlot.selected{box-shadow:0 0 20px #ffe36b55,inset 0 0 16px #ffe36b16}
+#killFeed .killFeedItem{backdrop-filter:blur(12px);border-color:#65eaff88;box-shadow:0 8px 28px #0007,0 0 16px #31dfff1c}
+@keyframes brandPulse{0%,100%{box-shadow:0 0 8px #ffd65a18}50%{box-shadow:0 0 20px #ffd65a66}}
+@keyframes twinkle{0%,100%{opacity:.55;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+@keyframes orbitGlow{to{transform:translate(-50%,-50%) rotateX(68deg) rotate(385deg)}}
+@keyframes glowBreath{0%,100%{opacity:.72;transform:scale(.94)}50%{opacity:1;transform:scale(1.07)}}
+@keyframes onlinePulse{0%,100%{opacity:.65}50%{opacity:1;box-shadow:0 0 18px #63ffc0}}
+@media(max-width:760px){.lobbyTop{gap:8px;padding:0 10px}.lobbyNav{gap:2px;overflow-x:auto}.lobbyNav button{padding:8px 7px;font-size:9px}.lobbyBody{padding:12px 10px 6px;gap:8px}.lobbyShowcase:before{width:min(58vw,300px)}.lobbyShowcase:after{width:min(68vw,360px)}}
+@media(prefers-reduced-motion:reduce){.brandMark,.lobbyPromo:after,.lobbyOnline i,.showcaseGlow,.lobbyShowcase:after{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
