@@ -73,7 +73,7 @@ h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
 .healthFill{background:linear-gradient(90deg,#14c979,#a6f36b);box-shadow:0 0 12px #42f5a366}
 .combatAmmo{box-sizing:border-box;min-width:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:linear-gradient(110deg,rgba(5,18,31,.95),rgba(13,40,58,.9));border:1px solid #416d83;border-radius:9px;box-shadow:0 5px 18px #0004}
 .combatAmmo strong{font-size:22px}
-#inventory{left:16px;bottom:16px;transform:none;gap:5px;padding:6px;background:linear-gradient(120deg,rgba(4,13,25,.94),rgba(10,31,48,.9));border:1px solid #47758a;border-radius:10px;box-shadow:0 8px 26px #0006;backdrop-filter:blur(12px)}
+#inventory{left:16px;bottom:16px;transform:none;gap:5px;padding:6px;max-width:calc(100vw - 32px);overflow-x:auto;background:linear-gradient(120deg,rgba(4,13,25,.94),rgba(10,31,48,.9));border:1px solid #47758a;border-radius:10px;box-shadow:0 8px 26px #0006;backdrop-filter:blur(12px)}
 .weaponSlot{width:50px;height:62px;border:1px solid #526c7c;border-radius:7px;background:linear-gradient(145deg,rgba(30,53,72,.96),rgba(7,18,31,.98))}
 .weaponSlot:hover{transform:translateY(-3px);border-color:#00eaff;box-shadow:0 0 14px #00dfff55}
 .weaponSlot.selected{border:2px solid #ffe36b;background:linear-gradient(145deg,#344d42,#152b30);box-shadow:0 0 16px #ffe36b66,inset 0 0 12px #ffe36b18}
@@ -452,7 +452,10 @@ input::placeholder{color:#8fa9bb;opacity:1}
   <button class="weaponSlot selected" data-weapon="pulse" type="button"><small>1</small><span class="slotIcon">⌁</span><b>PULSE</b><em>30</em></button>
   <button class="weaponSlot" data-weapon="plasma" type="button"><small>2</small><span class="slotIcon">✦</span><b>PLASMA</b><em>12</em></button>
   <button class="weaponSlot" data-weapon="rapid" type="button"><small>3</small><span class="slotIcon">»</span><b>RAPID</b><em>50</em></button>
-  <button class="weaponSlot creatorSlot" data-weapon="creator" type="button" hidden><small>4</small><span class="slotIcon">★</span><b>CREATOR</b><em>40</em></button>
+  <button class="weaponSlot" data-weapon="ion" type="button"><small>4</small><span class="slotIcon">ϟ</span><b>ION</b><em>24</em></button>
+  <button class="weaponSlot" data-weapon="frost" type="button"><small>5</small><span class="slotIcon">❄</span><b>FROST</b><em>18</em></button>
+  <button class="weaponSlot" data-weapon="nova" type="button"><small>6</small><span class="slotIcon">✹</span><b>NOVA</b><em>8</em></button>
+  <button class="weaponSlot creatorSlot" data-weapon="creator" type="button" hidden><small>7</small><span class="slotIcon">★</span><b>CREATOR</b><em>40</em></button>
  </div>
  <div id="right">
   <div class="panel">FPS: <span id="fps">0</span></div>
@@ -562,6 +565,9 @@ const WEAPONS = {
  pulse:   {name:"PULSE RIFLE",ammo:30,rate:220,color:0x00dfff},
  plasma:  {name:"PLASMA DESTROYER",ammo:12,rate:500,color:0xb45cff},
  rapid:   {name:"NEON RAPID SMG",ammo:50,rate:100,color:0xff4545},
+ ion:     {name:"ION ARC",ammo:24,rate:180,color:0x55ffd5},
+ frost:   {name:"FROST NOVA",ammo:18,rate:360,color:0x80bfff},
+ nova:    {name:"NOVA CANNON",ammo:8,rate:700,color:0xff8be8},
  creator: {name:"ABDE GOLDEN BLASTER",ammo:20,rate:300,color:0xffc928}
 };
 
@@ -715,13 +721,13 @@ if(!window.THREE){
  }
 
  // ARENA NEÓN: suelo, perímetro y zonas de combate
- box(220,1,220,0,-.5,0,floorMat);
- box(220,12,1,0,6,-110,darkMat);
- box(220,12,1,0,6,110,darkMat);
- box(1,12,220,-110,6,0,darkMat);
- box(1,12,220,110,6,0,darkMat);
+ box(320,1,320,0,-.5,0,floorMat);
+ box(320,14,1,0,7,-160,darkMat);
+ box(320,14,1,0,7,160,darkMat);
+ box(1,14,320,-160,7,0,darkMat);
+ box(1,14,320,160,7,0,darkMat);
 
- const grid = new THREE.GridHelper(218,140,0x00dfff,0x1c3852);
+ const grid = new THREE.GridHelper(318,200,0x00dfff,0x1c3852);
  grid.position.y = .025;
 
  scene.add(grid);
@@ -733,13 +739,13 @@ if(!window.THREE){
   const m = new THREE.Mesh(new THREE.BoxGeometry(w,.035,d),mat);
   m.position.set(x,y,z); scene.add(m); return m;
  }
- groundLine(210,.18,0,-103,lineMat);
- groundLine(210,.18,0,103,lineMat);
- groundLine(.18,210,-103,0,pinkLineMat);
- groundLine(.18,210,103,0,pinkLineMat);
- // Carriles que conducen al centro
- for(const z of [-72,-48,-24,24,48,72]) groundLine(180,.07,0,z,z===-21||z===21?pinkLineMat:lineMat,.04);
- for(const x of [-72,-48,-24,24,48,72]) groundLine(.07,180,x,0,x===-21||x===21?pinkLineMat:lineMat,.04);
+ groundLine(306,.18,0,-153,lineMat);
+ groundLine(306,.18,0,153,lineMat);
+ groundLine(.18,306,-153,0,pinkLineMat);
+ groundLine(.18,306,153,0,pinkLineMat);
+ // Carriles largos y anillos de orientación hacia las nuevas zonas exteriores.
+ for(const z of [-120,-96,-72,-48,-24,24,48,72,96,120]) groundLine(280,.07,0,z,lineMat,.04);
+ for(const x of [-120,-96,-72,-48,-24,24,48,72,96,120]) groundLine(.07,280,x,0,lineMat,.04);
 
  // Gran plataforma central con anillos de luz
  box(28,.35,28,0,.08,0,darkMat);
@@ -847,6 +853,22 @@ if(!window.THREE){
  }
  addBattlePlatform(-36,0,11,9,1.05,pinkMat);
  addBattlePlatform(36,0,11,9,1.05,cyanMat);
+
+ // CUATRO DISTRITOS EXTERIORES: nuevas plataformas para explorar la arena ampliada.
+ for(const sx of [-1,1]) for(const sz of [-1,1]){
+  addBattlePlatform(sx*108,sz*108,18,18,1.5,(sx===sz)?goldMat:pinkMat);
+  addBattlePlatform(sx*132,sz*92,12,12,1.0,(sx===sz)?cyanMat:goldMat);
+ }
+ for(const sx of [-1,1]) for(const sz of [-1,1]){
+  addArenaRamp(sx*108,sz*124,7,14,1.5,sz);
+  const cx=sx*126,cz=sz*126;
+  box(14,3.2,4,cx,1.6,cz,platformSideMat);
+  registerObstacle(cx,cz,14.4,4.4,0,3.4);
+  box(14.2,.14,4.2,cx,3.25,cz,(sx===sz)?pinkMat:cyanMat);
+  const beacon=new THREE.PointLight(sx===sz?0xff35d1:0x00dfff,1.8,24);
+  beacon.position.set(sx*140,8,sz*140);scene.add(beacon);
+  box(3,.3,3,sx*140,7.2,sz*140,goldMat);
+ }
 
  // Rampas transitables: malla sólida visual y superficie inclinada usada por la física.
  function addArenaRamp(x,z,width,length,height,highAtZ){
@@ -1644,7 +1666,7 @@ if(!window.THREE){
    socket.emit("reload");
    setToast("Recargando…");
   }
-  const weaponKeys={Digit1:"pulse",Digit2:"plasma",Digit3:"rapid",Digit4:"creator"};
+  const weaponKeys={Digit1:"pulse",Digit2:"plasma",Digit3:"rapid",Digit4:"ion",Digit5:"frost",Digit6:"nova",Digit7:"creator"};
   if(weaponKeys[e.code])selectCombatWeapon(weaponKeys[e.code]);
 
   if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)){
@@ -1658,7 +1680,7 @@ if(!window.THREE){
  document.querySelectorAll(".weaponSlot").forEach(slot=>slot.addEventListener("click",()=>selectCombatWeapon(slot.dataset.weapon)));
  document.addEventListener("wheel",e=>{
   if(!started||!socket?.connected)return;
-  const available=creatorVerified?["pulse","plasma","rapid","creator"]:["pulse","plasma","rapid"];
+  const available=Object.keys(WEAPONS).filter(id=>id!=="creator"||creatorVerified);
   const index=available.indexOf(selectedWeapon);
   selectCombatWeapon(available[(index+(e.deltaY>0?1:-1)+available.length)%available.length]);
  },{passive:true});
@@ -1818,9 +1840,9 @@ if(!window.THREE){
     return false;
    }
 
-   const tryX=THREE.MathUtils.clamp(oldX+moveX,-107,107);
+   const tryX=THREE.MathUtils.clamp(oldX+moveX,-147,147);
    if(!blockedAt(tryX,oldZ,oldX,oldZ)) player.x=tryX;
-   const tryZ=THREE.MathUtils.clamp(oldZ+moveZ,-107,107);
+   const tryZ=THREE.MathUtils.clamp(oldZ+moveZ,-147,147);
    if(!blockedAt(player.x,tryZ,player.x,oldZ)) player.z=tryZ;
 
    // Si el jugador pisa una rampa, acompaña su pendiente y no atraviesa la malla.
@@ -1856,8 +1878,8 @@ if(!window.THREE){
    }
    }
 
-   player.x = THREE.MathUtils.clamp(player.x,-107,107);
-   player.z = THREE.MathUtils.clamp(player.z,-107,107);
+   player.x = THREE.MathUtils.clamp(player.x,-147,147);
+   player.z = THREE.MathUtils.clamp(player.z,-147,147);
 
    // Realimentación de sprint y salto en la cámara: FOV dinámico y balanceo suave.
    const sprintFov=75+(sprinting&&moving?5:0);
