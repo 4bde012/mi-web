@@ -303,6 +303,50 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 .hubCard small{color:#76eaff;font-weight:900;font-size:9px;letter-spacing:1px}.hubCard h3{margin:0;font-size:16px}.hubCard p{margin:0;color:#a9bfd0;font-size:11px;line-height:1.5}.hubAction{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}.hubAction button{border:1px solid #a9efff55;border-radius:7px;padding:9px 12px;background:linear-gradient(100deg,#1d6b85,#17445e);color:white;font-size:10px;font-weight:1000;cursor:pointer}.hubAction button:disabled{opacity:.45;cursor:not-allowed}.hubPrice{color:#ffe68a;font-weight:1000;font-size:12px}.hubProgress{height:8px;border-radius:20px;background:#ffffff17;overflow:hidden}.hubProgress i{display:block;height:100%;background:linear-gradient(90deg,#32cfff,#b1ffef)}.hubNotice{grid-column:1/-1;color:#a9bfd0;font-size:11px;padding:10px 12px;border-left:2px solid #65eaff;background:#ffffff08}.hubStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hubStat{padding:14px 6px;text-align:center;border:1px solid #7beaff28;border-radius:9px;background:#ffffff08}.hubStat strong{display:block;font-size:22px;color:#8ceeff}.hubStat span{font-size:9px;color:#a9bfd0}
 @media(max-width:700px){.lobbyNav{overflow-x:auto}.lobbyNav button{font-size:8px;padding:8px 6px}.hubPanel{inset:55px 7px 70px}.hubContent{padding:10px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.hubCard{padding:11px;min-height:125px}}
 
+
+/* INTRO CINEMATICA: movimiento ambiental y entrada escalonada del lobby */
+#lobby{isolation:isolate}
+#lobby:after{content:"";position:absolute;inset:58px 0 0;z-index:-1;pointer-events:none;opacity:.42;background-image:linear-gradient(115deg,transparent 0 42%,#6beaff0b 48%,transparent 55%),radial-gradient(1px 1px at 12% 18%,#d7faffaa 98%,transparent),radial-gradient(1px 1px at 76% 28%,#d7faff88 98%,transparent),radial-gradient(2px 2px at 43% 72%,#d7faff66 98%,transparent),radial-gradient(1px 1px at 88% 82%,#d7faff88 98%,transparent);background-size:100% 100%,190px 160px,230px 190px,270px 210px,310px 240px;animation:starDrift 32s linear infinite}
+#lobby:before{animation:auroraShift 16s ease-in-out infinite alternate}
+.lobbyTop{animation:enterTop .8s cubic-bezier(.2,.8,.2,1) both}
+.lobbyBrand .brandMark{display:inline-block;animation:brandOrbit 5s ease-in-out infinite;text-shadow:0 0 12px #ffd65a,0 0 28px #ffd65a88}
+.lobbyNav button{position:relative;overflow:hidden;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.lobbyNav button:after{content:"";position:absolute;left:-120%;top:0;width:70%;height:100%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff44,transparent);transition:left .45s}
+.lobbyNav button:hover{transform:translateY(-2px);box-shadow:0 5px 16px #00dfff22}
+.lobbyNav button:hover:after{left:150%}
+.lobbySide .lobbyPromo{animation:enterLeft .85s .12s both}
+.lobbySide .lobbyMode{animation:enterLeft .85s .25s both}
+.lobbyRight .lobbySeason{animation:enterRight .85s .12s both}
+.lobbyRight .lobbySkinPanel{animation:enterRight .85s .22s both}
+.lobbyRight .lobbyWeaponPanel{animation:enterRight .85s .32s both}
+.lobbyShowcase{isolation:isolate}
+.lobbyShowcase:before{content:"";position:absolute;width:min(42vw,380px);height:min(42vw,380px);border:1px solid #6beaff1b;border-radius:50%;box-shadow:0 0 0 24px #6beaff08,0 0 0 52px #6beaff05, inset 0 0 55px #4bdcff0a;animation:orbitRing 24s linear infinite}
+.lobbyShowcase:after{content:"";position:absolute;bottom:15%;left:50%;width:min(35vw,300px);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#73efff99,transparent);box-shadow:0 0 22px #00dfff88}
+.showcaseGlow{animation:glowBreath 5s ease-in-out infinite}
+.lobbyAvatar{animation:avatarEntrance 1.15s .2s cubic-bezier(.16,1,.3,1) both,avatarFloat 3.8s 1.35s ease-in-out infinite}
+.avatarCaption{animation:captionRise .8s .65s both}
+.lobbyPlatforms i{animation:platformPulse 3s ease-in-out infinite}
+.lobbyPlatforms i:first-child{animation-delay:.3s}.lobbyPlatforms i:last-child{animation-delay:.6s}
+.lobbyBottom{animation:enterBottom .85s .18s both}
+.lobbyActions #play{animation:playPulse 3s 1.4s ease-in-out infinite}
+.lobbyPromo strong{background:linear-gradient(100deg,#fff,#a9f5ff 45%,#fff0bd 85%);background-size:200% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:titleShine 7s linear infinite}
+@keyframes enterTop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes enterLeft{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes enterRight{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
+@keyframes enterBottom{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes avatarEntrance{0%{opacity:0;transform:translateY(32px) scale(.82);filter:blur(8px) drop-shadow(0 0 0 transparent)}70%{opacity:1;filter:blur(0) drop-shadow(0 0 25px var(--skin-glow))}100%{opacity:1;transform:translateY(0) scale(1.05);filter:drop-shadow(0 0 18px var(--skin-glow))}}
+@keyframes captionRise{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes glowBreath{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes platformPulse{0%,100%{filter:brightness(.85);box-shadow:0 0 13px #00dfff44}50%{filter:brightness(1.35);box-shadow:0 0 28px #00dfff99}}
+@keyframes orbitRing{to{transform:rotate(360deg)}}
+@keyframes brandOrbit{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.12)}}
+@keyframes auroraShift{from{background-position:0 0,0 0}to{background-position:100% 40%,0 0}}
+@keyframes starDrift{from{background-position:0 0,0 0,0 0,0 0,0 0}to{background-position:0 0,190px 160px,-230px 190px,270px -210px,-310px 240px}}
+@keyframes playPulse{0%,100%{box-shadow:0 7px 25px #c9ff3744}50%{box-shadow:0 7px 32px #c9ff3780,0 0 0 4px #c9ff3710}}
+@keyframes titleShine{to{background-position:200% center}}
+@media(max-width:620px){#lobby:after{inset:48px 0 0;opacity:.25}.lobbyShowcase:before{width:55vw;height:55vw}.lobbyAvatar{animation:avatarEntrance .9s .15s both,avatarFloat 4s 1.1s ease-in-out infinite}.lobbyBottom{animation-delay:.08s}}
+@media(prefers-reduced-motion:reduce){#lobby:before,#lobby:after,.lobbyTop,.lobbyBrand .brandMark,.lobbyNav button,.lobbySide .lobbyPromo,.lobbySide .lobbyMode,.lobbyRight .lobbySeason,.lobbyRight .lobbySkinPanel,.lobbyRight .lobbyWeaponPanel,.lobbyShowcase:before,.showcaseGlow,.lobbyAvatar,.avatarCaption,.lobbyPlatforms i,.lobbyBottom,.lobbyActions #play,.lobbyPromo strong{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
