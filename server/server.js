@@ -544,6 +544,9 @@ io.on("connection", socket => {
       yaw: 0,
       health: MAX_HEALTH,
       ammo: WEAPONS[weapon].ammo,
+      ammoByWeapon: Object.fromEntries(
+        Object.entries(WEAPONS).map(([id, config]) => [id, config.ammo])
+      ),
 
       kills: record.kills || 0,
       deaths: record.deaths || 0,
