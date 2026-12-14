@@ -385,6 +385,45 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 @media(prefers-reduced-motion:reduce){#hubPanel,.hubCard,.hubAction button,.hubHeader button,.lobbyMode,.lobbyPromo,.lobbySeason{animation:none!important;transition:none!important}}
 
  #creatorKey,#creatorKey+small{display:block!important;visibility:visible!important;opacity:1!important}#creatorKey{position:relative;z-index:50;width:100%;min-width:0;margin:6px 0;padding:11px 12px;border:1px solid #ffd65a;background:#071321;color:#fff;pointer-events:auto}#creatorKey:focus{outline:2px solid #ffe28a;outline-offset:2px;box-shadow:0 0 0 3px #ffd65a33,0 0 18px #ffd65a33}#creatorKey+small{position:relative;z-index:50;line-height:1.4}#creatorAccessButton{position:relative;z-index:50;display:inline-flex;align-items:center;justify-content:center;margin-top:6px;padding:7px 10px;border:1px solid #ffd65a;border-radius:8px;background:#30270e;color:#ffe08a;font-size:10px;font-weight:900;letter-spacing:.5px;pointer-events:auto}#creatorAccessButton:hover{background:#514016}.lobbyBottom,.lobbyPlayer{position:relative;z-index:10;min-width:0}
+
+/* MEJORAS EXTRA: móvil, accesibilidad y controles táctiles */
+@media(max-width:620px){
+  html,body{overflow:hidden}
+  #lobby{height:100%;min-height:100%;overflow-y:auto;overflow-x:hidden}
+  .lobbyTop{position:sticky;top:0;z-index:20;gap:8px;padding:0 10px}
+  .lobbyNav{min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none}
+  .lobbyNav::-webkit-scrollbar{display:none}
+  .lobbyNav button{flex:0 0 auto;min-height:40px;padding:8px 10px}
+  .lobbyBody{flex:1 0 auto;min-height:300px;grid-template-columns:minmax(0,1fr) minmax(118px,38%);gap:8px}
+  .lobbyBottom{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px max(12px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  .lobbyPlayer{grid-template-columns:minmax(0,1fr);gap:7px}
+  .lobbyPlayer label{font-size:10px}
+  .lobbyPlayer input{width:100%;min-height:42px;padding:10px 12px;font-size:14px}
+  #creatorAccessButton{min-height:40px;padding:9px 12px;font-size:11px}
+  #creatorKey{min-height:44px;font-size:16px}
+  .lobbyPlayer small{display:block;font-size:9px;line-height:1.45}
+  .lobbyActions{flex-direction:column;align-items:stretch;gap:8px}
+  .lobbyActions #message{min-height:18px;font-size:10px}
+  .lobbyActions #play{min-height:48px;width:100%;font-size:15px}
+  .lobbyRight{min-width:0}
+}
+@media(max-width:380px){
+  .lobbyBrand{font-size:9px}
+  .lobbyNav button{font-size:7px;padding:7px 6px}
+  .lobbyProfile{display:none}
+  .lobbyBody{grid-template-columns:minmax(0,1fr) 112px}
+  .lobbySeason strong{font-size:13px}
+}
+@media(hover:none){
+  .choice:hover,.weaponSlot:hover,.adminBtn:hover{transform:none}
+  button,.choice,.weaponSlot{touch-action:manipulation}
+}
+input::placeholder{color:#8fa9bb;opacity:1}
+#creatorKey{letter-spacing:.04em}
+#creatorKey::placeholder{letter-spacing:0}
+#creatorKey:focus-visible{outline:2px solid #ffe28a;outline-offset:3px}
+#toast{max-height:24vh;overflow:auto}
+
 </style>
 </head>
 <body>
