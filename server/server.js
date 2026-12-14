@@ -18,7 +18,7 @@ const PORT = process.env.PORT || 3000;
 const CREATOR_KEY = process.env.CREATOR_KEY || "";
 const MAX_PLAYERS = 40;
 const MAX_HEALTH = 100;
-const WORLD_LIMIT = 77;
+const WORLD_LIMIT = 147;
 const SHOT_RANGE = 60;
 
 const DATA_DIR = process.env.DATA_DIR || __dirname;
@@ -50,6 +50,30 @@ const WEAPONS = {
     damage: 10,
     range: 48,
     color: "#ff4545"
+  },
+  ion: {
+    name: "ION ARC",
+    ammo: 24,
+    rate: 180,
+    damage: 18,
+    range: 70,
+    color: "#55ffd5"
+  },
+  frost: {
+    name: "FROST NOVA",
+    ammo: 18,
+    rate: 360,
+    damage: 30,
+    range: 62,
+    color: "#80bfff"
+  },
+  nova: {
+    name: "NOVA CANNON",
+    ammo: 8,
+    rate: 700,
+    damage: 65,
+    range: 58,
+    color: "#ff8be8"
   },
   creator: {
     name: "ABDE CREATOR",
@@ -268,8 +292,8 @@ function getTarget(socket, data) {
 
 function randomPosition() {
   for (let i = 0; i < 150; i++) {
-    const x = Math.random() * 100 - 50;
-    const z = Math.random() * 100 - 50;
+    const x = Math.random() * 270 - 135;
+    const z = Math.random() * 270 - 135;
 
     if (Math.hypot(x, z) > 14) {
       return { x, y: 0, z };
