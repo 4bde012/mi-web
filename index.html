@@ -443,34 +443,24 @@ if(!window.THREE){
  scene.add(camera);
 
  const handMat = material(0x956044);
- const gunBody = new THREE.Mesh(
-  new THREE.BoxGeometry(.25,.22,.72),
-  material(0x152335)
- );
- gunBody.position.set(.42,-.32,-.72);
- weaponGroup.add(gunBody);
-
- const gunBarrel = new THREE.Mesh(
-  new THREE.CylinderGeometry(.055,.075,.48,12),
-  cyanMat
- );
- gunBarrel.rotation.x = Math.PI/2;
- gunBarrel.position.set(.42,-.29,-1.12);
- weaponGroup.add(gunBarrel);
-
- const gunTop = new THREE.Mesh(
-  new THREE.BoxGeometry(.12,.07,.45),
-  goldMat
- );
- gunTop.position.set(.42,-.18,-.82);
- weaponGroup.add(gunTop);
-
- const hand = new THREE.Mesh(
-  new THREE.BoxGeometry(.16,.16,.25),
-  handMat
- );
- hand.position.set(.28,-.43,-.62);
- weaponGroup.add(hand);
+ const gunBody = new THREE.Mesh(new THREE.BoxGeometry(.30,.22,.78),material(0x152335));
+ gunBody.position.set(.43,-.34,-.76); weaponGroup.add(gunBody);
+ const gunBarrel = new THREE.Mesh(new THREE.CylinderGeometry(.052,.072,.58,14),cyanMat);
+ gunBarrel.rotation.x=Math.PI/2; gunBarrel.position.set(.43,-.30,-1.24); weaponGroup.add(gunBarrel);
+ const gunTop = new THREE.Mesh(new THREE.BoxGeometry(.14,.075,.48),goldMat);
+ gunTop.position.set(.43,-.19,-.84); weaponGroup.add(gunTop);
+ const gunGrip = new THREE.Mesh(new THREE.BoxGeometry(.13,.25,.16),material(0x101b2a));
+ gunGrip.position.set(.43,-.52,-.62); gunGrip.rotation.x=-.18; weaponGroup.add(gunGrip);
+ const gunStock = new THREE.Mesh(new THREE.BoxGeometry(.24,.18,.25),material(0x263b50));
+ gunStock.position.set(.43,-.33,-.36); weaponGroup.add(gunStock);
+ const gunSight = new THREE.Mesh(new THREE.BoxGeometry(.08,.10,.10),material(0xffffff,0x00dfff));
+ gunSight.position.set(.43,-.105,-.93); weaponGroup.add(gunSight);
+ const muzzleGlow = new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),new THREE.MeshBasicMaterial({color:0x00eaff}));
+ muzzleGlow.position.set(.43,-.30,-1.54); weaponGroup.add(muzzleGlow);
+ const forearm = new THREE.Mesh(new THREE.BoxGeometry(.19,.22,.48),handMat);
+ forearm.position.set(.43,-.48,-.30); forearm.rotation.x=-.22; weaponGroup.add(forearm);
+ const hand = new THREE.Mesh(new THREE.BoxGeometry(.16,.15,.18),handMat);
+ hand.position.set(.43,-.42,-.58); weaponGroup.add(hand);
 
  const player = {x:0,y:0,z:55};
 
@@ -484,13 +474,13 @@ if(!window.THREE){
  function updateWeaponAppearance(){
   const skin = SKINS[selectedSkin];
   const weapon = WEAPONS[selectedWeapon];
-
-  gunBarrel.material = material(weapon.color,weapon.color);
-  gunBody.material = material(skin.armor,skin.glow);
-  gunTop.material = material(skin.color,skin.glow);
-
+  gunBarrel.material=material(weapon.color,weapon.color,.55,.18);
+  gunBody.material=material(skin.armor,skin.glow,.75,.22);
+  gunTop.material=material(weapon.color,weapon.color,.5,.2);
+  gunSight.material=material(0xffffff,weapon.color);
+  muzzleGlow.material.color.setHex(weapon.color);
   updateLabels();
-  $("ammo").textContent = ammo;
+  $("ammo").textContent=ammo;
  }
 
  function setToast(message){
@@ -577,7 +567,7 @@ if(!window.THREE){
   return sprite;
  }
 
- function createAvatar(skinId,name,rank,sponsored=false){
+ function createAvatar(skinId,name,rank,sponsored=false,weaponId="pulse"){
   const s = SKINS[skinId] || SKINS.cyber;
   const group = new THREE.Group();
   const armor = material(s.armor,s.glow,.72,.24);
@@ -613,11 +603,26 @@ if(!window.THREE){
   for(const side of [-1,1]){
    part(.12,.28,.18,side*.31,1.68,0,trim);
    part(.08,.18,.10,side*.34,1.69,.08,neon);
-   // Hombros, antebrazos y guantes
+   // Brazos en postura de combate, extendidos hacia el frente.
    part(.39,.27,.43,side*.55,1.40,0,armor);
    part(.25,.13,.45,side*.55,1.49,.015,neon);
-   part(.25,.54,.27,side*.51,1.04,0,dark);
-   part(.29,.17,.30,side*.51,.77,.015,trim);
+   const upper=part(.24,.39,.27,side*.51,1.16,-.12,dark); upper.rotation.x=-.30;
+   const fore=part(.22,.34,.25,side*.49,1.02,-.34,armor); fore.rotation.x=-.48;
+   part(.27,.16,.25,side*.49,.91,-.48,trim);
+   if(side===1){
+    const gun=new THREE.Group();
+    const gunDark=material(0x101a2a,0x071827,.82,.22);
+    const gunColor=(WEAPONS[weaponId]||WEAPONS.pulse).color;
+    const gunGlow=material(gunColor,gunColor,.55,.18);
+    const body=new THREE.Mesh(new THREE.BoxGeometry(.24,.20,.62),gunDark); body.position.set(0,0,-.18); gun.add(body);
+    const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,.48,12),gunGlow); barrel.rotation.x=Math.PI/2; barrel.position.set(0,.015,-.66); gun.add(barrel);
+    const top=new THREE.Mesh(new THREE.BoxGeometry(.12,.07,.36),gunGlow); top.position.set(0,.13,-.22); gun.add(top);
+    const grip=new THREE.Mesh(new THREE.BoxGeometry(.12,.22,.14),gunDark); grip.position.set(0,-.17,-.08); grip.rotation.x=-.18; gun.add(grip);
+    const sight=new THREE.Mesh(new THREE.BoxGeometry(.07,.08,.08),trim); sight.position.set(0,.14,-.38); gun.add(sight);
+    gun.position.set(side*.49,.94,-.53); gun.rotation.x=-.08;
+    gun.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+    group.add(gun);
+   }
    part(.28,.65,.32,side*.20,.36,0,armor);
    part(.31,.17,.35,side*.20,.66,.025,neon);
    part(.32,.13,.42,side*.20,.08,.025,dark);
@@ -670,7 +675,8 @@ if(!window.THREE){
 
   const skin = SKINS[p.skin] ? p.skin : "cyber";
   const sponsored = isSponsored(p);
-  const signature = [p.name,p.rank,skin,sponsored ? "sponsored" : "normal"].join("|");
+  const weapon = WEAPONS[p.weapon] ? p.weapon : "pulse";
+  const signature = [p.name,p.rank,skin,weapon,sponsored ? "sponsored" : "normal"].join("|");
 
   if(!remotePlayers.has(p.id) ||
      remotePlayers.get(p.id).signature !== signature){
@@ -679,7 +685,7 @@ if(!window.THREE){
     scene.remove(remotePlayers.get(p.id).model);
    }
 
-   const model = createAvatar(skin,p.name,p.rank,sponsored);
+   const model = createAvatar(skin,p.name,p.rank,sponsored,weapon);
    scene.add(model);
    remotePlayers.set(p.id,{model,signature});
   }
