@@ -276,6 +276,22 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 @media(max-width:620px){#lobby:before{inset:48px 0 0}.lobbySeason{border-color:#d5b75d55}.lobbySkinPanel .choice.selected:after{font-size:5px;top:3px;right:3px;padding:2px}.lobbyActions #play{letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){.lobbyOnline i{animation:none}.lobbyActions #play:before{display:none}}
 
+
+/* FIX: el lobby es una pantalla opaca; el canvas del juego no debe transparentarse detrás */
+#start{
+ background:
+  radial-gradient(ellipse at 50% 34%,rgba(24,73,112,.34),transparent 48%),
+  radial-gradient(ellipse at 12% 88%,rgba(0,164,205,.12),transparent 35%),
+  linear-gradient(145deg,#071426 0%,#050b18 52%,#080d20 100%) !important;
+ backdrop-filter:none !important;
+}
+#lobby{
+ background:
+  radial-gradient(ellipse at 52% 42%,rgba(15,57,89,.25),transparent 48%),
+  linear-gradient(180deg,#071426 0%,#081323 54%,#050b16 100%) !important;
+}
+#lobby:before{opacity:.42}
+
 </style>
 </head>
 <body>
