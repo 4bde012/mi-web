@@ -1452,12 +1452,27 @@ if(!window.THREE){
    if(!data) return;
    const start=new THREE.Vector3(Number(data.x)||0,Number(data.y)||0,Number(data.z)||0);
    const direction=new THREE.Vector3(Number(data.dx)||0,Number(data.dy)||0,Number(data.dz)||0);
-   const end=start.clone().add(direction.multiplyScalar(Number(data.distance)||60));
-   const geometry=new THREE.BufferGeometry().setFromPoints([start,end]);
-   const line=new THREE.Line(geometry,new THREE.LineBasicMaterial({color:data.color||"#00dfff",transparent:true,opacity:.95}));
-   scene.add(line); tracers.push({line,until:performance.now()+100});
-   const flash=new THREE.PointLight(data.color||"#00dfff",3,3);
-   flash.position.copy(start); scene.add(flash); setTimeout(()=>scene.remove(flash),55);
+   if(direction.lengthSq()<.0001) return;
+   direction.normalize();
+   const distance=Math.max(1,Number(data.distance)||60);
+   const speed=155;
+   const bullet=new THREE.Mesh(
+    new THREE.CylinderGeometry(.026,.026,.30,8),
+    new THREE.MeshStandardMaterial({color:0xd9b875,metalness:.78,roughness:.28})
+   );
+   bullet.rotation.x=Math.PI/2;
+   bullet.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction);
+   bullet.position.copy(start);
+   scene.add(bullet);
+   const tip=new THREE.Mesh(
+    new THREE.SphereGeometry(.035,8,6),
+    new THREE.MeshBasicMaterial({color:0xffe6a1})
+   );
+   tip.position.copy(start).addScaledVector(direction,.16);
+   bullet.add(tip);
+   tracers.push({bullet,start,direction,speed,travel:Math.min(distance,speed*.32),born:performance.now(),until:performance.now()+Math.min(320,distance/speed*1000)});
+   const flash=new THREE.PointLight(0xffd18a,2.2,2.2);
+   flash.position.copy(start); scene.add(flash); setTimeout(()=>scene.remove(flash),45);
    if(data.hit) setToast("¡Impacto!");
   });
   // El servidor confirma los impactos reales: solo mostramos daño cuando el raycast del servidor acierta.
@@ -1610,12 +1625,17 @@ if(!window.THREE){
    model.position.y=walk.baseY+Math.abs(Math.sin(walk.phase*2))*.045*walk.blend+airborne*.08;
   }
 
-  // Eliminar trazadores antiguos
+  // Actualizar proyectiles físicos y retirar los que ya han recorrido su trayectoria visual.
   for(let i=tracers.length-1;i>=0;i--){
-   if(now >= tracers[i].until){
-    scene.remove(tracers[i].line);
-    tracers[i].line.geometry.dispose();
-    tracers[i].line.material.dispose();
+   const shot=tracers[i];
+   const elapsed=Math.max(0,(now-shot.born)/1000);
+   const travelled=Math.min(shot.travel,elapsed*shot.speed);
+   shot.bullet.position.copy(shot.start).addScaledVector(shot.direction,travelled);
+   if(now>=shot.until || travelled>=shot.travel){
+    scene.remove(shot.bullet);
+    shot.bullet.geometry.dispose();
+    shot.bullet.material.dispose();
+    shot.bullet.children.forEach(part=>{part.geometry?.dispose();part.material?.dispose();});
     tracers.splice(i,1);
    }
   }
