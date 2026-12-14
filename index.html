@@ -163,7 +163,7 @@ let selectedWeapon = "pulse";
 let started = false;
 let socket = null;
 let myId = null;
-let yaw = 0, pitch = 0, vy = 0;
+let yaw = 0, pitch = 0, vy = 0, cameraMotionY = 0;
 let grounded = true;
 let lastShot = 0, lastMove = 0;
 let health = 100, ammo = 30, kills = 0, deaths = 0;
@@ -478,7 +478,7 @@ if(!window.THREE){
  const player = {x:0,y:0,z:55};
 
  function syncCamera(){
-  camera.position.set(player.x,player.y+1.7,player.z);
+  camera.position.set(player.x,player.y+1.7+cameraMotionY,player.z);
   camera.rotation.order = "YXZ";
   camera.rotation.y = yaw;
   camera.rotation.x = pitch;
@@ -1180,7 +1180,7 @@ if(!window.THREE){
    camera.updateProjectionMatrix();
    const bob=moving&&grounded?Math.sin(now*(sprinting?0.018:0.012))*(sprinting?.075:.035):0;
    const jumpLift=grounded?0:Math.min(.10,Math.abs(vy)*.012);
-   camera.position.y+=bob+jumpLift;
+   cameraMotionY=bob+jumpLift;
    syncCamera();
 
    if(socket?.connected && now-lastMove > 100){
