@@ -386,9 +386,9 @@ function findHit(shooter, yaw, pitch, maxRange = SHOT_RANGE) {
   const forwardX=-Math.sin(yaw), forwardZ=-Math.cos(yaw);
   const rightX=Math.cos(yaw), rightZ=-Math.sin(yaw);
   const origin={
-    x:shooter.x+forwardX*.62+rightX*.34,
+    x:shooter.x+forwardX*1.18+rightX*.43,
     y:shooter.y+1.40,
-    z:shooter.z+forwardZ*.62+rightZ*.34
+    z:shooter.z+forwardZ*1.18+rightZ*.43
   };
 
   const dir = {
