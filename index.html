@@ -721,7 +721,14 @@ if(!window.THREE){
   model.userData.walkParts.airborne=THREE.MathUtils.clamp(Math.abs(y-(model.userData.walkParts.baseY??y))*2.2,0,1);
   model.userData.walkParts.baseY=y;
   model.position.set(x,y,z);
-  model.rotation.y=(Number(p.yaw)||0)+Math.PI;
+  entry.lastYaw=Number(p.yaw)||0;
+  model.rotation.y=entry.lastYaw+Math.PI;
+  if(p.alive===false){
+   if(!entry.deathAt){entry.deathAt=now;entry.deathBaseY=y;entry.deathSide=(Number(p.yaw)||0)>=0?1:-1;}
+   model.userData.walkParts.target=0;
+  }else{
+   entry.deathAt=0;model.rotation.z=0;model.position.y=y;
+  }
  }
 
 
@@ -977,12 +984,21 @@ if(!window.THREE){
   socket.on("elimination",data=>{
    if(!data) return;
    if(data.attacker===myId){kills=data.attackerKills ?? kills+1;$("kills").textContent=kills;setToast("¡Eliminación!");}
-   if(data.victim===myId){deaths++;$("deaths").textContent=deaths;setToast("Has sido eliminado");}
+   if(data.victim===myId){
+    deaths++;$("deaths").textContent=deaths;setToast("Has sido eliminado");
+    if(data.attacker){
+     deathCam={killerId:String(data.attacker),until:performance.now()+3000};
+     if(document.pointerLockElement)document.exitPointerLock();
+    }
+   }
+   const victim=remotePlayers.get(String(data.victim));
+   if(victim&&!victim.deathAt){victim.deathAt=performance.now();victim.deathBaseY=victim.model.position.y;victim.deathSide=1;}
   });
   socket.on("respawned",p=>{
    if(!p) return;
    player.x=Number(p.x)||0; player.y=Number(p.y)||0; player.z=Number(p.z)||0;
    health=p.health ?? 100; ammo=p.ammo ?? ammo; vy=0;
+   deathCam=null;cameraMotionY=0;
    updateHealthBar(health); $("ammo").textContent=ammo;
    syncCamera(); setToast("De vuelta a la arena");
   });
@@ -1046,6 +1062,7 @@ if(!window.THREE){
  });
 
  let previousTime = performance.now();
+ let deathCam=null;
  let frameCount = 0;
  let fpsTime = 0;
 
@@ -1059,6 +1076,15 @@ if(!window.THREE){
   for(const entry of remotePlayers.values()){
    const model=entry.model,walk=model.userData.walkParts;
    if(!walk)continue;
+   if(entry.deathAt){
+    const fallen=Math.min(1,(now-entry.deathAt)/520);
+    walk.blend=0;
+    for(const leg of walk.legs)leg.pivot.rotation.x=THREE.MathUtils.lerp(leg.pivot.rotation.x,-.45,Math.min(1,dt*9));
+    for(const arm of walk.arms)arm.pivot.rotation.x=THREE.MathUtils.lerp(arm.pivot.rotation.x,-.8,Math.min(1,dt*9));
+    model.rotation.z=entry.deathSide*fallen*1.35;
+    model.position.y=entry.deathBaseY-fallen*.48;
+    continue;
+   }
    walk.blend+=(walk.target-walk.blend)*Math.min(1,dt*12);
    const sprintBlend=walk.sprintBlend||0;
    walk.sprintBlend=THREE.MathUtils.damp(sprintBlend,walk.sprinting?1:0,9,dt);
@@ -1088,7 +1114,7 @@ if(!window.THREE){
    }
   }
 
-  if(started){
+  if(started && !deathCam){
    const sprinting=!!(keys.ShiftLeft||keys.ShiftRight);
    const moving=!!(keys.KeyW||keys.ArrowUp||keys.KeyS||keys.ArrowDown||keys.KeyA||keys.ArrowLeft||keys.KeyD||keys.ArrowRight);
    const speed=sprinting?13:8;
@@ -1188,6 +1214,28 @@ if(!window.THREE){
     socket.emit("move",{
      x:player.x,y:player.y,z:player.z,yaw
     });
+   }
+  }
+
+  if(deathCam){
+   const remaining=deathCam.until-now;
+   const killer=remotePlayers.get(deathCam.killerId);
+   if(remaining<=0||(!killer&&deathCam.killerId!==myId)){
+    deathCam=null;cameraMotionY=0;syncCamera();
+   }else{
+    let tx,tz,ty,lookX,lookZ,lookY,followYaw;
+    if(deathCam.killerId===myId){
+     tx=player.x;tz=player.z;ty=player.y;followYaw=yaw;
+    }else{
+     const model=killer.model;
+     tx=model.position.x;tz=model.position.z;ty=model.position.y;
+     followYaw=killer.lastYaw??0;
+    }
+    const offsetX=Math.sin(followYaw)*4.2,offsetZ=Math.cos(followYaw)*4.2;
+    const desired=new THREE.Vector3(tx+offsetX,ty+3.0,tz+offsetZ);
+    camera.position.lerp(desired,Math.min(1,dt*5));
+    lookX=tx;lookZ=tz;lookY=ty+1.35;
+    camera.lookAt(lookX,lookY,lookZ);
    }
   }
 
