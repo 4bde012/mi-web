@@ -93,6 +93,64 @@ h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
  .weaponSlot{height:48px}
 }
 
+
+
+/* LEGENDS OF ABDE · pulido visual y accesibilidad */
+:root{
+ --cyan:#66efff;
+ --panel-border:rgba(102,239,255,.28);
+ --panel-shadow:0 12px 32px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.045);
+}
+button,input,select{ -webkit-tap-highlight-color:transparent; }
+button:focus-visible,input:focus-visible,select:focus-visible{
+ outline:2px solid #8af5ff;outline-offset:3px;
+}
+#brand{
+ display:flex;align-items:center;gap:9px;
+ text-shadow:0 0 10px #00dfff,0 0 26px #00bfff88;
+}
+#brand:before{
+ content:"";width:8px;height:8px;border-radius:50%;
+ background:#55f4bd;box-shadow:0 0 12px #55f4bd;
+ animation:abdePulse 2.2s ease-in-out infinite;
+}
+@keyframes abdePulse{50%{opacity:.55;box-shadow:0 0 4px #55f4bd}}
+#stats .panel,#right .panel{
+ border-color:var(--panel-border);box-shadow:var(--panel-shadow);
+ transition:border-color .2s,background .2s,transform .2s;
+}
+#stats .panel:hover,#right .panel:hover{border-color:#66efff88;background:rgba(9,34,52,.94)}
+#connection{font-weight:900;color:#ffd65a}
+#inventory{isolation:isolate}
+.weaponSlot{position:relative;overflow:hidden}
+.weaponSlot:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(135deg,#ffffff12,transparent 48%);
+ opacity:.65;
+}
+.weaponSlot:focus-visible{outline-offset:2px}
+#crosshair{filter:drop-shadow(0 0 5px #00eaff)}
+#card{position:relative;isolation:isolate}
+#card:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(ellipse at 50% 0%,rgba(0,210,255,.11),transparent 58%);
+}
+#message{padding:5px 8px;border-radius:7px}
+#play:focus-visible{outline-color:#fff}
+#adminToggle,#adminPanel,.adminBtn{backdrop-filter:blur(14px)}
+.adminBtn{transition:transform .16s,border-color .16s,background .16s}
+.adminBtn:hover{transform:translateY(-1px);border-color:#75eaff}
+.adminBtn:focus-visible{outline:2px solid #8af5ff;outline-offset:2px}
+#toast{box-shadow:0 8px 28px #0005}
+@media(max-width:650px){
+ #brand{font-size:12px}
+ #stats .panel,#right .panel{font-size:9px;padding:5px 6px}
+ #combatHud{width:min(190px,52vw)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
