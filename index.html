@@ -384,6 +384,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 @media(max-width:620px){.lobbyBody{grid-template-columns:minmax(0,1fr);overflow-y:auto}.lobbySide{display:none}.lobbyShowcase{min-height:245px}.lobbyRight{display:grid;grid-template-columns:1fr;gap:8px}.lobbyBottom{grid-template-columns:1fr;gap:8px;padding:9px 12px 12px}.lobbyActions{gap:8px}.lobbyActions #play{min-width:125px;flex:1;padding:13px 15px;font-size:14px}.lobbyActions #message{font-size:9px}.lobbyProfile #hubCoins{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#hubPanel,.hubCard,.hubAction button,.hubHeader button,.lobbyMode,.lobbyPromo,.lobbySeason{animation:none!important;transition:none!important}}
 
+ .adminHomeLink{border:1px solid #ffd65a;background:linear-gradient(135deg,#3b2b08,#171b28);color:#ffe28a;border-radius:9px;padding:8px 11px;font-size:10px;font-weight:900;letter-spacing:.5px;cursor:pointer;white-space:nowrap}.adminHomeLink:hover,.adminHomeLink:focus-visible{border-color:#fff0a8;box-shadow:0 0 16px #ffd65a55;outline:none}
 </style>
 </head>
 <body>
@@ -459,7 +460,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
   <header class="lobbyTop">
    <div class="lobbyBrand"><span class="brandMark">✦</span><span>LEGENDS <b>OF ABDE</b></span></div>
    <nav class="lobbyNav" aria-label="Menú principal"><button class="active" data-hub="play">JUGAR</button><button data-hub="locker">TAQUILLA</button><button data-hub="shop">TIENDA</button><button data-hub="pass">PASE</button><button data-hub="quests">MISIONES</button><button data-hub="career">CARRERA</button></nav>
-   <div class="lobbyProfile"><span id="hubCoins">◈ 250</span><span class="profileDot">A</span></div>
+   <div class="lobbyProfile"><button class="adminHomeLink" id="adminHomeLink" type="button">🔐 CÓDIGO ADMIN</button><span id="hubCoins">◈ 250</span><span class="profileDot">A</span></div>
   </header>
   <div class="lobbyBody">
    <aside class="lobbySide">
@@ -479,7 +480,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
    </aside>
   </div>
   <footer class="lobbyBottom">
-   <div class="lobbyPlayer"><label for="playerName">NOMBRE DE JUGADOR</label><input id="playerName" maxlength="16" placeholder="Tu nombre" value="Jugador"><input id="creatorKey" type="password" autocomplete="off" placeholder="Clave privada del creador (opcional)"><small>La clave se valida en el servidor. No la publiques.</small></div>
+   <div class="lobbyPlayer"><label for="playerName">NOMBRE DE JUGADOR</label><input id="playerName" maxlength="16" placeholder="Tu nombre" value="Jugador"><input id="creatorKey" type="password" autocomplete="off" placeholder="Introduce tu código de admin/creador"><small>El código se valida en el servidor al pulsar JUGAR. No lo compartas ni lo escribas en chats.</small></div>
    <div class="lobbyActions"><p id="message">Preparando el juego...</p><button id="play" disabled>PREPARANDO...</button><div class="controlGuide" aria-label="Controles del juego"><span><b>WASD</b> Mover</span><span><b>RATÓN</b> Mirar</span><span><b>CLIC</b> Acción</span><span><b>SHIFT</b> Correr</span><span><b>ESPACIO</b> Saltar</span></div></div>
   </footer>
  </div>
@@ -598,6 +599,7 @@ if(view==="career"){c.innerHTML='<div class="hubNotice">Estadísticas guardadas 
 if(view==="locker"){const owned=hub.owned.map(id=>HUB_CATALOG.find(x=>x.id===id)).filter(Boolean);c.innerHTML='<div class="hubNotice">Tus cuatro skins originales siguen disponibles en el selector principal. Equipa aquí tus objetos de perfil.</div>'+(owned.length?owned.map(x=>'<article class="hubCard"><small>'+x.kind+'</small><h3>'+x.icon+' '+x.name+'</h3><p>'+x.desc+'</p><div class="hubAction"><button data-equip="'+x.id+'">'+(hub.equipped===x.id?"EQUIPADO":"EQUIPAR")+'</button></div></article>').join(""):'<article class="hubCard"><small>COLECCIÓN</small><h3>Empieza tu colección</h3><p>Consigue cosméticos en la tienda.</p><div class="hubAction"><button data-shop>ABRIR TIENDA</button></div></article>');c.querySelectorAll("[data-equip]").forEach(b=>b.onclick=()=>{hub.equipped=b.dataset.equip;saveHub();openHub("locker")});c.querySelector("[data-shop]")?.addEventListener("click",()=>openHub("shop"))}
 document.querySelectorAll(".lobbyNav button").forEach(b=>b.classList.toggle("active",b.dataset.hub===view))}
 document.querySelectorAll(".lobbyNav button[data-hub]").forEach(b=>b.addEventListener("click",()=>openHub(b.dataset.hub)));$("hubClose").onclick=()=>openHub("play");saveHub();
+$("adminHomeLink").addEventListener("click",()=>{openHub("play");const key=$("creatorKey");key.scrollIntoView({behavior:"smooth",block:"center"});key.focus();setToast("Introduce tu código de creador aquí y pulsa JUGAR. El servidor comprobará los permisos.");});
 
 makeChoices();
 updateLabels();
