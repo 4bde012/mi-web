@@ -292,6 +292,17 @@ button:focus-visible,input:focus-visible,select:focus-visible{
 }
 #lobby:before{opacity:.42}
 
+
+/* Hub interactivo: tienda, pase, taquilla, misiones y carrera */
+.lobbyNav button{border:0;border-radius:5px;padding:10px 9px;background:transparent;color:#c5d6e5;font-size:10px;font-weight:900;cursor:pointer;white-space:nowrap}.lobbyNav button.active{background:#e9fbff;color:#08121b;box-shadow:0 0 16px #65efff55}.lobbyNav button:hover{background:#ffffff20;color:white}
+#hubCoins{color:#ffe78b;font-weight:1000}
+.hubPanel{position:absolute;z-index:30;inset:72px 5% 76px;max-width:1050px;margin:auto;border:1px solid #78eaff66;border-radius:15px;background:linear-gradient(145deg,#071a2df7,#060c1bf9);box-shadow:0 25px 90px #000d,0 0 35px #00cfff20;backdrop-filter:blur(22px);display:flex;flex-direction:column;overflow:hidden}.hubPanel[hidden]{display:none}
+.hubHeader{display:flex;align-items:center;justify-content:space-between;padding:17px 22px;border-bottom:1px solid #80eaff2b;background:linear-gradient(90deg,#10324a88,#10172b88)}.hubHeader small{color:#70eaff;font-size:9px;font-weight:900;letter-spacing:2px}.hubHeader h2{margin:5px 0 0;font-size:26px;letter-spacing:1px}.hubHeader button{width:38px;height:38px;border:1px solid #8ceeff55;border-radius:9px;background:#ffffff0b;color:white;font-size:24px;cursor:pointer}
+.hubContent{padding:18px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-content:start}
+.hubCard{padding:16px;border:1px solid #75dfff30;border-radius:11px;background:linear-gradient(145deg,#102a40d9,#091625ef);min-height:135px;display:flex;flex-direction:column;gap:8px}.hubCard.featured{border-color:#e8c86d77;background:linear-gradient(145deg,#3b3020aa,#0b1828)}
+.hubCard small{color:#76eaff;font-weight:900;font-size:9px;letter-spacing:1px}.hubCard h3{margin:0;font-size:16px}.hubCard p{margin:0;color:#a9bfd0;font-size:11px;line-height:1.5}.hubAction{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}.hubAction button{border:1px solid #a9efff55;border-radius:7px;padding:9px 12px;background:linear-gradient(100deg,#1d6b85,#17445e);color:white;font-size:10px;font-weight:1000;cursor:pointer}.hubAction button:disabled{opacity:.45;cursor:not-allowed}.hubPrice{color:#ffe68a;font-weight:1000;font-size:12px}.hubProgress{height:8px;border-radius:20px;background:#ffffff17;overflow:hidden}.hubProgress i{display:block;height:100%;background:linear-gradient(90deg,#32cfff,#b1ffef)}.hubNotice{grid-column:1/-1;color:#a9bfd0;font-size:11px;padding:10px 12px;border-left:2px solid #65eaff;background:#ffffff08}.hubStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hubStat{padding:14px 6px;text-align:center;border:1px solid #7beaff28;border-radius:9px;background:#ffffff08}.hubStat strong{display:block;font-size:22px;color:#8ceeff}.hubStat span{font-size:9px;color:#a9bfd0}
+@media(max-width:700px){.lobbyNav{overflow-x:auto}.lobbyNav button{font-size:8px;padding:8px 6px}.hubPanel{inset:55px 7px 70px}.hubContent{padding:10px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.hubCard{padding:11px;min-height:125px}}
+
 </style>
 </head>
 <body>
@@ -366,8 +377,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{
  <div id="lobby">
   <header class="lobbyTop">
    <div class="lobbyBrand"><span class="brandMark">✦</span><span>LEGENDS <b>OF ABDE</b></span></div>
-   <nav class="lobbyNav" aria-label="Menú principal"><span class="active">JUGAR</span><span>TAQUILLA</span><span>TIENDA</span><span>PASE</span><span>CLASIFICACIÓN</span></nav>
-   <div class="lobbyProfile"><span>◈ 0</span><span class="profileDot">A</span></div>
+   <nav class="lobbyNav" aria-label="Menú principal"><button class="active" data-hub="play">JUGAR</button><button data-hub="locker">TAQUILLA</button><button data-hub="shop">TIENDA</button><button data-hub="pass">PASE</button><button data-hub="quests">MISIONES</button><button data-hub="career">CARRERA</button></nav>
+   <div class="lobbyProfile"><span id="hubCoins">◈ 250</span><span class="profileDot">A</span></div>
   </header>
   <div class="lobbyBody">
    <aside class="lobbySide">
@@ -391,6 +402,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{
    <div class="lobbyActions"><p id="message">Preparando el juego...</p><button id="play" disabled>PREPARANDO...</button><div class="controlGuide" aria-label="Controles del juego"><span><b>WASD</b> Mover</span><span><b>RATÓN</b> Mirar</span><span><b>CLIC</b> Acción</span><span><b>SHIFT</b> Correr</span><span><b>ESPACIO</b> Saltar</span></div></div>
   </footer>
  </div>
+ <section id="hubPanel" class="hubPanel" hidden><header class="hubHeader"><div><small>LEGENDS OF ABDE</small><h2 id="hubTitle">TIENDA</h2></div><button id="hubClose" aria-label="Cerrar">×</button></header><div id="hubContent" class="hubContent"></div></section>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
@@ -489,6 +501,22 @@ function updateLabels(){
   if(count&&slot.dataset.weapon===selectedWeapon)count.textContent=String(ammo);
  });
 }
+
+
+/* Progreso y economía virtual local: sin pagos reales */
+const HUB_KEY="abde_profile_v1";
+const HUB_CATALOG=[{id:"aurora",name:"Banner Aurora",kind:"PERFIL",desc:"Marco celeste para tu identidad.",price:120,icon:"✦"},{id:"nova",name:"Banner Nova",kind:"PERFIL",desc:"Estilo violeta de edición especial.",price:180,icon:"✧"},{id:"veteran",name:"Título Veterano",kind:"TÍTULO",desc:"Un título para tu colección.",price:250,icon:"★"},{id:"gold",name:"Banner Dorado",kind:"PERFIL",desc:"Acabado dorado premium.",price:300,icon:"◆"}];
+function loadHub(){try{const p=JSON.parse(localStorage.getItem(HUB_KEY)||"{}");return {coins:Number.isFinite(p.coins)?p.coins:250,xp:Number.isFinite(p.xp)?p.xp:0,matches:Number.isFinite(p.matches)?p.matches:0,owned:Array.isArray(p.owned)?p.owned:[],claimed:Array.isArray(p.claimed)?p.claimed:[],daily:p.daily||"",equipped:p.equipped||""}}catch{return {coins:250,xp:0,matches:0,owned:[],claimed:[],daily:"",equipped:""}}}
+let hub=loadHub();const hubToday=()=>new Date().toISOString().slice(0,10);const hubLevel=()=>Math.floor(hub.xp/250)+1;
+function saveHub(){try{localStorage.setItem(HUB_KEY,JSON.stringify(hub))}catch{}$("hubCoins").textContent="◈ "+hub.coins}
+function openHub(view){const panel=$("hubPanel");if(view==="play"){panel.hidden=true;return}panel.hidden=false;const titles={locker:"TAQUILLA",shop:"TIENDA",pass:"PASE DE TEMPORADA",quests:"MISIONES",career:"CARRERA"};$("hubTitle").textContent=titles[view]||"LEGENDS";const c=$("hubContent");
+if(view==="shop"){c.innerHTML='<div class="hubNotice">Objetos cosméticos comprados con créditos virtuales. No hay pagos reales.</div>'+HUB_CATALOG.map(x=>'<article class="hubCard"><small>'+x.kind+'</small><h3>'+x.icon+' '+x.name+'</h3><p>'+x.desc+'</p><div class="hubAction"><span class="hubPrice">◈ '+x.price+'</span><button data-buy="'+x.id+'" '+(hub.owned.includes(x.id)?"disabled":"")+'>'+(hub.owned.includes(x.id)?"ADQUIRIDO":"COMPRAR")+'</button></div></article>').join("");c.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const x=HUB_CATALOG.find(i=>i.id===b.dataset.buy);if(!x||hub.owned.includes(x.id))return;if(hub.coins<x.price){alert("Te faltan créditos. Completa misiones para ganar más.");return}hub.coins-=x.price;hub.owned.push(x.id);saveHub();openHub("shop")})}
+if(view==="pass"){let level=hubLevel(),prog=hub.xp%250;c.innerHTML='<article class="hubCard featured"><small>PASE GRATUITO · TEMPORADA 01</small><h3>NIVEL '+level+'</h3><p>'+hub.xp+' XP · '+prog+'/250 para el siguiente nivel</p><div class="hubProgress"><i style="width:'+(prog/2.5)+'%"></i></div></article>'+Array.from({length:8},(_,i)=>'<article class="hubCard"><small>NIVEL '+(i+1)+'</small><h3>'+(level>i?'✓ RECOMPENSA DESBLOQUEADA':'◇ RECOMPENSA')+'</h3><p>'+["100 créditos","Banner Aurora","150 créditos","Título Veterano","200 créditos","Banner Nova","250 créditos","Banner Dorado"][i]+'</p></article>').join("")+'<div class="hubNotice">Sube de nivel ganando XP en las misiones. El pase es gratuito.</div>'}
+if(view==="quests"){const qs=[{id:"daily",name:"Bonus diario",desc:"Vuelve cada día para recoger tu recompensa.",xp:50,coins:100,ready:true,done:hub.daily===hubToday()},{id:"first",name:"Primera partida",desc:"Entra en la arena una vez.",xp:100,coins:75,ready:hub.matches>=1,done:hub.claimed.includes("first")},{id:"three",name:"Explorador",desc:"Juega tres partidas.",xp:150,coins:125,ready:hub.matches>=3,done:hub.claimed.includes("three")}];c.innerHTML=qs.map(q=>'<article class="hubCard"><small>MISIÓN · +'+q.xp+' XP</small><h3>'+q.name+'</h3><p>'+q.desc+'</p><div class="hubAction"><span class="hubPrice">◈ '+q.coins+'</span><button data-claim="'+q.id+'" '+(q.done||!q.ready?"disabled":"")+'>'+(q.done?"RECLAMADA":q.ready?"RECLAMAR":"EN PROGRESO")+'</button></div></article>').join("")+'<div class="hubNotice">Partidas registradas: '+hub.matches+'. El progreso se guarda en este navegador.</div>';c.querySelectorAll("[data-claim]").forEach(b=>b.onclick=()=>{const q=qs.find(x=>x.id===b.dataset.claim);if(!q||q.done||!q.ready)return;if(q.id==="daily")hub.daily=hubToday();else hub.claimed.push(q.id);hub.xp+=q.xp;hub.coins+=q.coins;saveHub();openHub("quests")})}
+if(view==="career"){c.innerHTML='<div class="hubNotice">Estadísticas guardadas en este dispositivo.</div><article class="hubCard featured"><small>PERFIL</small><h3>'+($("playerName").value||"Jugador").replace(/[<>]/g,"")+'</h3><p>Nivel '+hubLevel()+' · '+hub.xp+' XP</p></article><div class="hubStats"><div class="hubStat"><strong>'+hub.matches+'</strong><span>PARTIDAS</span></div><div class="hubStat"><strong>'+hubLevel()+'</strong><span>NIVEL</span></div><div class="hubStat"><strong>'+hub.coins+'</strong><span>CRÉDITOS</span></div></div>'}
+if(view==="locker"){const owned=hub.owned.map(id=>HUB_CATALOG.find(x=>x.id===id)).filter(Boolean);c.innerHTML='<div class="hubNotice">Tus cuatro skins originales siguen disponibles en el selector principal. Equipa aquí tus objetos de perfil.</div>'+(owned.length?owned.map(x=>'<article class="hubCard"><small>'+x.kind+'</small><h3>'+x.icon+' '+x.name+'</h3><p>'+x.desc+'</p><div class="hubAction"><button data-equip="'+x.id+'">'+(hub.equipped===x.id?"EQUIPADO":"EQUIPAR")+'</button></div></article>').join(""):'<article class="hubCard"><small>COLECCIÓN</small><h3>Empieza tu colección</h3><p>Consigue cosméticos en la tienda.</p><div class="hubAction"><button data-shop>ABRIR TIENDA</button></div></article>');c.querySelectorAll("[data-equip]").forEach(b=>b.onclick=()=>{hub.equipped=b.dataset.equip;saveHub();openHub("locker")});c.querySelector("[data-shop]")?.addEventListener("click",()=>openHub("shop"))}
+document.querySelectorAll(".lobbyNav button").forEach(b=>b.classList.toggle("active",b.dataset.hub===view))}
+document.querySelectorAll(".lobbyNav button[data-hub]").forEach(b=>b.addEventListener("click",()=>openHub(b.dataset.hub)));$("hubClose").onclick=()=>openHub("play");saveHub();
 
 makeChoices();
 updateLabels();
@@ -1538,6 +1566,7 @@ if(!window.THREE){
  }
 
  $("play").onclick = ()=>{
+  hub.matches++;hub.xp+=25;saveHub();
   started = true;
   $("start").style.display = "none";
   connect();
