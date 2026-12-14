@@ -26,6 +26,24 @@ canvas{display:block}button,input{font:inherit}button{cursor:pointer}
 h1{color:var(--cyan);text-shadow:0 0 18px #00bfff;margin:4px;font-size:clamp(26px,5vw,38px);letter-spacing:2px}h2{font-size:14px;color:#78eaff;margin:16px 0 8px;letter-spacing:1px}.small{font-size:12px;color:#a8c8dc}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.choice{padding:12px 6px;border:1px solid #38516b;border-radius:10px;background:#0b1321;cursor:pointer;font-size:12px;transition:transform .12s,border-color .12s}.choice:hover{transform:translateY(-2px);border-color:#78eaff}.choice.selected{border:2px solid var(--cyan);box-shadow:0 0 12px #00bfff55}.swatch{height:30px;width:30px;border-radius:50%;margin:0 auto 7px;box-shadow:0 0 12px currentColor}input{width:100%;padding:12px;margin:5px 0;background:#070d18;border:1px solid #38516b;border-radius:8px;color:white;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #00dfff22}#play{border:0;border-radius:9px;padding:13px 22px;background:linear-gradient(100deg,#00b8e8,#73efff);font-weight:900;color:#03101a;width:100%;margin-top:6px}#play:disabled{opacity:.5;cursor:wait}#message{color:#8defff;min-height:20px;font-size:13px;line-height:1.5}
 @media(max-width:650px){.adminGrid{grid-template-columns:1fr}.adminPlayer{grid-template-columns:1fr}.adminPlayerButtons{justify-content:flex-start;max-width:none}.adminToolbar{grid-template-columns:1fr}#adminPanel{padding:13px;max-height:92vh}}
 @media(max-width:560px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}#brand{font-size:14px;letter-spacing:.5px;top:8px;left:8px}#stats{top:45px;left:7px;gap:4px}#right{top:7px;right:7px;gap:4px}.panel{font-size:10px;padding:6px 7px}#help{font-size:10px;bottom:7px;left:7px;padding:7px}#adminToggle{top:10px;right:8px;font-size:10px;padding:8px 9px;max-width:48vw}.adminGrid{grid-template-columns:1fr}.adminTitle{font-size:17px}#adminPanel{top:5vh;width:96vw;max-height:90vh;padding:12px}}
+
+/* Skin select: acabado premium y mejor lectura */
+#card{background:linear-gradient(145deg,rgba(10,25,46,.98),rgba(4,10,23,.98));border:1px solid rgba(65,232,255,.72);box-shadow:0 0 0 1px #00dfff12,0 18px 70px #000b,0 0 42px #00bfff30}
+.choices{gap:11px}
+.choice{position:relative;overflow:hidden;min-height:112px;padding:15px 9px;border:1px solid rgba(111,157,190,.32);background:linear-gradient(145deg,#13263b,#091321 72%);box-shadow:inset 0 1px #ffffff0a;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.choice:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,#ffffff0a 50%,transparent 75%);transform:translateX(-120%);transition:transform .55s;pointer-events:none}
+.choice:hover:before{transform:translateX(120%)}
+.choice:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 8px 24px #00bfff20}
+.choice.selected{border:1px solid var(--cyan);background:linear-gradient(145deg,#12344a,#0b1728);box-shadow:0 0 0 1px #00dfff55,0 0 22px #00dfff30,inset 0 0 22px #00dfff0b}
+.choice b{display:block;font-size:12px;letter-spacing:.55px;color:#f4fbff}
+.choice .small{margin:7px 0 0;color:#9bbbd0}
+.swatch{height:38px;width:38px;border:2px solid #ffffff38;box-shadow:0 0 10px currentColor,0 0 25px currentColor,inset 0 0 10px #ffffff66}
+#play{position:relative;overflow:hidden;letter-spacing:1px;box-shadow:0 7px 24px #00bfff30;transition:transform .18s,filter .18s,box-shadow .18s}
+#play:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 10px 30px #00bfff55}
+#play:active{transform:translateY(0) scale(.99)}
+h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
+@media(max-width:560px){.choice{min-height:102px;padding:12px 6px}.swatch{height:33px;width:33px}}
+
 </style>
 </head>
 <body>
@@ -562,38 +580,85 @@ if(!window.THREE){
  function createAvatar(skinId,name,rank,sponsored=false){
   const s = SKINS[skinId] || SKINS.cyber;
   const group = new THREE.Group();
-  const armor = material(s.armor);
-  const neon = material(s.color,s.glow);
-  const helmet = material(0x101827);
+  const armor = material(s.armor,s.glow,.72,.24);
+  const neon = material(s.color,s.glow,.48,.2);
+  const dark = material(0x080f1c,0x071827,.72,.3);
+  const trim = material(0x9bb7ca,s.glow,.82,.2);
 
-  function part(w,h,d,x,y,z,mat){
+  function part(w,h,d,x,y,z,mat,bevel=.035){
    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
    mesh.position.set(x,y,z);
    mesh.castShadow = true;
+   mesh.receiveShadow = true;
    group.add(mesh);
    return mesh;
   }
-
-  // Torso, casco y visor
-  part(.72,.8,.42,0,1.05,0,armor);
-  part(.52,.48,.5,0,1.68,0,helmet);
-  part(.40,.10,.075,0,1.72,.29,neon);
-  part(.20,.23,.08,0,1.10,.25,neon);
-  part(.42,.52,.22,0,1.15,-.30,helmet);
-
-  // Hombros, brazos y piernas
-  for(const side of [-1,1]){
-   part(.34,.24,.38,side*.53,1.40,0,neon);
-   part(.24,.55,.25,side*.49,1.03,0,armor);
-   part(.27,.65,.30,side*.19,.36,0,armor);
-   part(.29,.16,.32,side*.19,.66,.02,neon);
+  function sphere(radius,x,y,z,mat,scaleX=1,scaleY=1,scaleZ=1){
+   const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius,12,10),mat);
+   mesh.position.set(x,y,z); mesh.scale.set(scaleX,scaleY,scaleZ);
+   mesh.castShadow = true; group.add(mesh); return mesh;
   }
 
-  // Detalles exclusivos del creador
+  // Silueta de armadura reforzada
+  part(.78,.78,.44,0,1.05,0,armor);
+  part(.58,.52,.55,0,1.69,0,dark);
+  part(.46,.13,.09,0,1.73,.315,neon);
+  part(.24,.27,.09,0,1.12,.265,neon);
+  part(.46,.48,.19,0,1.13,-.30,dark);
+  part(.66,.12,.48,0,.62,0,trim);
+  part(.48,.08,.08,0,1.36,.255,neon);
+
+  // Casco con cresta y laterales luminosos
+  part(.12,.34,.16,0,2.08,-.015,neon);
+  for(const side of [-1,1]){
+   part(.12,.28,.18,side*.31,1.68,0,trim);
+   part(.08,.18,.10,side*.34,1.69,.08,neon);
+   // Hombros, antebrazos y guantes
+   part(.39,.27,.43,side*.55,1.40,0,armor);
+   part(.25,.13,.45,side*.55,1.49,.015,neon);
+   part(.25,.54,.27,side*.51,1.04,0,dark);
+   part(.29,.17,.30,side*.51,.77,.015,trim);
+   part(.28,.65,.32,side*.20,.36,0,armor);
+   part(.31,.17,.35,side*.20,.66,.025,neon);
+   part(.32,.13,.42,side*.20,.08,.025,dark);
+   // Placas de muslo
+   part(.31,.28,.12,side*.20,.43,.18,trim);
+  }
+
+  // Mochila tecnológica y núcleo del pecho
+  part(.48,.62,.20,0,1.22,-.34,dark);
+  part(.24,.42,.07,0,1.22,-.455,neon);
+  sphere(.105,0,1.13,.325,neon,1,1,.5);
+
+  // Identidad visual exclusiva de cada armadura
+  if(skinId === "cyber"){
+   part(.08,.42,.12,-.39,1.82,0,neon);
+   part(.08,.42,.12,.39,1.82,0,neon);
+   part(.72,.07,.12,0,1.91,.02,trim);
+  }else if(skinId === "shadow"){
+   for(const side of [-1,1]){
+    const fin=part(.16,.62,.18,side*.48,1.76,-.04,neon);
+    fin.rotation.z=side*-.24;
+   }
+   part(.68,.08,.12,0,1.93,-.02,neon);
+  }else if(skinId === "inferno"){
+   for(const side of [-1,1]){
+    part(.16,.38,.16,side*.55,1.72,-.02,neon);
+    part(.12,.22,.12,side*.62,1.53,.08,trim);
+   }
+   part(.56,.10,.12,0,1.94,.02,neon);
+  }else if(skinId === "gold" || skinId === "creator"){
+   part(.76,.10,.52,0,1.49,0,goldMat);
+   part(.13,.38,.14,-.42,1.78,-.02,goldMat);
+   part(.13,.38,.14,.42,1.78,-.02,goldMat);
+   part(.16,.34,.14,0,2.12,0,goldMat);
+   part(.72,.08,.08,0,1.98,.02,goldMat);
+  }
   if(skinId === "creator"){
-   part(.9,.07,.48,0,1.48,0,goldMat);
-   part(.14,.6,.14,-.39,1,-.02,goldMat);
-   part(.14,.6,.14,.39,1,-.02,goldMat);
+   part(.98,.09,.52,0,1.48,0,goldMat);
+   part(.16,.68,.16,-.43,1.08,-.02,goldMat);
+   part(.16,.68,.16,.43,1.08,-.02,goldMat);
+   sphere(.13,0,2.22,0,goldMat,1,1.25,1);
   }
 
   group.add(makeNameTag(name,rank,skinId,sponsored));
