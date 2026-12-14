@@ -705,6 +705,9 @@ if(!window.THREE){
  const solidPlatforms = [];
  const solidObstacles = [];
  const solidRamps = [];
+ const launchPads = [];
+ const powerupItems = [];
+ let speedBoostUntil = 0, jumpBoostUntil = 0, nextLaunchAt = 0;
 
  // Colisiones físicas de bloques y columnas: dimensiones y altura reales.
  function registerObstacle(x,z,w,d,bottomY,topY){
@@ -966,6 +969,64 @@ if(!window.THREE){
   addOuterCover(-48,side*87,3.8,12,2.8,side>0?pinkMat:cyanMat);
   addOuterCover(48,side*87,3.8,12,2.8,side>0?cyanMat:pinkMat);
  }
+
+ // RED DE COBERTURAS: bloques, muros bajos y pilares distribuidos por toda la arena.
+ // Se dejan libres el centro, las rampas y los cuatro distritos exteriores.
+ for(let gx=-4;gx<=4;gx++) for(let gz=-4;gz<=4;gz++){
+  const x=gx*30+((gz%2)*5), z=gz*30;
+  if(Math.hypot(x,z)<58) continue;
+  const near=(cx,cz,r)=>Math.hypot(x-cx,z-cz)<r;
+  if([[108,108],[-108,108],[108,-108],[-108,-108],[132,92],[-132,92],[132,-92],[-132,-92],[140,140],[-140,140],[140,-140],[-140,-140]].some(([cx,cz])=>near(cx,cz,22)))continue;
+  if([[87,48],[-87,48],[87,-48],[-87,-48],[48,87],[-48,87],[48,-87],[-48,-87]].some(([cx,cz])=>near(cx,cz,16)))continue;
+  const pattern=Math.abs(gx*7+gz*11)%4;
+  if(pattern===0)continue;
+  if(pattern===1){
+   const w=8+(Math.abs(gx+gz)%3)*2, d=3.2, height=2.2+(Math.abs(gx*gz)%2)*.7;
+   addOuterCover(x,z,w,d,height,(gx+gz)%2?pinkMat:cyanMat);
+  }else if(pattern===2){
+   const height=4.2;
+   box(3.2,height,3.2,x,height/2,z,columnBodyMat);
+   registerObstacle(x,z,3.6,3.6,0,height+.1);
+   box(3.45,.18,3.45,x,height-.12,z,(gx%2)?goldMat:cyanMat);
+  }else{
+   addOuterCover(x,z,4.2,8.5,2.5,(gx%2)?cyanMat:pinkMat);
+  }
+ }
+
+ // PLATAFORMAS DE IMPULSO: al pisarlas lanzan al jugador hacia arriba.
+ for(const [x,z] of [[0,-72],[72,0],[0,72],[-72,0]]){
+  const pad=new THREE.Group();
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.6,.38,32),platformSideMat);
+  base.position.y=.2;pad.add(base);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.45,.16,10,40),new THREE.MeshBasicMaterial({color:0x65f7ff}));
+  ring.rotation.x=Math.PI/2;ring.position.y=.48;pad.add(ring);
+  const core=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.35,.18,24),new THREE.MeshBasicMaterial({color:0xffd447,emissive:0xffa600,emissiveIntensity:1.2}));
+  core.position.y=.48;pad.add(core);
+  pad.position.set(x,0,z);scene.add(pad);
+  launchPads.push({x,z,group:pad});
+ }
+
+ // POWER-UPS personales: turbo y salto alto. Cada jugador los recoge en su propia partida.
+ const addPowerup=(x,z,type,color)=>{
+  const group=new THREE.Group();
+  const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.85,1),new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.15,metalness:.25,roughness:.2}));
+  orb.position.y=1.35;group.add(orb);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.15,.09,8,28),new THREE.MeshBasicMaterial({color}));
+  ring.rotation.x=Math.PI/2;ring.position.y=1.15;group.add(ring);
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.08,.08,2.5,8),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.3}));
+  beam.position.y=1.35;group.add(beam);
+  group.position.set(x,0,z);scene.add(group);
+  powerupItems.push({x,z,type,group,availableAt:0});
+ };
+ addPowerup(0,-96,"speed",0x35f5ff);
+ addPowerup(96,0,"jump",0xffd447);
+ addPowerup(0,96,"speed",0xff4edb);
+ addPowerup(-96,0,"jump",0x9d7bff);
+ addPowerup(112,0,"speed",0x35f5ff);
+ addPowerup(-112,0,"jump",0xffd447);
+ addPowerup(0,112,"jump",0x9d7bff);
+ addPowerup(0,-112,"speed",0xff4edb);
+
  // Límites de movimiento alineados con el nuevo perímetro de la arena.
  // Armas 3D de primera persona: siluetas y piezas distintas por categoría.
  const weaponGroup = new THREE.Group();
@@ -1784,7 +1845,8 @@ if(!window.THREE){
    if(mouseHeld && document.pointerLockElement===renderer.domElement) shoot();
    const sprinting=!!(keys.ShiftLeft||keys.ShiftRight);
    const moving=!!(keys.KeyW||keys.ArrowUp||keys.KeyS||keys.ArrowDown||keys.KeyA||keys.ArrowLeft||keys.KeyD||keys.ArrowRight);
-   const speed=sprinting?13:8;
+   const boostActive=now<speedBoostUntil;
+   const speed=(sprinting?13:8)*(boostActive?1.65:1);
 
    const forward =
     (keys.KeyW || keys.ArrowUp ? 1 : 0) -
@@ -1861,7 +1923,7 @@ if(!window.THREE){
     const vertical=(keys.Space?1:0)-((keys.ControlLeft||keys.ControlRight)?1:0);
     player.y=THREE.MathUtils.clamp(player.y+vertical*12*dt,0,29.5);vy=0;grounded=false;
    } else {
-   if(keys.Space && grounded){vy=9.2;grounded=false;onRamp=false;}
+   if(keys.Space && grounded){vy=now<jumpBoostUntil?15.5:9.2;grounded=false;onRamp=false;}
    if(!onRamp){
    const previousY=player.y;
    vy-=22*dt;
@@ -1880,6 +1942,35 @@ if(!window.THREE){
 
    player.x = THREE.MathUtils.clamp(player.x,-147,147);
    player.z = THREE.MathUtils.clamp(player.z,-147,147);
+
+   // Activar plataformas de impulso con un pequeño tiempo de espera para evitar rebotes seguidos.
+   if(now>=nextLaunchAt && grounded){
+    const pad=launchPads.find(p=>Math.hypot(player.x-p.x,player.z-p.z)<2.9);
+    if(pad){
+     vy=18;grounded=false;nextLaunchAt=now+1450;
+     setToast("¡PLATAFORMA DE IMPULSO! 🚀");
+    }
+   }
+
+   // Recoger power-ups: turbo aumenta velocidad; salto alto potencia los siguientes saltos.
+   for(const item of powerupItems){
+    item.group.visible=now>=item.availableAt;
+    if(item.group.visible){
+     item.group.rotation.y=now*.0015;
+     item.group.position.y=.12+Math.sin(now*.003+item.x)*.18;
+     if(Math.hypot(player.x-item.x,player.z-item.z)<2.5 && player.y<3.2){
+      if(item.type==="speed"){
+       speedBoostUntil=now+9000;
+       setToast("⚡ TURBO: velocidad aumentada");
+      }else{
+       jumpBoostUntil=now+12000;
+       setToast("⬆ SALTO POTENCIADO");
+      }
+      item.availableAt=now+14000;
+      item.group.visible=false;
+     }
+    }
+   }
 
    // Realimentación de sprint y salto en la cámara: FOV dinámico y balanceo suave.
    const sprintFov=75+(sprinting&&moving?5:0);
