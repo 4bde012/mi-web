@@ -11,6 +11,16 @@ canvas{display:block}button,input{font:inherit}button{cursor:pointer}
 #hud{position:fixed;inset:0;z-index:2;pointer-events:none}
 #brand{position:absolute;top:14px;left:16px;color:var(--cyan);font-size:clamp(16px,2vw,24px);font-weight:900;letter-spacing:1.5px;text-shadow:0 0 14px #00bfff}
 #stats,#right{position:absolute;top:58px;display:grid;gap:7px;max-width:min(240px,47vw)}#stats{left:12px}#right{right:12px;text-align:right;top:14px}
+#combatHud{position:absolute;left:18px;bottom:22px;display:flex;align-items:end;gap:12px;min-width:300px;pointer-events:none}
+.combatVitals{width:min(300px,38vw);padding:10px 13px;background:linear-gradient(110deg,#081a2bef,#102c3de8);border:1px solid #53d9e8;border-radius:8px 8px 2px 2px;box-shadow:0 0 18px #00cfff25;transform:skewX(-5deg)}
+.vitalHead{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:7px}.vitalHead strong{font-size:14px}
+.healthTrack{height:13px;width:100%;max-width:none;margin:0;background:#17283b;border:1px solid #607c91;border-radius:2px;overflow:hidden}.healthFill{height:100%;width:100%;background:linear-gradient(90deg,#23bd75,#a7f36b);border-radius:1px;transition:width .18s,background .16s}
+.combatAmmo{display:grid;gap:4px;min-width:130px;padding:8px 12px;background:#071522ef;border:1px solid #41647b;border-radius:7px;color:#d9faff;font-size:10px;font-weight:800;letter-spacing:.8px}.combatAmmo strong{font-size:24px;color:white}.combatAmmo small{font-size:9px;color:#9eb8c9}
+#inventory{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:5px;padding:6px;background:#06111dcc;border:1px solid #52758b;border-radius:9px;box-shadow:0 8px 24px #0008;pointer-events:auto}
+.weaponSlot{position:relative;width:76px;height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 3px;border:1px solid #50677b;border-radius:5px;background:linear-gradient(145deg,#172a3d,#091421);color:#eafaff;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
+.weaponSlot:hover{transform:translateY(-4px);border-color:#00eaff}.weaponSlot.selected{border:2px solid #ffe36b;background:linear-gradient(145deg,#34452d,#182b28);box-shadow:0 0 15px #ffe36b55}
+.weaponSlot>small{position:absolute;top:3px;left:5px;color:#a8c1d0;font-size:10px}.slotIcon{font-size:24px;color:#00eaff;text-shadow:0 0 9px currentColor}.weaponSlot b{font-size:9px;letter-spacing:.4px}.weaponSlot em{font-size:10px;font-style:normal;color:#c2d4df}.creatorSlot .slotIcon{color:#ffd447}
+@media(max-width:650px){#combatHud{left:8px;bottom:100px;min-width:0;gap:6px}.combatVitals{width:42vw;padding:8px}.combatAmmo{min-width:94px;padding:7px}.combatAmmo strong{font-size:19px}#inventory{bottom:8px;gap:3px;padding:4px}.weaponSlot{width:clamp(55px,17vw,72px);height:66px}.weaponSlot b{font-size:8px}#help{display:none}}
 .panel{padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);box-shadow:0 0 14px #00bfff0d;backdrop-filter:blur(8px);font-size:13px;line-height:1.25}
 .healthTrack{height:7px;width:150px;max-width:34vw;margin-top:6px;background:#233247;border-radius:99px;overflow:hidden;border:1px solid #456078}.healthFill{height:100%;width:100%;background:linear-gradient(90deg,#39f29b,#c6ff69);border-radius:99px;transition:width .16s,background .16s}#damageLayer{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}.damageNumber{position:absolute;color:#fff;font-weight:1000;font-size:22px;letter-spacing:.4px;text-shadow:0 2px 3px #000,0 0 10px #ff3d61;transform:translate(-50%,-50%);animation:damageFloat .85s ease-out forwards;white-space:nowrap}.damageNumber small{display:block;font-size:11px;text-align:center;color:#ffd65a;text-shadow:0 1px 3px #000}@keyframes damageFloat{0%{opacity:0;translate:0 10px;scale:.7}15%{opacity:1;scale:1.15}100%{opacity:0;translate:0 -48px;scale:.9}}
 
@@ -50,12 +60,18 @@ h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
 <div id="hud">
  <div id="brand">LEGENDS OF ABDE</div>
  <div id="stats">
-  <div class="panel">❤️ Vida: <strong><span id="health">100</span>/100</strong><div class="healthTrack" aria-label="Barra de vida"><div id="healthFill" class="healthFill"></div></div></div>
-  <div class="panel">🔫 Arma: <span id="weaponName">PULSE RIFLE</span></div>
-  <div class="panel">💥 Munición: <span id="ammo">30</span></div>
   <div class="panel">👑 Rango: <span id="rankName">JUGADOR</span></div>
-  <div class="panel">⚔️ Bajas: <span id="kills">0</span></div>
-  <div class="panel">☠️ Muertes: <span id="deaths">0</span></div>
+  <div class="panel">⚔️ Bajas: <span id="kills">0</span> · ☠️ <span id="deaths">0</span></div>
+ </div>
+ <div id="combatHud">
+  <div class="combatVitals"><div class="vitalHead"><span>❤ VIDA</span><strong><span id="health">100</span>/100</strong></div><div class="healthTrack"><div id="healthFill" class="healthFill"></div></div></div>
+  <div class="combatAmmo"><span id="weaponName">PULSE RIFLE</span><strong><span id="ammo">30</span> <small>BALAS</small></strong></div>
+ </div>
+ <div id="inventory" aria-label="Inventario de armas">
+  <button class="weaponSlot selected" data-weapon="pulse" type="button"><small>1</small><span class="slotIcon">⌁</span><b>PULSE</b><em>30</em></button>
+  <button class="weaponSlot" data-weapon="plasma" type="button"><small>2</small><span class="slotIcon">✦</span><b>PLASMA</b><em>12</em></button>
+  <button class="weaponSlot" data-weapon="rapid" type="button"><small>3</small><span class="slotIcon">»</span><b>RAPID</b><em>50</em></button>
+  <button class="weaponSlot creatorSlot" data-weapon="creator" type="button" hidden><small>4</small><span class="slotIcon">★</span><b>CREATOR</b><em>40</em></button>
  </div>
  <div id="right">
   <div class="panel">FPS: <span id="fps">0</span></div>
@@ -221,6 +237,11 @@ function makeChoices(){
 function updateLabels(){
  $("skinName").textContent = SKINS[selectedSkin].name;
  $("weaponName").textContent = WEAPONS[selectedWeapon].name;
+ document.querySelectorAll(".weaponSlot").forEach(slot=>{
+  slot.classList.toggle("selected",slot.dataset.weapon===selectedWeapon);
+  const count=slot.querySelector("em");
+  if(count&&slot.dataset.weapon===selectedWeapon)count.textContent=String(ammo);
+ });
 }
 
 makeChoices();
@@ -926,6 +947,7 @@ if(!window.THREE){
    ammo=WEAPONS.creator.ammo;
    $("rankName").textContent="CREADOR";
    $("brand").textContent="ABDE · CREADOR";
+   const creatorSlot=document.querySelector(".creatorSlot");if(creatorSlot)creatorSlot.hidden=false;
    $("ammo").textContent=ammo;
    updateWeaponAppearance();
    setToast("Creador verificado. Panel disponible con F2.");
@@ -938,7 +960,8 @@ if(!window.THREE){
    for(const p of lastServerPlayers){
     if(p.id===myId){
      health=p.health ?? health; ammo=p.ammo ?? ammo; kills=p.kills ?? kills; deaths=p.deaths ?? deaths;
-     updateHealthBar(health); $("ammo").textContent=ammo;
+     if(p.weapon&&WEAPONS[p.weapon]&&p.weapon!==selectedWeapon){selectedWeapon=p.weapon;updateWeaponAppearance();}
+     updateHealthBar(health); $("ammo").textContent=ammo;updateLabels();
      $("kills").textContent=kills; $("deaths").textContent=deaths;
      continue;
     }
@@ -957,6 +980,7 @@ if(!window.THREE){
   });
   socket.on("shotResult",data=>{
    if(data && data.ammo!==undefined){ammo=data.ammo;$("ammo").textContent=ammo;}
+   if(data?.weapon&&WEAPONS[data.weapon]){selectedWeapon=data.weapon;updateWeaponAppearance();}
    if(data && data.ok===false && ammo<=0) setToast("Munición agotada");
   });
   socket.on("shotEffect",data=>{
@@ -1005,6 +1029,12 @@ if(!window.THREE){
   socket.connect();
  }
 
+ function selectCombatWeapon(id){
+  if(!WEAPONS[id]||(id==="creator"&&!creatorVerified))return;
+  if(id===selectedWeapon)return;
+  if(!socket?.connected){setToast("Conecta al servidor para cambiar de arma");return;}
+  socket.emit("changeWeapon",{weapon:id});
+ }
  function shoot(){
   const now = performance.now();
   const weapon = WEAPONS[selectedWeapon];
@@ -1033,6 +1063,8 @@ if(!window.THREE){
   if(e.code === "KeyR" && started && socket?.connected){
    socket.emit("reload");
   }
+  const weaponKeys={Digit1:"pulse",Digit2:"plasma",Digit3:"rapid",Digit4:"creator"};
+  if(weaponKeys[e.code])selectCombatWeapon(weaponKeys[e.code]);
 
   if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)){
    e.preventDefault();
@@ -1042,6 +1074,13 @@ if(!window.THREE){
  document.addEventListener("keyup",e=>{
   keys[e.code] = false;
  });
+ document.querySelectorAll(".weaponSlot").forEach(slot=>slot.addEventListener("click",()=>selectCombatWeapon(slot.dataset.weapon)));
+ document.addEventListener("wheel",e=>{
+  if(!started||!socket?.connected)return;
+  const available=creatorVerified?["pulse","plasma","rapid","creator"]:["pulse","plasma","rapid"];
+  const index=available.indexOf(selectedWeapon);
+  selectCombatWeapon(available[(index+(e.deltaY>0?1:-1)+available.length)%available.length]);
+ },{passive:true});
 
  document.addEventListener("mousemove",e=>{
   if(!started || document.pointerLockElement !== renderer.domElement) return;
