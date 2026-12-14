@@ -202,6 +202,7 @@ function publicPlayer(p) {
 
     kills: p.kills,
     deaths: p.deaths,
+    killStreak: p.killStreak || 0,
 
     alive: p.isCreator || p.alive,
     flyEnabled: Boolean(p.isCreator && p.flyEnabled)
@@ -340,6 +341,7 @@ function eliminate(target, attacker, adminAction = false) {
   target.health = 0;
   target.alive = false;
   target.deaths++;
+  target.killStreak = 0;
 
   ensureRanking(target.name).deaths++;
 
@@ -349,6 +351,7 @@ function eliminate(target, attacker, adminAction = false) {
     !adminAction
   ) {
     attacker.kills++;
+    attacker.killStreak = (attacker.killStreak || 0) + 1;
     ensureRanking(attacker.name).kills++;
   }
 
@@ -362,6 +365,9 @@ function eliminate(target, attacker, adminAction = false) {
     attacker: attacker?.id || null,
     victim: target.id,
     attackerKills: attacker?.kills || 0,
+    attackerName: attacker?.name || "",
+    victimName: target.name,
+    killStreak: attacker?.killStreak || 0,
     victimDeaths: target.deaths,
     adminAction
   });
@@ -583,6 +589,7 @@ io.on("connection", socket => {
 
       kills: record.kills || 0,
       deaths: record.deaths || 0,
+      killStreak: 0,
 
       alive: true,
       lastShot: 0,
