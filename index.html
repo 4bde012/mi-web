@@ -963,7 +963,8 @@ if(!window.THREE){
  const renderer = new THREE.WebGLRenderer({antialias:false,powerPreference:"high-performance"});
  renderer.setSize(innerWidth,innerHeight);
  renderer.autoClear=false;
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));
+ let qualityPixelRatio = 1.25;
+ renderer.setPixelRatio(Math.min(devicePixelRatio,qualityPixelRatio));
  renderer.shadowMap.enabled = false;
  renderer.outputColorSpace = THREE.SRGBColorSpace;
  document.body.appendChild(renderer.domElement);
@@ -2653,8 +2654,17 @@ if(!window.THREE){
   frameCount++;
   fpsTime += dt;
 
-  if(fpsTime >= 1){
-   $("fps").textContent = Math.round(frameCount/fpsTime);
+  if(fpsTime >= 2){
+   const measuredFps = Math.round(frameCount/fpsTime);
+   $("fps").textContent = measuredFps;
+   // Ajusta la resolución interna si el dispositivo pierde fluidez.
+   const previousQuality = qualityPixelRatio;
+   if(measuredFps < 45) qualityPixelRatio = Math.max(.7,qualityPixelRatio-.1);
+   else if(measuredFps > 58) qualityPixelRatio = Math.min(1.25,qualityPixelRatio+.05);
+   if(qualityPixelRatio !== previousQuality){
+    renderer.setPixelRatio(Math.min(devicePixelRatio,qualityPixelRatio));
+    renderer.setSize(innerWidth,innerHeight,false);
+   }
    frameCount = 0;
    fpsTime = 0;
   }
@@ -2700,7 +2710,8 @@ if(!window.THREE){
   mainCamera.aspect=innerWidth/innerHeight;
   mainCamera.updateProjectionMatrix();
   ownAvatar.visible=mainCamera!==camera;
-  renderer.render(scene,mainCamera);
+  // No dibujar la arena mientras el menú opaco está abierto.
+  if(started) renderer.render(scene,mainCamera);
   ownAvatar.visible=true;
   renderer.setScissorTest(false);
   renderer.setViewport(0,0,innerWidth,innerHeight);
