@@ -1172,6 +1172,22 @@ if(!window.THREE){
   }
   const badge=weaponPart(group,new THREE.TorusGeometry(.075,.012,6,20),jewelMat,.43,-.31,-.59,Math.PI/2);
   badge.scale.set(1,1,.8);
+  // Placas laterales perladas y pequeños indicadores de estado, solo decorativos.
+  const pearl=new THREE.MeshStandardMaterial({color:0xc9f5ff,metalness:.88,roughness:.18,emissive:color,emissiveIntensity:.22});
+  for(const side of [-1,1]){
+   const plate=weaponPart(group,new THREE.BoxGeometry(.105,.19,.34),pearl,.43+side*.235,-.39,-.72,0,side*.10,side*.08);
+   plate.scale.set(.72,1,1);
+   const stripe=box(.018,.035,.22,.43+side*.296,-.36,-.73,glass);
+   stripe.rotation.z=side*.10;
+   for(let i=0;i<2;i++){
+    weaponPart(group,new THREE.SphereGeometry(.012,8,6),trim,.43+side*.305,-.43-i*.055,-.58);
+   }
+  }
+  // Pequeños cristales de color en la parte superior para un acabado de colección.
+  for(let i=0;i<3;i++){
+   const crystal=weaponPart(group,new THREE.OctahedronGeometry(.027,0),jewelMat,.43-.075+i*.075,.075,-.91);
+   crystal.rotation.z=Math.PI/4;
+  }
   const muzzle=weaponPart(group,new THREE.SphereGeometry(id==="plasma"?.105:.075,14,10),new THREE.MeshBasicMaterial({color}),.43,-.30,-1.82);
   muzzle.userData.isMuzzle=true;
   group.userData.muzzle=muzzle;
