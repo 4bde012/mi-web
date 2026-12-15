@@ -2384,8 +2384,14 @@ if(!window.THREE){
  function animate(now){
   requestAnimationFrame(animate);
 
-  const dt = Math.min((now-previousTime)/1000,.04);
+  const frameSeconds = Math.max(0,(now-previousTime)/1000);
+  const dt = Math.min(frameSeconds,.04);
   previousTime = now;
+  // No gastar CPU/GPU si la pestaña está en segundo plano.
+  if(document.hidden){
+   mouseHeld=false;
+   return;
+  }
 
   // Retroceso suave, balanceo al caminar y animación de recarga del arma en primera persona.
   weaponRecoil=Math.max(0,weaponRecoil-dt*1.9);
@@ -2652,7 +2658,8 @@ if(!window.THREE){
   if(Math.floor(now/120)!==Math.floor((now-dt*1000)/120)) updateRadar();
 
   frameCount++;
-  fpsTime += dt;
+  // Usa el tiempo real transcurrido (no el delta limitado) para medir FPS correctamente.
+  fpsTime += frameSeconds;
 
   if(fpsTime >= 2){
    const measuredFps = Math.round(frameCount/fpsTime);
