@@ -1156,6 +1156,22 @@ if(!window.THREE){
    const bolt=weaponPart(group,new THREE.SphereGeometry(.018,8,6),trim,.43+side*.218,-.34,-.68);
    bolt.scale.set(1,1,.7);
   }
+  // Detalles premium de ciencia ficcion: visor, aletas y anillos de energia decorativos.
+  const jewelMat=new THREE.MeshStandardMaterial({color:0xe7fbff,emissive:color,emissiveIntensity:1.35,metalness:.25,roughness:.12});
+  const visor=weaponPart(group,new THREE.OctahedronGeometry(.105,0),jewelMat,.43,.015,-.76,.18,Math.PI/4,0);
+  visor.scale.set(1.25,.72,1.65);
+  const sightFrame=weaponPart(group,new THREE.TorusGeometry(.105,.018,8,24),trim,.43,.015,-.98,Math.PI/2);
+  sightFrame.scale.set(1,1,.72);
+  for(let i=0;i<3;i++){
+   const vent=box(.022,.035,.12,.43-.105+i*.105,-.115,-1.18,glass);
+   vent.rotation.z=(i-1)*-.08;
+  }
+  for(const side of [-1,1]){
+   const fin=weaponPart(group,new THREE.ConeGeometry(.075,.28,5),accent,.43+side*.245,-.29,-1.12,Math.PI/2,0,side*.12);
+   fin.scale.set(.72,1,.65);
+  }
+  const badge=weaponPart(group,new THREE.TorusGeometry(.075,.012,6,20),jewelMat,.43,-.31,-.59,Math.PI/2);
+  badge.scale.set(1,1,.8);
   const muzzle=weaponPart(group,new THREE.SphereGeometry(id==="plasma"?.105:.075,14,10),new THREE.MeshBasicMaterial({color}),.43,-.30,-1.82);
   muzzle.userData.isMuzzle=true;
   group.userData.muzzle=muzzle;
