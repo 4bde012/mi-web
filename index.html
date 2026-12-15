@@ -2147,7 +2147,7 @@ if(!window.THREE){
   const backX=Math.sin(yaw)*followDistance;
   const backZ=Math.cos(yaw)*followDistance;
   const desiredThird=new THREE.Vector3(player.x+backX,player.y+followHeight,player.z+backZ);
-  thirdPersonCamera.position.lerp(desiredThird,Math.min(1,dt*7));
+  thirdPersonCamera.position.lerp(desiredThird,1-Math.exp(-7*dt));
   thirdPersonCamera.lookAt(player.x,player.y+(parachuting?2.0:1.25),player.z);
   renderer.clear();
   renderer.setScissorTest(false);
