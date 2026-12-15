@@ -2618,12 +2618,10 @@ if(!window.THREE){
      if(Math.hypot(player.x-chest.x,player.z-chest.z)<3.15&&player.y<4.2){
       chest.opened=true;chest.lid.rotation.x=-1.05;
       const loot=chest.index%4;
-      if(loot===0){
-       health=Math.min(100,health+45);updateHealthBar(health);setToast("📦 COFRE: BOTIQUÍN +45");
-      }else if(loot===1){
-       health=Math.min(100,health+25);updateHealthBar(health);speedBoostUntil=now+7000;setToast("📦 COFRE: energía + TURBO");
-      }else if(loot===2){speedBoostUntil=now+11000;setToast("📦 COFRE: TURBO activado");}
-      else{jumpBoostUntil=now+13000;setToast("📦 COFRE: salto mejorado");}
+      if(loot===0){speedBoostUntil=now+9000;setToast("📦 COFRE: TURBO activado");}
+      else if(loot===1){jumpBoostUntil=now+13000;setToast("📦 COFRE: salto mejorado");}
+      else if(loot===2){speedBoostUntil=now+11000;setToast("📦 COFRE: TURBO mejorado");}
+      else{jumpBoostUntil=now+16000;setToast("📦 COFRE: salto mejorado");}
       chest.availableAt=now+26000;
       const burst=new THREE.PointLight(0x55efff,4,9);burst.position.set(chest.x,1.6,chest.z);scene.add(burst);
       setTimeout(()=>scene.remove(burst),260);
