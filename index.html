@@ -44,6 +44,11 @@ h1{color:var(--cyan);text-shadow:0 0 18px #00bfff;margin:4px;font-size:clamp(26p
 @media(max-width:560px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}#brand{font-size:14px;letter-spacing:.5px;top:8px;left:8px}#stats{top:45px;left:7px;gap:4px}#right{top:7px;right:7px;gap:4px}.panel{font-size:10px;padding:6px 7px}#help{font-size:10px;bottom:7px;left:7px;padding:7px}#adminToggle{top:10px;right:8px;font-size:10px;padding:8px 9px;max-width:48vw}.adminGrid{grid-template-columns:1fr}.adminTitle{font-size:17px}#adminPanel{top:5vh;width:96vw;max-height:90vh;padding:12px}}
 
 /* Skin select: acabado premium y mejor lectura */
+.skinChoice{border-top:2px solid var(--skin-color)}
+.skinChoice .swatch{background:radial-gradient(circle at 35% 30%,#fff8,var(--skin-color) 48%,#101827 100%)!important}
+.skinRarity{display:inline-block;margin-top:7px;padding:3px 7px;border-radius:99px;font-size:9px;font-weight:900;letter-spacing:1px;background:#ffffff10;border:1px solid #ffffff20;color:#b8d1df}
+.rarityEpic{color:#d7a5ff;border-color:#a75cff66;background:#7c35b522}
+.rarityLegendary{color:#ffe08a;border-color:#ffd65a88;background:#9c6b1522}
 #card{background:linear-gradient(145deg,rgba(10,25,46,.98),rgba(4,10,23,.98));border:1px solid rgba(65,232,255,.72);box-shadow:0 0 0 1px #00dfff12,0 18px 70px #000b,0 0 42px #00bfff30}
 .choices{gap:11px}
 .choice{position:relative;overflow:hidden;min-height:112px;padding:15px 9px;border:1px solid rgba(111,157,190,.32);background:linear-gradient(145deg,#13263b,#091321 72%);box-shadow:inset 0 1px #ffffff0a;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
@@ -686,6 +691,10 @@ const SKINS = {
  shadow:  {name:"VOID SHADOW",color:0xc05cff,armor:0x21122f,glow:0x8c24ff},
  inferno: {name:"INFERNO X",color:0xff453d,armor:0x40151c,glow:0xff241b},
  gold:    {name:"GOLDEN PHANTOM",color:0xffd34d,armor:0x493612,glow:0xffb900},
+ arctic:  {name:"ARCTIC SENTINEL",color:0x9cecff,armor:0x263f58,glow:0x4ddfff,rarity:"ÉPICA",desc:"Blindaje polar y visor de hielo"},
+ toxic:   {name:"TOXIC OVERDRIVE",color:0x8cff52,armor:0x203b20,glow:0x72ff24,rarity:"ÉPICA",desc:"Núcleo verde de alta energía"},
+ samurai: {name:"NEON SHOGUN",color:0xff6cbb,armor:0x35182f,glow:0xff3e9e,rarity:"LEGENDARIA",desc:"Placas ceremoniales y cresta"},
+ titan:   {name:"TITAN AEGIS",color:0xff9855,armor:0x493022,glow:0xff7435,rarity:"LEGENDARIA",desc:"Armadura pesada de élite"},
  creator: {name:"ABDE LEGEND",color:0x42eaff,armor:0x090d16,glow:0xffc928}
 };
 
@@ -699,7 +708,7 @@ const WEAPONS = {
  creator: {name:"ABDE GOLDEN BLASTER",ammo:20,rate:300,color:0xffc928}
 };
 
-let selectedSkin = "cyber";
+let selectedSkin = (()=>{try{const saved=localStorage.getItem("abde_selected_skin");return saved&&["cyber","shadow","inferno","gold","arctic","toxic","samurai","titan"].includes(saved)?saved:"cyber"}catch{return "cyber"}})();
 let selectedWeapon = "pulse";
 let started = false;
 let socket = null;
@@ -730,13 +739,16 @@ function makeChoices(){
   if(id === "creator") continue;
 
   const el = document.createElement("div");
-  el.className = "choice" + (selectedSkin === id ? " selected" : "");
+  el.className = "choice skinChoice" + (selectedSkin === id ? " selected" : "");
+  el.style.setProperty("--skin-color","#"+s.color.toString(16).padStart(6,"0"));
+  const rarity=s.rarity||"COMÚN";
   el.innerHTML =
    `<div class="swatch" style="background:#${s.color.toString(16).padStart(6,"0")};color:#${s.color.toString(16).padStart(6,"0")}"></div>
-   <b>${s.name}</b><p class="small">Armadura de combate</p>`;
+   <b>${s.name}</b><span class="skinRarity ${rarity==="LEGENDARIA"?"rarityLegendary":rarity==="ÉPICA"?"rarityEpic":""}">${rarity}</span><p class="small">${s.desc||"Armadura de combate"}</p>`;
 
   el.onclick = () => {
    selectedSkin = id;
+   try{localStorage.setItem("abde_selected_skin",id)}catch{}
    makeChoices();
    updateLabels();
   };
@@ -1488,11 +1500,33 @@ if(!window.THREE){
     makePart(head,.10,.18,.12,side*.46,.02,.08,trim);
    }
    makePart(head,.48,.09,.13,0,.28,.02,neon);
+  }else if(skinId==="arctic"){
+   for(const side of [-1,1]){const fin=makePart(head,.12,.42,.14,side*.43,.34,-.03,neon);fin.rotation.z=side*-.16;}
+   makePart(head,.68,.09,.10,0,.28,.03,trim);makePart(head,.50,.08,.08,0,-.10,.37,trim);
+  }else if(skinId==="toxic"){
+   for(const side of [-1,1]){makePart(head,.12,.34,.14,side*.43,.30,-.02,neon);makeSphere(head,.075,side*.48,.02,.12,neon);}
+   makePart(head,.42,.08,.12,0,.27,.02,neon);
+  }else if(skinId==="samurai"){
+   const crest=makePart(head,.12,.48,.15,0,.55,-.02,gold);crest.rotation.z=0;
+   for(const side of [-1,1]){const horn=makePart(head,.13,.38,.16,side*.42,.43,-.02,neon);horn.rotation.z=side*-.32;}
+   makePart(head,.52,.08,.10,0,-.22,.34,gold);
+  }else if(skinId==="titan"){
+   makePart(head,.78,.16,.68,0,.34,0,gold);for(const side of [-1,1])makePart(head,.17,.40,.18,side*.43,.27,-.02,neon);
+   makePart(head,.22,.16,.18,0,.48,0,neon);
   }else if(skinId==="gold"||skinId==="creator"){
    makePart(head,.72,.10,.60,0,.34,0,gold);
    for(const side of [-1,1])makePart(head,.13,.34,.15,side*.43,.34,-.02,gold);
    makePart(head,.16,.22,.14,0,.49,0,gold);
    if(skinId==="creator")makeSphere(head,.12,0,.60,0,gold,1,1.2,1);
+  }
+
+  // Detalles exclusivos de las nuevas armaduras.
+  if(["arctic","toxic","samurai","titan"].includes(skinId)){
+   const accent=skinId==="titan"||skinId==="samurai"?gold:neon;
+   for(const side of [-1,1]){const shoulder=makePart(group,.42,.22,.46,side*.54,1.57,0,accent);shoulder.rotation.z=side*-.10;}
+   makePart(group,.30,.48,.10,0,1.13,.255,accent);
+   if(skinId==="samurai"){const blade=makePart(group,.08,.92,.10,0,1.55,-.34,gold);blade.rotation.z=.12;}
+   if(skinId==="titan")for(const side of [-1,1])makePart(group,.30,.52,.34,side*.49,.98,-.02,armor);
   }
 
   // Brazos articulados. El arma queda unida a la mano derecha y apunta al frente (+Z).
