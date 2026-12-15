@@ -1255,6 +1255,26 @@ if(!window.THREE){
  addPowerup(0,112,"jump",0x9d7bff);
  addPowerup(0,-112,"speed",0xff4edb);
 
+ // Cofres de suministros 3D con botín y reaparición.
+ const supplyChests=[];
+ const chestSpots=[[-48,-48],[48,-48],[-48,48],[48,48]];
+ const chestBodyMat=new THREE.MeshStandardMaterial({color:0x24364c,metalness:.72,roughness:.28});
+ const chestGoldMat=new THREE.MeshStandardMaterial({color:0xffc94f,metalness:.82,roughness:.2,emissive:0x9b5d08,emissiveIntensity:.55});
+ const chestGlowMat=new THREE.MeshStandardMaterial({color:0x54efff,emissive:0x12cfff,emissiveIntensity:2.1,metalness:.35,roughness:.18});
+ function createSupplyChest(x,z,index){
+  const group=new THREE.Group();
+  const base=new THREE.Mesh(new THREE.BoxGeometry(2.05,1.05,1.45),chestBodyMat);base.position.y=.68;group.add(base);
+  const lid=new THREE.Group();lid.position.set(0,1.18,-.68);group.add(lid);
+  const lidMesh=new THREE.Mesh(new THREE.BoxGeometry(2.08,.42,1.5),chestBodyMat);lidMesh.position.set(0,.05,.68);lid.add(lidMesh);
+  const band=new THREE.Mesh(new THREE.BoxGeometry(.28,1.18,1.53),chestGoldMat);band.position.set(0,.72,0);group.add(band);
+  const lock=new THREE.Mesh(new THREE.BoxGeometry(.38,.42,.12),chestGlowMat);lock.position.set(0,.78,.79);group.add(lock);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.35,.045,8,28),chestGlowMat);ring.rotation.x=Math.PI/2;ring.position.y=.12;group.add(ring);
+  const beacon=new THREE.PointLight(0x42eaff,1.6,7);beacon.position.y=2.1;group.add(beacon);
+  group.position.set(x,0,z);scene.add(group);
+  supplyChests.push({x,z,index,group,lid,ring,beacon,opened:false,availableAt:0});
+ }
+ chestSpots.forEach(([x,z],i)=>createSupplyChest(x,z,i));
+
  // Límites de movimiento alineados con el nuevo perímetro de la arena.
  // Armas 3D de primera persona: siluetas y piezas distintas por categoría.
  const weaponGroup = new THREE.Group();
@@ -2087,30 +2107,27 @@ if(!window.THREE){
    if(direction.lengthSq()<.0001) return;
    direction.normalize();
    const distance=Math.max(1,Number(data.distance)||60);
-   // Proyectil grande, brillante y con halo para que se distinga a simple vista.
-   const speed=92;
-   const bullet=new THREE.Mesh(
-    new THREE.CylinderGeometry(.052,.052,.62,10),
-    new THREE.MeshStandardMaterial({color:0xffd45c,emissive:0xff9d24,emissiveIntensity:2.1,metalness:.35,roughness:.2})
-   );
-   bullet.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction);
-   bullet.position.copy(start);
-   scene.add(bullet);
-   const tip=new THREE.Mesh(
-    new THREE.SphereGeometry(.075,10,8),
-    new THREE.MeshBasicMaterial({color:0xffffff})
-   );
-   tip.position.copy(start).addScaledVector(direction,.31);
-   bullet.add(tip);
-   const halo=new THREE.Mesh(
-    new THREE.SphereGeometry(.105,8,6),
-    new THREE.MeshBasicMaterial({color:0xffb52e,transparent:true,opacity:.48,depthWrite:false})
-   );
-   halo.position.copy(start).addScaledVector(direction,-.12);
-   bullet.add(halo);
-   tracers.push({bullet,start,direction,speed,travel:Math.min(distance,speed*.72),born:performance.now(),until:performance.now()+Math.min(780,distance/speed*1000)});
-   const flash=new THREE.PointLight(0xffd18a,2.2,2.2);
-   flash.position.copy(start); scene.add(flash); setTimeout(()=>scene.remove(flash),45);
+   // Trazadores y destellos con identidad visual propia para cada arma.
+   const weaponId=WEAPONS[data.weapon]?data.weapon:selectedWeapon;
+   const shotStyle={
+    pulse:{color:0x00eaff,glow:0x00bfff,radius:.045,length:.58,speed:118},
+    plasma:{color:0xd9a0ff,glow:0xa94cff,radius:.105,length:.82,speed:76},
+    rapid:{color:0xff5268,glow:0xff244e,radius:.032,length:.42,speed:132},
+    ion:{color:0x8affd9,glow:0x24ffc0,radius:.055,length:.7,speed:108},
+    frost:{color:0xb9eaff,glow:0x65bfff,radius:.075,length:.72,speed:88},
+    nova:{color:0xffa2ed,glow:0xff42c9,radius:.14,length:1.05,speed:68},
+    creator:{color:0xffed91,glow:0xffb51c,radius:.09,length:.86,speed:100}
+   }[weaponId]||{color:0x00eaff,glow:0x00bfff,radius:.05,length:.6,speed:100};
+   const speed=shotStyle.speed;
+   const bullet=new THREE.Mesh(new THREE.CylinderGeometry(shotStyle.radius*.72,shotStyle.radius,shotStyle.length,12),new THREE.MeshStandardMaterial({color:shotStyle.color,emissive:shotStyle.glow,emissiveIntensity:2.8,metalness:.42,roughness:.18}));
+   bullet.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction);bullet.position.copy(start);scene.add(bullet);
+   const tip=new THREE.Mesh(new THREE.SphereGeometry(shotStyle.radius*1.35,10,8),new THREE.MeshBasicMaterial({color:0xffffff}));
+   tip.position.copy(start).addScaledVector(direction,shotStyle.length*.48);bullet.add(tip);
+   const halo=new THREE.Mesh(new THREE.SphereGeometry(shotStyle.radius*1.8,10,8),new THREE.MeshBasicMaterial({color:shotStyle.glow,transparent:true,opacity:.55,depthWrite:false}));
+   halo.position.copy(start).addScaledVector(direction,-shotStyle.length*.2);bullet.add(halo);
+   tracers.push({bullet,start,direction,speed,travel:Math.min(distance,speed*.72),born:performance.now(),until:performance.now()+Math.min(900,distance/speed*1000)});
+   const flash=new THREE.PointLight(shotStyle.glow,3.2,3.8);flash.position.copy(start);scene.add(flash);
+   setTimeout(()=>scene.remove(flash),65);
    if(data.hit) setToast("¡Impacto!");
   });
   // El servidor confirma los impactos reales: solo mostramos daño cuando el raycast del servidor acierta.
@@ -2462,6 +2479,33 @@ if(!window.THREE){
     if(pad){
      vy=18;grounded=false;nextLaunchAt=now+1450;
      setToast("¡PLATAFORMA DE IMPULSO! 🚀");
+    }
+   }
+
+   // Cofres: acercarse abre el contenedor y entrega una recompensa.
+   for(const chest of supplyChests){
+    const ready=now>=chest.availableAt;
+    chest.group.visible=ready||chest.opened;
+    chest.ring.rotation.z=now*.0008;
+    chest.beacon.intensity=ready?1.35+Math.sin(now*.006+chest.index)*.65:.12;
+    if(ready&&!chest.opened){
+     chest.group.position.y=.04+Math.sin(now*.002+chest.index)*.07;
+     if(Math.hypot(player.x-chest.x,player.z-chest.z)<3.15&&player.y<4.2){
+      chest.opened=true;chest.lid.rotation.x=-1.05;
+      const loot=chest.index%4;
+      if(loot===0){
+       ammo=Math.min(WEAPONS[selectedWeapon].ammo,ammo+Math.ceil(WEAPONS[selectedWeapon].ammo*.65));
+       $("ammo").textContent=ammo;setToast("📦 COFRE: munición recargada");
+      }else if(loot===1){
+       health=Math.min(100,health+35);updateHealthBar(health);setToast("📦 COFRE: +35 de energía");
+      }else if(loot===2){speedBoostUntil=now+11000;setToast("📦 COFRE: TURBO activado");}
+      else{jumpBoostUntil=now+13000;setToast("📦 COFRE: salto mejorado");}
+      chest.availableAt=now+26000;
+      const burst=new THREE.PointLight(0x55efff,4,9);burst.position.set(chest.x,1.6,chest.z);scene.add(burst);
+      setTimeout(()=>scene.remove(burst),260);
+     }
+    }else if(chest.opened&&now>=chest.availableAt){
+     chest.opened=false;chest.lid.rotation.x=0;chest.group.position.y=0;
     }
    }
 
