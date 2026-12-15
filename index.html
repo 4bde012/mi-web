@@ -725,8 +725,10 @@ if(!window.THREE){
  scene.fog = new THREE.Fog(0x050b19,70,170);
 
  const camera = new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,250);
+ const thirdPersonCamera = new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,300);
  const renderer = new THREE.WebGLRenderer({antialias:true});
  renderer.setSize(innerWidth,innerHeight);
+ renderer.autoClear=false;
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
  renderer.shadowMap.enabled = true;
  renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1411,6 +1413,10 @@ if(!window.THREE){
   const parachute=createParachute();parachute.visible=false;group.add(parachute);group.userData.parachute=parachute;
   return group;
  }
+ const ownAvatar=createAvatar(selectedSkin,"TÚ","JUGADOR",false,selectedWeapon);
+ scene.add(ownAvatar);
+ ownAvatar.userData.isLocalAvatar=true;
+
  function updateRemote(p){
   if(!p || !p.id || p.id === myId) return;
 
@@ -2106,7 +2112,31 @@ if(!window.THREE){
    fpsTime = 0;
   }
 
+  ownAvatar.position.set(player.x,player.y,player.z);
+  ownAvatar.rotation.y=yaw+Math.PI;
+  ownAvatar.rotation.x=parachuting?-.28:0;
+  if(ownAvatar.userData.parachute)ownAvatar.userData.parachute.visible=Boolean(parachuteOpen);
+  const followDistance=parachuting?7.2:5.8;
+  const followHeight=parachuting?4.4:3.0;
+  const backX=Math.sin(yaw)*followDistance;
+  const backZ=Math.cos(yaw)*followDistance;
+  const desiredThird=new THREE.Vector3(player.x+backX,player.y+followHeight,player.z+backZ);
+  thirdPersonCamera.position.lerp(desiredThird,Math.min(1,dt*7));
+  thirdPersonCamera.lookAt(player.x,player.y+(parachuting?2.0:1.25),player.z);
+  renderer.clear();
+  renderer.setScissorTest(false);
+  renderer.setViewport(0,0,innerWidth,innerHeight);
+  thirdPersonCamera.aspect=innerWidth/innerHeight;thirdPersonCamera.updateProjectionMatrix();
+  renderer.render(scene,thirdPersonCamera);
+  const insetW=Math.min(360,Math.round(innerWidth*.32)),insetH=Math.round(insetW*.62),pad=18;
+  renderer.clearDepth();
+  renderer.setScissorTest(true);
+  renderer.setViewport(innerWidth-insetW-pad,pad,insetW,insetH);
+  renderer.setScissor(innerWidth-insetW-pad,pad,insetW,insetH);
+  camera.aspect=insetW/insetH;camera.updateProjectionMatrix();
   renderer.render(scene,camera);
+  renderer.setScissorTest(false);
+  renderer.setViewport(0,0,innerWidth,innerHeight);
  }
 
  $("play").onclick = ()=>{
@@ -2120,12 +2150,15 @@ if(!window.THREE){
 
  $("play").disabled = false;
  $("play").textContent = "ENTRAR EN LA ARENA";
+ const viewHint=document.createElement("div");viewHint.textContent="VISTA PRINCIPAL · JUGADOR";viewHint.style.cssText="position:fixed;left:18px;top:18px;z-index:8;padding:7px 11px;border-radius:9px;background:rgba(5,15,30,.72);border:1px solid rgba(95,225,255,.45);color:#b9f5ff;font:700 10px Arial;letter-spacing:1px;pointer-events:none";document.body.appendChild(viewHint);
+ const weaponHint=document.createElement("div");weaponHint.textContent="VISTA ARMA";weaponHint.style.cssText="position:fixed;right:30px;top:30px;z-index:8;padding:6px 10px;border-radius:8px;background:rgba(5,15,30,.82);border:1px solid rgba(95,225,255,.55);color:#b9f5ff;font:700 10px Arial;letter-spacing:1px;pointer-events:none";document.body.appendChild(weaponHint);
  $("message").textContent = "Arena lista. Elige tu equipamiento.";
  requestAnimationFrame(animate);
 
  window.addEventListener("resize",()=>{
   camera.aspect = innerWidth/innerHeight;
   camera.updateProjectionMatrix();
+  thirdPersonCamera.aspect=innerWidth/innerHeight;thirdPersonCamera.updateProjectionMatrix();
   renderer.setSize(innerWidth,innerHeight);
  });
 }
