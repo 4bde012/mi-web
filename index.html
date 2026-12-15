@@ -2121,7 +2121,24 @@ if(!window.THREE){
    fpsTime = 0;
   }
 
-  ownAvatar.position.set(player.x,player.y,player.z);
+  const localWalk=ownAvatar.userData.walkParts;
+  const localMoving=started&&!deathCam&&(keys.KeyW||keys.KeyA||keys.KeyS||keys.KeyD||keys.ArrowUp||keys.ArrowDown||keys.ArrowLeft||keys.ArrowRight);
+  const localSprinting=!!(keys.ShiftLeft||keys.ShiftRight);
+  localWalk.target=localMoving?1:0;
+  localWalk.blend+=(localWalk.target-localWalk.blend)*Math.min(1,dt*12);
+  localWalk.sprintBlend=THREE.MathUtils.damp(localWalk.sprintBlend||0,localSprinting&&localMoving?1:0,9,dt);
+  localWalk.phase+=dt*(8+localWalk.blend*5+localWalk.sprintBlend*5)*localWalk.blend;
+  const localSwing=Math.sin(localWalk.phase)*(.62+localWalk.sprintBlend*.30)*localWalk.blend;
+  const localAirborne=parachuting||!grounded?1:0;
+  for(const leg of localWalk.legs){
+   leg.pivot.rotation.x=localSwing*leg.side*(1-localAirborne*.65);
+   leg.pivot.rotation.z=leg.side*localWalk.sprintBlend*.08;
+  }
+  for(const arm of localWalk.arms){
+   arm.pivot.rotation.x=-localSwing*arm.side*(arm.side===1?.13:.48)-localAirborne*.34;
+   arm.forearm.rotation.x=arm.side===1?-.10-localSwing*.08:-.48-localAirborne*.18;
+  }
+  ownAvatar.position.set(player.x,player.y+Math.abs(Math.sin(localWalk.phase*2))*.045*localWalk.blend,player.z);
   ownAvatar.rotation.y=yaw+Math.PI;
   ownAvatar.rotation.x=parachuting?-.28:0;
   if(ownAvatar.userData.parachute)ownAvatar.userData.parachute.visible=Boolean(parachuteOpen);
@@ -2138,14 +2155,19 @@ if(!window.THREE){
   const mainCamera=thirdPersonMainView?thirdPersonCamera:camera;
   const insetCamera=thirdPersonMainView?camera:thirdPersonCamera;
   mainCamera.aspect=innerWidth/innerHeight;mainCamera.updateProjectionMatrix();
+  // La cámara en primera persona no debe quedar dentro del casco/cuerpo del avatar.
+  ownAvatar.visible=mainCamera!==camera;
   renderer.render(scene,mainCamera);
-  const insetW=Math.min(360,Math.round(innerWidth*.32)),insetH=Math.round(insetW*.62),pad=18;
+  ownAvatar.visible=true;
+  const insetW=Math.min(420,Math.round(innerWidth*.38)),insetH=Math.round(insetW*.62),pad=18;
   renderer.clearDepth();
   renderer.setScissorTest(true);
   renderer.setViewport(innerWidth-insetW-pad,pad,insetW,insetH);
   renderer.setScissor(innerWidth-insetW-pad,pad,insetW,insetH);
   insetCamera.aspect=insetW/insetH;insetCamera.updateProjectionMatrix();
+  ownAvatar.visible=insetCamera!==camera;
   renderer.render(scene,insetCamera);
+  ownAvatar.visible=true;
   renderer.setScissorTest(false);
   renderer.setViewport(0,0,innerWidth,innerHeight);
  }
