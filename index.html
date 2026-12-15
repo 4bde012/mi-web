@@ -106,6 +106,16 @@ h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
 
 
 
+/* HUD de combate: lectura clara y munición sin elementos duplicados */
+#combatHud{width:min(248px,54vw);gap:8px;z-index:3}
+.combatVitals,.combatAmmo{backdrop-filter:blur(14px);border-color:rgba(102,239,255,.48);box-shadow:0 8px 24px #0007,0 0 18px #00dfff16}
+.combatAmmo{min-height:54px;gap:10px}
+.combatAmmo>span{font-size:10px;letter-spacing:1.1px;color:#8feeff}
+.combatAmmo strong{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums;text-shadow:0 0 12px #00dfff55}
+.combatAmmo strong small{font-size:9px;color:#9bb9c9;letter-spacing:1px}
+.weaponSlot em{font-variant-numeric:tabular-nums}
+#viewHint{top:14px!important;left:50%!important;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:650px){#combatHud{width:min(190px,51vw)}#viewHint{top:7px!important;font-size:9px!important;padding:5px 8px!important}}
 /* LEGENDS OF ABDE · pulido visual y accesibilidad */
 :root{
  --cyan:#66efff;
@@ -2064,9 +2074,8 @@ if(!window.THREE){
   if(e.code==="KeyC" && started && !e.repeat){
    e.preventDefault();
    thirdPersonMainView=!thirdPersonMainView;
-   const mainHint=$("viewHint"),smallHint=$("weaponHint");
-   if(mainHint)mainHint.textContent=thirdPersonMainView?"VISTA PRINCIPAL · JUGADOR":"VISTA PRINCIPAL · ARMA";
-   if(smallHint)smallHint.textContent=thirdPersonMainView?"VISTA ARMA":"VISTA JUGADOR";
+   const mainHint=$("viewHint");
+   if(mainHint)mainHint.textContent=thirdPersonMainView?"VISTA EN TERCERA PERSONA":"VISTA EN PRIMERA PERSONA";
    setToast(thirdPersonMainView?"Cámara de jugador":"Cámara de arma");
   }
   if(e.code==="Escape" && $("adminPanel").style.display==="block"){toggleAdminPanel(false);}
@@ -2427,21 +2436,13 @@ if(!window.THREE){
   renderer.clear();
   renderer.setScissorTest(false);
   renderer.setViewport(0,0,innerWidth,innerHeight);
+  // Renderizar una sola vista evita duplicar visualmente los proyectiles
+  // en una segunda cámara superpuesta en la esquina.
   const mainCamera=thirdPersonMainView?thirdPersonCamera:camera;
-  const insetCamera=thirdPersonMainView?camera:thirdPersonCamera;
-  mainCamera.aspect=innerWidth/innerHeight;mainCamera.updateProjectionMatrix();
-  // La cámara en primera persona no debe quedar dentro del casco/cuerpo del avatar.
+  mainCamera.aspect=innerWidth/innerHeight;
+  mainCamera.updateProjectionMatrix();
   ownAvatar.visible=mainCamera!==camera;
   renderer.render(scene,mainCamera);
-  ownAvatar.visible=true;
-  const insetW=Math.min(420,Math.round(innerWidth*.38)),insetH=Math.round(insetW*.62),pad=18;
-  renderer.clearDepth();
-  renderer.setScissorTest(true);
-  renderer.setViewport(innerWidth-insetW-pad,pad,insetW,insetH);
-  renderer.setScissor(innerWidth-insetW-pad,pad,insetW,insetH);
-  insetCamera.aspect=insetW/insetH;insetCamera.updateProjectionMatrix();
-  ownAvatar.visible=insetCamera!==camera;
-  renderer.render(scene,insetCamera);
   ownAvatar.visible=true;
   renderer.setScissorTest(false);
   renderer.setViewport(0,0,innerWidth,innerHeight);
@@ -2459,7 +2460,7 @@ if(!window.THREE){
  $("play").disabled = false;
  $("play").textContent = "ENTRAR EN LA ARENA";
  const viewHint=document.createElement("div");viewHint.id="viewHint";viewHint.textContent="VISTA PRINCIPAL · JUGADOR";viewHint.style.cssText="position:fixed;left:18px;top:18px;z-index:8;padding:7px 11px;border-radius:9px;background:rgba(5,15,30,.72);border:1px solid rgba(95,225,255,.45);color:#b9f5ff;font:700 10px Arial;letter-spacing:1px;pointer-events:none";document.body.appendChild(viewHint);
- const weaponHint=document.createElement("div");weaponHint.id="weaponHint";weaponHint.textContent="VISTA ARMA";weaponHint.style.cssText="position:fixed;right:30px;top:30px;z-index:8;padding:6px 10px;border-radius:8px;background:rgba(5,15,30,.82);border:1px solid rgba(95,225,255,.55);color:#b9f5ff;font:700 10px Arial;letter-spacing:1px;pointer-events:none";document.body.appendChild(weaponHint);
+
  $("message").textContent = "Arena lista. Elige tu equipamiento.";
  requestAnimationFrame(animate);
 
