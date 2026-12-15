@@ -2419,7 +2419,11 @@ if(!window.THREE){
   const backZ=Math.cos(yaw)*followDistance;
   const desiredThird=new THREE.Vector3(player.x+backX,player.y+followHeight,player.z+backZ);
   thirdPersonCamera.position.lerp(desiredThird,1-Math.exp(-7*dt));
-  thirdPersonCamera.lookAt(player.x,player.y+(parachuting?2.0:1.25),player.z);
+  // La cámara trasera apunta exactamente hacia la dirección del personaje:
+  // el centro de la mira y el disparo (yaw/pitch) comparten la misma dirección.
+  const aimDirection=new THREE.Vector3(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch));
+  const aimTarget=thirdPersonCamera.position.clone().addScaledVector(aimDirection,60);
+  thirdPersonCamera.lookAt(aimTarget);
   renderer.clear();
   renderer.setScissorTest(false);
   renderer.setViewport(0,0,innerWidth,innerHeight);
