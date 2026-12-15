@@ -2186,7 +2186,19 @@ if(!window.THREE){
   if(reloadStartedAt) return;
   lastShot = now;
   weaponRecoil=Math.min(.24,weaponRecoil+.115);
-  socket.emit("shoot",{yaw,pitch});
+  // En tercera persona, compensar el desplazamiento de la cámara para que
+  // el disparo salga desde el jugador hacia el punto situado bajo la mira.
+  let shotYaw=yaw,shotPitch=pitch;
+  if(thirdPersonMainView){
+   const viewDirection=new THREE.Vector3();
+   thirdPersonCamera.getWorldDirection(viewDirection);
+   const aimPoint=thirdPersonCamera.position.clone().addScaledVector(viewDirection,120);
+   const shotOrigin=new THREE.Vector3(player.x,player.y+1.35,player.z);
+   const shotDirection=aimPoint.sub(shotOrigin).normalize();
+   shotYaw=Math.atan2(-shotDirection.x,-shotDirection.z);
+   shotPitch=Math.asin(THREE.MathUtils.clamp(shotDirection.y,-1,1));
+  }
+  socket.emit("shoot",{yaw:shotYaw,pitch:shotPitch});
  }
 
  $("creatorAccessButton").addEventListener("click",()=>{const key=$("creatorKey");key.classList.add("creatorAccess");key.focus();$("message").textContent="Introduce tu código privado y pulsa JUGAR. El servidor comprobará el acceso.";});
@@ -2251,6 +2263,7 @@ if(!window.THREE){
  window.addEventListener("blur",()=>{mouseHeld=false;});
  document.addEventListener("pointerlockchange",()=>{
   if(document.pointerLockElement!==renderer.domElement)mouseHeld=false;
+  else if(mouseHeld && started) shoot();
  });
 
  let previousTime = performance.now();
