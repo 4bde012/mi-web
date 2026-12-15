@@ -2366,6 +2366,20 @@ if(!window.THREE){
  let frameCount = 0;
  let fpsTime = 0;
 
+ function animateSkinEffects(model,now){
+  const fx=model.userData.skinFx;if(!fx)return;
+  const pulse=.78+Math.sin(now*.0032)*.22;
+  fx.halo.rotation.y=now*.00055;
+  fx.halo.scale.setScalar(.96+Math.sin(now*.0024)*.055);
+  fx.orbit.rotation.y=now*.0008;
+  fx.orbit.rotation.x=Math.sin(now*.0014)*.16;
+  fx.waistRing.rotation.z=now*.0007;
+  fx.cape.rotation.z=Math.sin(now*.0018)*.045;
+  fx.cape.rotation.x=Math.PI+Math.sin(now*.0013)*.025;
+  fx.capeStripe.rotation.z=fx.cape.rotation.z;
+  if(fx.reactor.material)fx.reactor.material.emissiveIntensity=1.0+pulse*.7;
+ }
+
  function animate(now){
   requestAnimationFrame(animate);
 
@@ -2384,27 +2398,13 @@ if(!window.THREE){
   weaponGroup.rotation.x=weaponRecoil*.8+(reloadStartedAt?Math.sin(reloadProgress*Math.PI)*.22:0);
   weaponGroup.rotation.z=reloadStartedAt?Math.sin(reloadProgress*Math.PI)*.16:sway*.8;
 
-  // Animación de aura y energía para el jugador local y los avatares online.
-  // Actualiza efectos sin crear un array nuevo en cada fotograma.
-  const animateSkinEffects=(model)=>{
-   const fx=model.userData.skinFx;if(!fx)return;
-   const pulse=.78+Math.sin(now*.0032)*.22;
-   fx.halo.rotation.y=now*.00055;
-   fx.halo.scale.setScalar(.96+Math.sin(now*.0024)*.055);
-   fx.orbit.rotation.y=now*.0008;
-   fx.orbit.rotation.x=Math.sin(now*.0014)*.16;
-   fx.waistRing.rotation.z=now*.0007;
-   fx.cape.rotation.z=Math.sin(now*.0018)*.045;
-   fx.cape.rotation.x=Math.PI+Math.sin(now*.0013)*.025;
-   fx.capeStripe.rotation.z=fx.cape.rotation.z;
-   if(fx.reactor.material)fx.reactor.material.emissiveIntensity=1.0+pulse*.7;
-  };
-  animateSkinEffects(ownAvatar);
+  // Actualiza los efectos del avatar local sin asignaciones por fotograma.
+  animateSkinEffects(ownAvatar,now);
 
   // Animación procedural de caminata para todos los avatares online.
   for(const entry of remotePlayers.values()){
    const model=entry.model,walk=model.userData.walkParts;
-   animateSkinEffects(model);
+   animateSkinEffects(model,now);
    if(!walk)continue;
    if(entry.deathAt){
     const fallen=Math.min(1,(now-entry.deathAt)/520);
