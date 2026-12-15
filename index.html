@@ -1144,6 +1144,18 @@ if(!window.THREE){
    for(const side of [-1,1]){box(.09,.24,.55,.43+side*.24,-.31,-.88,accent);box(.07,.08,.30,.43+side*.29,-.20,-.88,glass);}
    box(.22,.12,.30,.43,-.53,-.52,accent);
   }
+  // Acabados cosmeticos: blindaje facetado, carril superior y detalles luminosos.
+  const trim=new THREE.MeshStandardMaterial({color:0x8ba9bd,metalness:.92,roughness:.2});
+  const darkTrim=new THREE.MeshStandardMaterial({color:0x081522,metalness:.78,roughness:.24});
+  box(.075,.045,.76,.43,-.075,-.91,darkTrim);
+  box(.035,.025,.62,.43,-.045,-.94,accent);
+  box(.12,.035,.16,.43,-.015,-.60,trim);
+  for(const side of [-1,1]){
+   box(.025,.13,.42,.43+side*.185,-.28,-.91,darkTrim);
+   box(.018,.055,.30,.43+side*.202,-.25,-.93,accent);
+   const bolt=weaponPart(group,new THREE.SphereGeometry(.018,8,6),trim,.43+side*.218,-.34,-.68);
+   bolt.scale.set(1,1,.7);
+  }
   const muzzle=weaponPart(group,new THREE.SphereGeometry(id==="plasma"?.105:.075,14,10),new THREE.MeshBasicMaterial({color}),.43,-.30,-1.82);
   muzzle.userData.isMuzzle=true;
   group.userData.muzzle=muzzle;
@@ -1201,7 +1213,7 @@ if(!window.THREE){
    if(id===selectedWeapon){
     model.traverse(part=>{
      if(part.isMesh && part.material && part.material.emissive){
-      part.material.emissive.setHex(weapon.color);
+      if(part.material===weaponAccents[id])part.material.emissive.setHex(weapon.color);
      }
     });
    }
