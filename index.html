@@ -482,6 +482,86 @@ input::placeholder{color:#8fa9bb;opacity:1}
 @media(max-width:760px){.lobbyTop{gap:8px;padding:0 10px}.lobbyNav{gap:2px;overflow-x:auto}.lobbyNav button{padding:8px 7px;font-size:9px}.lobbyBody{padding:12px 10px 6px;gap:8px}.lobbyShowcase:before{width:min(58vw,300px)}.lobbyShowcase:after{width:min(68vw,360px)}}
 @media(prefers-reduced-motion:reduce){.brandMark,.lobbyPromo:after,.lobbyOnline i,.showcaseGlow,.lobbyShowcase:after{animation:none!important}*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* HUD 2.0 · paneles de cristal, jerarquia clara y mejor lectura */
+#hud{--hud-cyan:#70f4ff;--hud-glass:rgba(5,15,29,.78);--hud-edge:rgba(112,244,255,.34)}
+#brand{
+ top:16px;left:18px;padding:9px 13px;border:1px solid var(--hud-edge);
+ border-radius:11px;background:linear-gradient(110deg,rgba(4,18,33,.88),rgba(8,34,51,.66));
+ box-shadow:0 8px 28px #0005,0 0 22px #00dfff16;backdrop-filter:blur(14px);
+ font-size:clamp(13px,1.5vw,18px);letter-spacing:2px
+}
+#stats{top:67px;left:18px;gap:7px}
+#stats .panel,#right .panel{
+ min-width:138px;padding:8px 11px;border:1px solid var(--hud-edge);
+ border-radius:9px;background:linear-gradient(110deg,rgba(4,16,30,.86),rgba(10,35,51,.72));
+ box-shadow:0 6px 20px #0004,inset 0 1px #ffffff0b;backdrop-filter:blur(12px);
+ color:#a9c7d8;font-size:11px;letter-spacing:.35px
+}
+#stats .panel span,#right .panel span{color:#f1fcff;font-weight:900}
+#right{top:16px;right:18px;gap:6px}
+#right .panel{text-align:left;min-width:150px}
+#connection{color:#ffd66b!important;text-shadow:0 0 10px #ffd65a33}
+#combatHud{left:18px;bottom:112px;width:246px;gap:8px}
+.combatVitals,.combatAmmo{
+ border:1px solid rgba(112,244,255,.42);border-radius:11px;
+ background:linear-gradient(125deg,rgba(4,18,32,.94),rgba(9,43,58,.86));
+ box-shadow:0 9px 28px #0006,inset 0 1px #ffffff12,0 0 18px #00dfff12;
+ backdrop-filter:blur(14px)
+}
+.combatVitals{padding:11px 13px}
+.vitalHead{font-size:10px;letter-spacing:1.5px;color:#bceef4}
+.vitalHead strong{font-size:17px;font-variant-numeric:tabular-nums}
+.healthTrack{height:10px;margin-top:9px;border:1px solid #6c9bad66;border-radius:20px;background:#071725;overflow:hidden}
+.healthFill{border-radius:20px;box-shadow:0 0 13px #45f5a877}
+.combatAmmo{min-height:54px;padding:8px 13px}
+.combatAmmo>span{font-size:10px;letter-spacing:1.2px;color:#a9d4e2;font-weight:900}
+.combatAmmo strong{font-size:25px;font-variant-numeric:tabular-nums}
+.combatAmmo small{font-size:9px;letter-spacing:1px;color:#9bb9c8}
+#inventory{
+ left:50%;bottom:17px;transform:translateX(-50%);gap:7px;padding:8px;
+ border:1px solid rgba(112,244,255,.35);border-radius:13px;
+ background:linear-gradient(120deg,rgba(3,13,25,.92),rgba(8,29,45,.88));
+ box-shadow:0 12px 34px #0008,inset 0 1px #ffffff12;backdrop-filter:blur(16px)
+}
+.weaponSlot{
+ width:62px;height:69px;border:1px solid #54768a88;border-radius:9px;
+ background:linear-gradient(145deg,rgba(31,57,76,.94),rgba(5,17,30,.98));
+ box-shadow:inset 0 1px #ffffff12;transition:transform .18s,border-color .18s,box-shadow .18s,filter .18s
+}
+.weaponSlot:before{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:2px;border-radius:4px;background:linear-gradient(90deg,transparent,#65edff,transparent);opacity:.22}
+.weaponSlot:hover{transform:translateY(-4px);filter:brightness(1.16);border-color:#71f3ff;box-shadow:0 7px 18px #00dfff25}
+.weaponSlot.selected{border:1px solid #ffe27a;background:linear-gradient(145deg,#344c48,#102b35);box-shadow:0 0 0 1px #ffe27a55,0 0 20px #ffe27a35,inset 0 0 15px #ffe27a0d}
+.weaponSlot.selected:before{background:linear-gradient(90deg,transparent,#ffe27a,transparent);opacity:1}
+.weaponSlot>small{top:5px;left:7px;color:#a8c7d8;font-size:9px}
+.weaponSlot .slotIcon{font-size:23px;filter:drop-shadow(0 0 7px currentColor)}
+.weaponSlot b{font-size:8px;letter-spacing:.8px}
+.weaponSlot em{font-size:10px;color:#c8e7f0;font-variant-numeric:tabular-nums}
+#crosshair{font-size:25px;font-weight:500;text-shadow:0 0 5px #00eaff,0 0 15px #00cfff;opacity:.92}
+#radar{border:1px solid rgba(112,244,255,.42);border-radius:13px;background:linear-gradient(145deg,rgba(4,17,31,.88),rgba(8,31,46,.78));box-shadow:0 8px 26px #0006,0 0 20px #00dfff13;backdrop-filter:blur(12px);overflow:hidden}
+.radarHead{letter-spacing:1.5px;color:#c7f7ff}
+#toast{border-color:#ffd65a66;box-shadow:0 8px 28px #0007,0 0 20px #ffcf5a18}
+@media(max-width:650px){
+ #brand{top:7px;left:7px;padding:6px 8px;font-size:10px;letter-spacing:1px}
+ #stats{top:45px;left:7px;gap:4px}
+ #stats .panel,#right .panel{min-width:0;padding:5px 7px;font-size:9px;border-radius:7px}
+ #right{top:7px;right:7px;gap:4px}
+ #combatHud{left:8px;bottom:91px;width:min(184px,49vw);gap:5px}
+ .combatVitals{padding:7px 9px}.vitalHead{font-size:9px}.vitalHead strong{font-size:14px}
+ .healthTrack{height:8px;margin-top:6px}
+ .combatAmmo{min-height:42px;padding:6px 9px}.combatAmmo strong{font-size:19px}
+ #inventory{left:50%;bottom:7px;transform:translateX(-50%);gap:3px;padding:5px;max-width:calc(100vw - 12px)}
+ .weaponSlot{width:clamp(39px,12.4vw,53px);height:54px;padding:3px 1px}
+ .weaponSlot .slotIcon{font-size:17px}.weaponSlot b{font-size:7px;letter-spacing:.2px}.weaponSlot em{font-size:8px}
+ .weaponSlot>small{top:3px;left:4px;font-size:8px}
+}
+@media(max-width:390px){
+ #combatHud{bottom:79px;width:150px}
+ #stats .panel,#right .panel{font-size:8px;padding:4px 5px}
+ #inventory{gap:2px;padding:4px}
+ .weaponSlot{width:clamp(35px,11.8vw,45px);height:49px}
+}
+
 </style>
 </head>
 <body>
