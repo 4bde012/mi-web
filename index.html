@@ -106,6 +106,37 @@ h1{letter-spacing:2.5px;text-shadow:0 0 8px #00dfff,0 0 25px #00bfff88}
 
 
 
+/* HUD ULTRA · interfaz táctica */
+#hud{font-variant-numeric:tabular-nums}
+#brand{padding:7px 11px;border:1px solid #66efff55;border-radius:10px;background:linear-gradient(110deg,#061625dd,#0b2a3ddd);box-shadow:0 8px 24px #0005,0 0 22px #00dfff20;backdrop-filter:blur(14px)}
+#stats .panel,#right .panel{border-radius:8px;padding:7px 10px;letter-spacing:.35px}
+#combatHud{width:min(270px,55vw);gap:9px}
+.combatVitals{position:relative;overflow:hidden}
+.combatVitals:before,.combatAmmo:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff0b,transparent 45%,#66efff08)}
+.vitalHead{font-size:10px;letter-spacing:1.5px}
+.healthTrack{height:13px;border-radius:4px}
+.healthFill{box-shadow:0 0 13px #39f29b66}
+.combatAmmo{position:relative;min-height:64px;padding:9px 12px;border-radius:10px}
+.combatAmmo>span{font-size:10px;letter-spacing:1.2px;color:var(--weapon-accent,#66efff);text-shadow:0 0 10px currentColor}
+.combatAmmo strong{font-size:28px;line-height:1;color:#fff;text-shadow:0 0 15px var(--weapon-accent,#66efff)66}
+#inventory{gap:6px;padding:7px;border-radius:13px;border-color:#66efff66;background:linear-gradient(135deg,#061321f2,#102b40e8);box-shadow:0 12px 34px #0009,0 0 22px #00dfff19}
+.weaponSlot{--slot-color:#66efff;width:61px;height:70px;border-radius:9px;border-color:color-mix(in srgb,var(--slot-color) 42%,#263d50);background:linear-gradient(150deg,color-mix(in srgb,var(--slot-color) 13%,#14283a),#071321 75%);box-shadow:inset 0 1px #ffffff12;overflow:hidden}
+.weaponSlot:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--slot-color);box-shadow:0 0 12px var(--slot-color)}
+.weaponSlot .slotIcon{color:var(--slot-color);font-size:24px;text-shadow:0 0 12px var(--slot-color)}
+.weaponSlot.selected{border:2px solid var(--slot-color);background:linear-gradient(145deg,color-mix(in srgb,var(--slot-color) 27%,#14283a),#0a1724);box-shadow:0 0 0 1px var(--slot-color)55,0 0 20px var(--slot-color)44,inset 0 0 16px var(--slot-color)12}
+.weaponSlot b{font-size:8px;letter-spacing:.6px}
+.weaponSlot em{font-size:10px;color:#fff}
+.weaponSlot>small{color:#a9c6d8}
+#crosshair{font-size:25px;font-weight:900}
+#viewHint{border-color:#66efff66!important;box-shadow:0 4px 16px #0006;backdrop-filter:blur(12px)}
+@media(max-width:650px){
+ #combatHud{width:min(190px,51vw)}
+ #inventory{gap:3px;padding:5px}
+ .weaponSlot{width:clamp(39px,12vw,54px);height:59px}
+ .weaponSlot .slotIcon{font-size:19px}
+ .weaponSlot b{font-size:7px}
+ .combatAmmo strong{font-size:23px}
+}
 /* HUD de combate: lectura clara y munición sin elementos duplicados */
 #combatHud{width:min(248px,54vw);gap:8px;z-index:3}
 .combatVitals,.combatAmmo{backdrop-filter:blur(14px);border-color:rgba(102,239,255,.48);box-shadow:0 8px 24px #0007,0 0 18px #00dfff16}
@@ -792,7 +823,12 @@ function updateLabels(){
  if(avatar){avatar.style.setProperty("--skin-glow","#"+skin.color.toString(16).padStart(6,"0"));$("lobbySkinName").textContent=skin.name;$("lobbySkinColor").textContent="◆ "+(skin.name==="CYBER NEXUS"?"NEON EDITION":skin.name+" EDITION");}
  $("skinName").textContent = SKINS[selectedSkin].name;
  $("weaponName").textContent = WEAPONS[selectedWeapon].name;
+ const activeColor="#"+WEAPONS[selectedWeapon].color.toString(16).padStart(6,"0");
+ const combatHud=$("combatHud");
+ if(combatHud)combatHud.style.setProperty("--weapon-accent",activeColor);
  document.querySelectorAll(".weaponSlot").forEach(slot=>{
+  const data=WEAPONS[slot.dataset.weapon];
+  if(data)slot.style.setProperty("--slot-color","#"+data.color.toString(16).padStart(6,"0"));
   slot.classList.toggle("selected",slot.dataset.weapon===selectedWeapon);
   const count=slot.querySelector("em");
   if(count&&slot.dataset.weapon===selectedWeapon)count.textContent=String(ammo);
@@ -1236,6 +1272,57 @@ if(!window.THREE){
    box(.22,.09,.20,.43,-.18,-.56,body);
    for(let i=0;i<4;i++)box(.035,.08,.18,.43-.12+i*.08,-.22,-1.10,accent);
    box(.08,.08,.26,.43,-.12,-.75,glass);
+  }else if(id==="ion"){
+   // ION ARC: cuerpo ligero con dos electrodos y arco energético.
+   box(.31,.22,.72,.43,-.34,-.92,body);
+   box(.12,.34,.22,.43,-.22,-1.12,accent);
+   for(const side of [-1,1]){
+    const rod=tube(.035,.035,.62,.43+side*.22,-.29,-1.24,glass,12);
+    rod.rotation.z=side*.12;
+    weaponPart(group,new THREE.TorusGeometry(.105,.025,8,20),accent,.43+side*.22,-.29,-1.12,Math.PI/2);
+    box(.08,.08,.34,.43+side*.22,-.12,-.86,accent);
+   }
+   const arc=weaponPart(group,new THREE.TorusGeometry(.19,.025,8,28),glass,.43,-.28,-1.48,Math.PI/2);
+   arc.scale.set(1,.72,1);
+   box(.22,.07,.38,.43,-.08,-.78,dark);
+  }else if(id==="frost"){
+   // FROST NOVA: cañón criogénico con depósito y aletas de hielo.
+   box(.43,.34,.72,.43,-.34,-.94,body);
+   box(.30,.23,.38,.43,-.24,-1.18,accent);
+   tube(.13,.18,.68,.43,-.30,-1.52,glass,8);
+   tube(.19,.19,.10,.43,-.30,-1.25,accent,8);
+   for(let i=0;i<4;i++){
+    const fin=weaponPart(group,new THREE.ConeGeometry(.09,.34,4),glass,.43+(i-1.5)*.105,-.30,-1.05,Math.PI/2,0,(i-1.5)*.12);
+    fin.scale.set(.7,1,.7);
+   }
+   box(.24,.16,.34,.43,-.55,-.78,dark);
+   for(const side of [-1,1])box(.055,.25,.48,.43+side*.25,-.34,-.92,accent);
+  }else if(id==="nova"){
+   // NOVA CANNON: arma pesada con boca ancha y núcleo circular.
+   box(.52,.38,.82,.43,-.35,-.98,dark);
+   box(.42,.28,.56,.43,-.28,-1.20,body);
+   tube(.22,.27,.62,.43,-.30,-1.58,accent,12);
+   tube(.30,.30,.12,.43,-.30,-1.30,glass,12);
+   const core=weaponPart(group,new THREE.SphereGeometry(.16,16,12),glass,.43,-.30,-1.34);
+   core.scale.set(1,1,.65);
+   for(const side of [-1,1]){
+    box(.13,.30,.62,.43+side*.30,-.34,-.96,accent);
+    const ring=weaponPart(group,new THREE.TorusGeometry(.12,.025,8,20),glass,.43+side*.30,-.34,-1.06,Math.PI/2);
+   }
+   box(.28,.12,.40,.43,-.56,-.68,body);
+  }else if(id==="creator"){
+   // ABDE GOLDEN BLASTER: acabado ceremonial dorado con núcleo luminoso.
+   box(.42,.32,.78,.43,-.33,-.98,dark);
+   box(.34,.20,.56,.43,-.23,-1.13,accent);
+   tube(.13,.16,.68,.43,-.30,-1.55,accent,10);
+   tube(.21,.21,.10,.43,-.30,-1.27,glass,10);
+   for(const side of [-1,1]){
+    const wing=weaponPart(group,new THREE.OctahedronGeometry(.16,0),accent,.43+side*.27,-.25,-.93,0,0,side*.2);
+    wing.scale.set(.65,1.6,.7);
+    box(.055,.20,.42,.43+side*.24,-.39,-.82,glass);
+   }
+   const crest=weaponPart(group,new THREE.OctahedronGeometry(.15,1),glass,.43,-.015,-.83);
+   crest.scale.set(1.2,.8,1.6);
   }else{
    box(.40,.27,.76,.43,-.34,-.91,dark);
    box(.30,.12,.55,.43,-.20,-.97,accent);
