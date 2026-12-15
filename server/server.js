@@ -195,6 +195,7 @@ function publicPlayer(p) {
     y: p.y,
     z: p.z,
     yaw: p.yaw,
+    parachuting: Boolean(p.parachuting),
 
     health: p.isCreator ? MAX_HEALTH : p.health,
     maxHealth: MAX_HEALTH,
@@ -313,8 +314,10 @@ function respawnPlayer(p) {
   if (!players.has(p.id)) return;
 
   const pos = randomPosition();
+  pos.y = 42;
 
   Object.assign(p, pos, {
+    parachuting: true,
     health: MAX_HEALTH,
     alive: true,
     yaw: 0,
@@ -567,6 +570,7 @@ io.on("connection", socket => {
         );
 
     const pos = randomPosition();
+    pos.y = isCreator ? 0 : 42;
     const record = ensureRanking(name);
 
     const p = {
@@ -579,6 +583,7 @@ io.on("connection", socket => {
       flyEnabled: false,
 
       ...pos,
+      parachuting: !isCreator,
 
       yaw: 0,
       health: MAX_HEALTH,
@@ -1104,7 +1109,8 @@ io.on("connection", socket => {
 
     p.y = p.isCreator && p.flyEnabled
       ? Math.max(0, Math.min(30, y))
-      : Math.max(0, Math.min(2, y));
+      : Math.max(0, Math.min(60, y));
+    p.parachuting = !p.isCreator && p.y > 0.05;
 
     p.lastMoveAt = now;
   });
