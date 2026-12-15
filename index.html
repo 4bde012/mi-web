@@ -692,6 +692,12 @@ input::placeholder{color:#8fa9bb;opacity:1}
 @media(max-width:520px){#adminPanel{padding:12px}#adminPanel .adminHead{top:-12px}#adminPanel .adminActions{gap:6px}#adminPanel .adminActions .adminBtn{flex:1 1 42%;padding:8px 6px}#adminPanel .adminToolbar{grid-template-columns:1fr}#adminPanel .adminRosterHead{align-items:stretch}#adminPanel .adminRosterTools{display:grid;grid-template-columns:1fr 1fr}#adminPanel .adminRosterTools input{grid-column:1/-1}#adminPanel .adminRosterTools select{min-width:0;width:100%;font-size:10px}#adminPanel .adminPlayer{padding:12px 11px}#adminPanel .adminPlayerButtons .adminBtn{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){#adminPanel *,#adminPanel *:before{transition:none!important;animation:none!important}}
 
+
+#adminPanel .adminLogsList{display:grid;gap:6px;margin-top:9px;max-height:190px;overflow:auto}
+#adminPanel .adminLogEntry{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:10px;padding:7px 9px;border:1px solid #29475e;border-radius:7px;background:#071523;color:#d8edf7;font-size:11px}
+#adminPanel .adminLogEntry small{color:#80a8bd;font-variant-numeric:tabular-nums}
+#adminPanel [hidden]{display:none!important}
+
 </style>
 </head>
 <body>
@@ -749,10 +755,14 @@ input::placeholder{color:#8fa9bb;opacity:1}
   <button class="adminBtn" id="adminRefresh" type="button">↻ Actualizar jugadores</button>
   <button class="adminBtn" id="adminCopy" type="button">Copiar informe</button>
   <button class="adminBtn green" id="adminFly" type="button">✈ Activar vuelo</button>
+  <button class="adminBtn danger" id="adminKillAll" type="button">☠ Eliminar a todos</button>
+  <button class="adminBtn green" id="adminHealAll" type="button">✚ Curar a todos</button>
+  <button class="adminBtn" id="adminLogsButton" type="button">📜 Registro</button>
  </div>
  <div class="adminNotice">Selecciona un jugador y usa sus acciones. El tick azul se guarda en el servidor. El vuelo es solo para el creador: ESPACIO sube y CTRL baja. No compartas tu clave privada.</div>
  <h3 class="adminSectionTitle">MENSAJE PARA TODOS</h3>
  <div class="adminToolbar"><input id="adminBroadcastText" maxlength="180" placeholder="Escribe un aviso para todos los jugadores"><button class="adminBtn gold" id="adminBroadcastSend" type="button">Enviar aviso</button></div>
+ <div id="adminLogsPanel" class="adminNotice" hidden><strong>REGISTRO DE ADMINISTRACIÓN</strong><div id="adminLogsList" class="adminLogsList">Pulsa Registro para consultar las últimas acciones.</div></div>
  <div id="adminStatus" class="adminStatus" aria-live="polite">Panel listo.</div>
  <div class="adminRosterHead">
   <h2>JUGADORES EN EL SERVIDOR</h2>
@@ -849,6 +859,7 @@ let weaponRecoil = 0, reloadStartedAt = 0, reloadDuration = 1150;
 let health = 100, ammo = 30, kills = 0, deaths = 0;
 let creatorVerified = false;
 let adminFlying = false;
+let playerFrozen = false;
 let selectedAdminPlayerId = null;
 let sponsoredNames = new Set();
 const keys = {};
@@ -949,11 +960,11 @@ if(!window.THREE){
  const camera = new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,250);
  const thirdPersonCamera = new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,300);
  let thirdPersonMainView = true;
- const renderer = new THREE.WebGLRenderer({antialias:true});
+ const renderer = new THREE.WebGLRenderer({antialias:false,powerPreference:"high-performance"});
  renderer.setSize(innerWidth,innerHeight);
  renderer.autoClear=false;
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
- renderer.shadowMap.enabled = true;
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));
+ renderer.shadowMap.enabled = false;
  renderer.outputColorSpace = THREE.SRGBColorSpace;
  document.body.appendChild(renderer.domElement);
 
@@ -961,7 +972,7 @@ if(!window.THREE){
 
  const sun = new THREE.DirectionalLight(0xffffff,2);
  sun.position.set(20,50,20);
- sun.castShadow = true;
+ sun.castShadow = false;
  scene.add(sun);
 
  function material(color,emissive=0x000000,metalness=.45,roughness=.28){
@@ -1960,20 +1971,22 @@ if(!window.THREE){
    const name=document.createElement("strong"); name.textContent=String(p.name||"Jugador");
    if(isSponsored(p)){const tick=document.createElement("span");tick.className="blueTick";tick.textContent="✓";tick.title="Tick azul";name.appendChild(tick);}
    const meta=document.createElement("small");
-   meta.textContent=`${p.rank||"JUGADOR"}${p.id===myId?" · TÚ":""} · ${p.alive===false?"ELIMINADO":"VIVO"} · ${p.health??"—"} HP · Bajas ${p.kills??0} · Muertes ${p.deaths??0} · Arma ${p.weapon||"—"}`;
+   meta.textContent=`${p.rank||"JUGADOR"}${p.id===myId?" · TÚ":""} · ${p.alive===false?"ELIMINADO":(p.frozen?"CONGELADO":"VIVO")} · ${p.health??"—"} HP · Bajas ${p.kills??0} · Muertes ${p.deaths??0} · Arma ${p.weapon||"—"}`;
    const pos=document.createElement("small");pos.textContent=`ID: ${p.id} · Posición ${(Number(p.x)||0).toFixed(1)}, ${(Number(p.y)||0).toFixed(1)}, ${(Number(p.z)||0).toFixed(1)}`;
    left.append(name,meta,pos);
    const actions=document.createElement("div");actions.className="adminPlayerButtons";
-   const addAction=(label,event,cls="")=>{const b=document.createElement("button");b.type="button";b.className="adminBtn "+cls;b.textContent=label;b.addEventListener("click",()=>{selectedAdminPlayerId=p.id;runAdminAction(event,{targetId:String(p.id)});});actions.appendChild(b);};
+   const addAction=(label,event,cls="",extra={})=>{const b=document.createElement("button");b.type="button";b.className="adminBtn "+cls;b.textContent=label;b.addEventListener("click",()=>{selectedAdminPlayerId=p.id;runAdminAction(event,{targetId:String(p.id),...extra});});actions.appendChild(b);};
    const tickBtn=document.createElement("button");tickBtn.type="button";tickBtn.className="adminBtn sponsorButton"+(isSponsored(p)?" gold":"");tickBtn.textContent=isSponsored(p)?"✓ Quitar tick":"✓ Dar tick";tickBtn.addEventListener("click",()=>{selectedAdminPlayerId=p.id;if(!socket?.connected){adminMessage("Servidor desconectado.",true);return;}socket.emit("sponsor:set",{playerId:String(p.id),sponsored:!isSponsored(p)});});actions.appendChild(tickBtn);
    if(p.id!==myId && !p.isCreator){
     addAction("Eliminar","admin:kill","danger");
     addAction("Curar","admin:heal","green");
     addAction("Revivir","admin:revive");
     addAction("Traer aquí","admin:teleport");
+    addAction(p.frozen?"Descongelar":"Congelar","admin:freeze",p.frozen?"green":"",{enabled:!p.frozen});
+    addAction("Lanzar al cielo","admin:launch","gold");
     addAction("Expulsar","admin:kick","danger");
     const select=document.createElement("select");select.className="adminBtn";select.setAttribute("aria-label","Cambiar arma");
-    [["pulse","Pulse Rifle"],["plasma","Plasma Destroyer"],["rapid","Neon Rapid SMG"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;if(p.weapon===v)o.selected=true;select.appendChild(o);});
+    [["pulse","Pulse Rifle"],["plasma","Plasma Destroyer"],["rapid","Neon Rapid SMG"],["ion","Ion Arc"],["frost","Frost Nova"],["nova","Nova Cannon"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;if(p.weapon===v)o.selected=true;select.appendChild(o);});
     select.addEventListener("change",()=>{selectedAdminPlayerId=p.id;runAdminAction("admin:setWeapon",{targetId:String(p.id),weapon:select.value});});actions.appendChild(select);
    }
    row.append(left,actions);row.addEventListener("click",e=>{if(e.target===row||e.target===left||e.target===name||e.target===meta||e.target===pos){selectedAdminPlayerId=p.id;updateAdminPanel(lastServerPlayers);}});playerList.appendChild(row);
@@ -1982,6 +1995,9 @@ if(!window.THREE){
  function adminMessage(message,isError=false){const el=$("adminStatus");if(el){el.textContent=message;el.style.color=isError?"#ff8795":"#7af0b9";}setToast(message);}
  function runAdminAction(event,payload){if(!socket?.connected){adminMessage("Servidor desconectado.",true);return;}if(!creatorVerified){adminMessage("No tienes permisos de creador.",true);return;}socket.emit(event,payload);}
  $("adminFly").addEventListener("click",()=>{adminFlying=!adminFlying;runAdminAction("admin:toggleFly",{enabled:adminFlying});});
+ $("adminKillAll").addEventListener("click",()=>{if(confirm("¿Eliminar a todos los jugadores conectados excepto al creador?"))runAdminAction("admin:killAll",{});});
+ $("adminHealAll").addEventListener("click",()=>runAdminAction("admin:healAll",{}));
+ $("adminLogsButton").addEventListener("click",()=>{const panel=$("adminLogsPanel");panel.hidden=!panel.hidden;if(!panel.hidden)runAdminAction("admin:getLogs",{});});
  $("adminBroadcastSend").addEventListener("click",()=>{const message=$("adminBroadcastText").value.trim();if(!message){adminMessage("Escribe un aviso primero.",true);return;}runAdminAction("admin:broadcast",{message});$("adminBroadcastText").value="";});
  function toggleAdminPanel(force){
   if(!creatorVerified){ setToast("No eres creador verificado. Antes de entrar, escribe la CREATOR_KEY de Render en el campo de clave."); return; }
@@ -2066,9 +2082,21 @@ if(!window.THREE){
    setToast(action+String(data.playerName || "jugador"));
   });
   socket.on("admin:actionResult",data=>{if(!data)return;adminMessage(data.message|| (data.ok?"Acción completada.":"La acción ha fallado."),!data.ok);if(creatorVerified)socket.emit("admin:getPlayers");});
+  socket.on("admin:logs",entries=>{
+   const list=$("adminLogsList");if(!list)return;list.replaceChildren();
+   if(!Array.isArray(entries)||!entries.length){list.textContent="Todavía no hay acciones registradas.";return;}
+   for(const item of entries.slice(0,50)){
+    const row=document.createElement("div");row.className="adminLogEntry";
+    const time=document.createElement("small");time.textContent=new Date(item.time).toLocaleString();
+    const detail=document.createElement("span");detail.textContent=`${item.admin||"Creador"} · ${item.action||"Acción"} · ${item.details||""}`;
+    row.append(time,detail);list.appendChild(row);
+   }
+  });
   socket.on("admin:error",message=>adminMessage(String(message||"Permiso denegado."),true));
   socket.on("admin:flyStatus",data=>{adminFlying=Boolean(data?.enabled);$("adminFly").textContent=adminFlying?"✈ Desactivar vuelo":"✈ Activar vuelo";adminMessage(adminFlying?"Vuelo activado: ESPACIO sube, CTRL baja.":"Vuelo desactivado.");});
-  socket.on("admin:teleported",p=>{if(!p)return;player.x=Number(p.x)||0;player.y=Number(p.y)||0;player.z=Number(p.z)||0;syncCamera();});
+  socket.on("admin:teleported",p=>{if(!p)return;player.x=Number(p.x)||0;player.y=Number(p.y)||0;player.z=Number(p.z)||0;parachuting=Boolean(p.parachuting);parachuteOpen=Boolean(p.parachuteOpen);grounded=!parachuting;vy=0;localParachute.visible=parachuting&&parachuteOpen;syncCamera();});
+  socket.on("admin:freeze",data=>{playerFrozen=Boolean(data?.enabled);if(playerFrozen){vy=0;setToast("⏸ El creador te ha congelado.");}else setToast("▶ Ya puedes moverte.");});
+  socket.on("moveCorrection",p=>{if(!p)return;player.x=Number(p.x)||0;player.y=Number(p.y)||0;player.z=Number(p.z)||0;parachuting=Boolean(p.parachuting);parachuteOpen=Boolean(p.parachuteOpen);vy=0;grounded=!parachuting;syncCamera();});
   socket.on("admin:weaponChanged",data=>{if(data?.weapon&&WEAPONS[data.weapon]){selectedWeapon=data.weapon;ammo=Number(data.ammo)||0;updateWeaponAppearance();}});
   socket.on("joined",data=>{
    if(!data || !data.you) return;
@@ -2082,7 +2110,7 @@ if(!window.THREE){
    player.x=Number(p.x)||0;
    player.y=Number(p.y)||0;
    player.z=Number(p.z)||0;
-   parachuting=Boolean(p.parachuting);parachuteOpen=Boolean(p.parachuteOpen);parachuteToastShown=false;vy=0;grounded=!parachuting;
+   parachuting=Boolean(p.parachuting);parachuteOpen=Boolean(p.parachuteOpen);parachuteToastShown=false;vy=0;grounded=!parachuting;playerFrozen=Boolean(p.frozen);
    yaw=Number(p.yaw)||0;
    health=p.health ?? 100;
    ammo=p.ammo ?? ammo;
@@ -2219,7 +2247,7 @@ if(!window.THREE){
   socket.on("respawned",p=>{
    if(!p) return;
    player.x=Number(p.x)||0; player.y=Number(p.y)||0; player.z=Number(p.z)||0;
-   parachuting=Boolean(p.parachuting);parachuteOpen=Boolean(p.parachuteOpen);parachuteToastShown=false;grounded=!parachuting;
+   parachuting=Boolean(p.parachuting);parachuteOpen=Boolean(p.parachuteOpen);parachuteToastShown=false;grounded=!parachuting;playerFrozen=Boolean(p.frozen); 
    health=p.health ?? 100; ammo=p.ammo ?? ammo; vy=0;
    deathCam=null;cameraMotionY=0;
    updateHealthBar(health); $("ammo").textContent=ammo;
@@ -2357,10 +2385,9 @@ if(!window.THREE){
   weaponGroup.rotation.z=reloadStartedAt?Math.sin(reloadProgress*Math.PI)*.16:sway*.8;
 
   // Animación de aura y energía para el jugador local y los avatares online.
-  const skinModels=[ownAvatar,...Array.from(remotePlayers.values(),entry=>entry.model)];
-  for(const model of skinModels){
-   const fx=model.userData.skinFx;
-   if(!fx)continue;
+  // Actualiza efectos sin crear un array nuevo en cada fotograma.
+  const animateSkinEffects=(model)=>{
+   const fx=model.userData.skinFx;if(!fx)return;
    const pulse=.78+Math.sin(now*.0032)*.22;
    fx.halo.rotation.y=now*.00055;
    fx.halo.scale.setScalar(.96+Math.sin(now*.0024)*.055);
@@ -2371,11 +2398,13 @@ if(!window.THREE){
    fx.cape.rotation.x=Math.PI+Math.sin(now*.0013)*.025;
    fx.capeStripe.rotation.z=fx.cape.rotation.z;
    if(fx.reactor.material)fx.reactor.material.emissiveIntensity=1.0+pulse*.7;
-  }
+  };
+  animateSkinEffects(ownAvatar);
 
   // Animación procedural de caminata para todos los avatares online.
   for(const entry of remotePlayers.values()){
    const model=entry.model,walk=model.userData.walkParts;
+   animateSkinEffects(model);
    if(!walk)continue;
    if(entry.deathAt){
     const fallen=Math.min(1,(now-entry.deathAt)/520);
@@ -2420,7 +2449,7 @@ if(!window.THREE){
    }
   }
 
-  if(started && !deathCam){
+  if(started && !deathCam && !playerFrozen){
    if(mouseHeld && document.pointerLockElement===renderer.domElement) shoot();
    const sprinting=!!(keys.ShiftLeft||keys.ShiftRight);
    const moving=!!(keys.KeyW||keys.ArrowUp||keys.KeyS||keys.ArrowDown||keys.KeyA||keys.ArrowLeft||keys.KeyD||keys.ArrowRight);
