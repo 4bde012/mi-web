@@ -1607,7 +1607,27 @@ if(!window.THREE){
   }
   const waistRing=new THREE.Mesh(new THREE.TorusGeometry(.48,.012,8,40),haloMat);
   waistRing.position.y=.82;waistRing.rotation.x=Math.PI/2;group.add(waistRing);
-  group.userData.skinFx={halo,orbit,waistRing,reactor};
+  // Capa tecnológica posterior con paneles geométricos y movimiento suave.
+  const capeShape=new THREE.Shape();
+  capeShape.moveTo(-.34,.28);capeShape.lineTo(.34,.28);capeShape.lineTo(.48,-.82);capeShape.lineTo(0,-1.12);capeShape.lineTo(-.48,-.82);capeShape.closePath();
+  const capeMat=new THREE.MeshStandardMaterial({color:skin.armor,metalness:.68,roughness:.3,emissive:skin.glow,emissiveIntensity:.12,side:THREE.DoubleSide});
+  const cape=new THREE.Mesh(new THREE.ShapeGeometry(capeShape),capeMat);
+  cape.position.set(0,1.12,-.34);cape.rotation.y=Math.PI;group.add(cape);
+  const capeStripe=new THREE.Mesh(new THREE.PlaneGeometry(.055,.88),crystal);
+  capeStripe.position.set(0,1.08,-.355);cape.rotation.y=Math.PI;group.add(capeStripe);
+  // Blindaje adicional en hombros, guanteletes y botas.
+  for(const side of [-1,1]){
+   const pauldron=makePart(group,.34,.16,.38,side*.52,1.55,-.015,armorEdge);
+   pauldron.rotation.z=side*-.12;
+   const spike=makePart(group,.10,.25,.13,side*.61,1.68,-.02,crystal);
+   spike.rotation.z=side*-.30;
+   makePart(group,.27,.075,.29,side*.50,.98,.12,carbon);
+   makePart(group,.25,.07,.08,side*.21,.12,.19,crystal);
+  }
+  // Emblema frontal en forma de diamante.
+  const emblem=new THREE.Mesh(new THREE.OctahedronGeometry(.095,0),gold);
+  emblem.position.set(0,1.62,.255);emblem.scale.set(1,.72,.35);group.add(emblem);
+  group.userData.skinFx={halo,orbit,waistRing,reactor,cape,capeStripe};
   const tag=makeNameTag(name,rank,skinId,sponsored);
   tag.position.y=2.92;group.add(tag);
   group.userData.walkParts={arms,legs,phase:0,blend:0,target:0,baseY:0};
@@ -2102,6 +2122,9 @@ if(!window.THREE){
    fx.orbit.rotation.y=now*.0008;
    fx.orbit.rotation.x=Math.sin(now*.0014)*.16;
    fx.waistRing.rotation.z=now*.0007;
+   fx.cape.rotation.z=Math.sin(now*.0018)*.045;
+   fx.cape.rotation.x=Math.PI+Math.sin(now*.0013)*.025;
+   fx.capeStripe.rotation.z=fx.cape.rotation.z;
    if(fx.reactor.material)fx.reactor.material.emissiveIntensity=1.0+pulse*.7;
   }
 
