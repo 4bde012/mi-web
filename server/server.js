@@ -207,6 +207,7 @@ function publicPlayer(p) {
     killStreak: p.killStreak || 0,
 
     alive: p.isCreator || p.alive,
+    frozen: Boolean(p.frozen),
     flyEnabled: Boolean(p.isCreator && p.flyEnabled)
   };
 }
@@ -322,6 +323,7 @@ function respawnPlayer(p) {
     parachuteOpen: false,
     health: MAX_HEALTH,
     alive: true,
+    frozen: false,
     yaw: 0,
     ammo: WEAPONS[p.weapon].ammo,
     ammoByWeapon: {
@@ -338,7 +340,7 @@ function respawnPlayer(p) {
   broadcastAdminPlayers();
 }
 
-function eliminate(target, attacker, adminAction = false) {
+function eliminate(target, attacker, adminAction = false, quiet = false) {
   if (!target || !target.alive || target.isCreator) {
     return false;
   }
@@ -377,9 +379,11 @@ function eliminate(target, attacker, adminAction = false) {
     adminAction
   });
 
-  broadcastRanking();
-  broadcastState();
-  broadcastAdminPlayers();
+  if (!quiet) {
+    broadcastRanking();
+    broadcastState();
+    broadcastAdminPlayers();
+  }
 
   setTimeout(() => {
     const current = players.get(target.id);
@@ -583,6 +587,7 @@ io.on("connection", socket => {
       rank: isCreator ? "CREADOR" : "JUGADOR",
       isCreator,
       flyEnabled: false,
+      frozen: false,
 
       ...pos,
       parachuting: !isCreator,
@@ -659,6 +664,40 @@ io.on("connection", socket => {
         ok ? "Jugador eliminado." : "No se pudo eliminar."
       );
     });
+  });
+
+  /* Acciones globales del creador: solo afectan a jugadores normales. */
+  socket.on("admin:killAll", () => {
+    const admin = getCreator(socket);
+    if (!admin) return;
+    let count = 0;
+    for (const target of players.values()) {
+      if (target.id !== admin.id && !target.isCreator && target.alive) {
+        if (eliminate(target, admin, true, true)) count++;
+      }
+    }
+    if (count) {
+      broadcastRanking();
+      broadcastState();
+      broadcastAdminPlayers();
+    }
+    logAdmin(admin, "ELIMINAR A TODOS", count + " jugadores");
+    adminResult(socket, true, count ? count + " jugadores eliminados." : "No había jugadores vivos que eliminar.");
+  });
+
+  socket.on("admin:healAll", () => {
+    const admin = getCreator(socket);
+    if (!admin) return;
+    let count = 0;
+    for (const target of players.values()) {
+      if (target.id !== admin.id && !target.isCreator && target.alive) {
+        target.health = MAX_HEALTH;
+        count++;
+      }
+    }
+    if (count) { broadcastState(); broadcastAdminPlayers(); }
+    logAdmin(admin, "CURAR A TODOS", count + " jugadores");
+    adminResult(socket, true, count + " jugadores curados.");
   });
 
   /* Curar jugador. */
@@ -947,6 +986,39 @@ io.on("connection", socket => {
     );
   });
 
+  /* Congelar o descongelar a un jugador. */
+  socket.on("admin:freeze", data => {
+    adminSafeTarget(socket, data, (admin, target) => {
+      if (typeof data?.enabled !== "boolean") return adminResult(socket, false, "Solicitud no válida.");
+      target.frozen = data.enabled;
+      target.lastMoveAt = Date.now();
+      io.to(target.id).emit("admin:freeze", { enabled: target.frozen });
+      io.to(target.id).emit("moveCorrection", publicPlayer(target));
+      broadcastState();
+      broadcastAdminPlayers();
+      logAdmin(admin, target.frozen ? "CONGELAR" : "DESCONGELAR", target.name);
+      adminResult(socket, true, target.name + (target.frozen ? " está congelado." : " puede moverse."));
+    });
+  });
+
+  /* Lanzar a un jugador a una caída con paracaídas. */
+  socket.on("admin:launch", data => {
+    adminSafeTarget(socket, data, (admin, target) => {
+      if (!target.alive) return adminResult(socket, false, "El jugador está eliminado.");
+      target.y = 26;
+      target.parachuting = true;
+      target.parachuteOpen = false;
+      target.frozen = false;
+      target.lastMoveAt = Date.now();
+      io.to(target.id).emit("admin:freeze", { enabled: false });
+      io.to(target.id).emit("admin:teleported", publicPlayer(target));
+      broadcastState();
+      broadcastAdminPlayers();
+      logAdmin(admin, "LANZAR AL AIRE", target.name);
+      adminResult(socket, true, target.name + " ha salido disparado hacia el cielo.");
+    });
+  });
+
   /* Teletransportar jugador. */
   socket.on("admin:teleport", data => {
     adminSafeTarget(socket, data, (admin, target) => {
@@ -1072,6 +1144,11 @@ io.on("connection", socket => {
     const p = players.get(socket.id);
 
     if (!p || !p.alive || !data) return;
+    if (p.frozen) {
+      socket.emit("moveCorrection", publicPlayer(p));
+      p.lastMoveAt = Date.now();
+      return;
+    }
 
     const x = Number(data.x);
     const y = Number(data.y);
@@ -1314,6 +1391,9 @@ for (let i = 0; i < 5; i++) {
 /* Actualización periódica. */
 setInterval(() => {
   broadcastState();
+}, 200);
+
+setInterval(() => {
   broadcastAdminPlayers();
 }, 1000);
 
