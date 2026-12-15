@@ -1154,6 +1154,7 @@ if(!window.THREE){
  const hand = new THREE.Mesh(new THREE.BoxGeometry(.16,.15,.18),handMat);
  hand.position.set(.43,-.42,-.58);weaponGroup.add(hand);
  const player = {x:0,y:0,z:55};
+ const localParachute=createParachute();localParachute.visible=false;camera.add(localParachute);localParachute.position.set(0,-.65,0);
 
  function updateRadar(){
   const canvas=$("radarCanvas");
@@ -1445,7 +1446,7 @@ if(!window.THREE){
   model.userData.walkParts.airborne=THREE.MathUtils.clamp(Math.abs(y-(model.userData.walkParts.baseY??y))*2.2,0,1);
   model.userData.walkParts.baseY=y;
   model.position.set(x,y,z);
-  if(model.userData.parachute)model.userData.parachute.visible=Boolean(p.parachuting);
+  if(model.userData.parachute)model.userData.parachute.visible=Boolean(p.parachuteOpen);
   entry.lastYaw=Number(p.yaw)||0;
   model.rotation.y=entry.lastYaw+Math.PI;
   if(p.alive===false){
@@ -1618,7 +1619,7 @@ if(!window.THREE){
    player.x=Number(p.x)||0;
    player.y=Number(p.y)||0;
    player.z=Number(p.z)||0;
-   parachuting=Boolean(p.parachuting);parachuteOpen=parachuting;parachuteToastShown=false;vy=0;grounded=!parachuting;
+   parachuting=Boolean(p.parachuting);parachuteOpen=Boolean(p.parachuteOpen);parachuteToastShown=false;vy=0;grounded=!parachuting;
    yaw=Number(p.yaw)||0;
    health=p.health ?? 100;
    ammo=p.ammo ?? ammo;
@@ -1758,7 +1759,7 @@ if(!window.THREE){
   socket.on("respawned",p=>{
    if(!p) return;
    player.x=Number(p.x)||0; player.y=Number(p.y)||0; player.z=Number(p.z)||0;
-   parachuting=Boolean(p.parachuting);parachuteOpen=parachuting;parachuteToastShown=false;grounded=!parachuting;
+   parachuting=Boolean(p.parachuting);parachuteOpen=Boolean(p.parachuteOpen);parachuteToastShown=false;grounded=!parachuting;
    health=p.health ?? 100; ammo=p.ammo ?? ammo; vy=0;
    deathCam=null;cameraMotionY=0;
    updateHealthBar(health); $("ammo").textContent=ammo;
@@ -2063,10 +2064,11 @@ if(!window.THREE){
    cameraMotionY=bob+jumpLift;
    syncCamera();
 
+   localParachute.visible=parachuting&&parachuteOpen;
    if(socket?.connected && now-lastMove > 100){
     lastMove = now;
     socket.emit("move",{
-     x:player.x,y:player.y,z:player.z,yaw
+     x:player.x,y:player.y,z:player.z,yaw,parachuteOpen
     });
    }
   }
