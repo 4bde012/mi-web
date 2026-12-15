@@ -1594,6 +1594,20 @@ if(!window.THREE){
    }
   }
 
+  // Aura legendaria y fragmentos de energía flotantes, exclusivos de cada colección.
+  const haloMat=new THREE.MeshStandardMaterial({color:skin.color,metalness:.72,roughness:.2,emissive:skin.glow,emissiveIntensity:.9,transparent:true,opacity:.82});
+  const halo=new THREE.Mesh(new THREE.TorusGeometry(.43,.018,10,48),haloMat);
+  halo.position.y=2.48;halo.rotation.x=.10;group.add(halo);
+  const orbit=new THREE.Group();orbit.position.set(0,1.52,0);group.add(orbit);
+  for(let i=0;i<3;i++){
+   const shard=new THREE.Mesh(new THREE.OctahedronGeometry(.075,1),haloMat);
+   const angle=i/3*Math.PI*2;
+   shard.position.set(Math.cos(angle)*.76,Math.sin(angle*2)*.16,Math.sin(angle)*.42);
+   shard.rotation.set(angle,.4,angle*.5);orbit.add(shard);
+  }
+  const waistRing=new THREE.Mesh(new THREE.TorusGeometry(.48,.012,8,40),haloMat);
+  waistRing.position.y=.82;waistRing.rotation.x=Math.PI/2;group.add(waistRing);
+  group.userData.skinFx={halo,orbit,waistRing,reactor};
   const tag=makeNameTag(name,rank,skinId,sponsored);
   tag.position.y=2.92;group.add(tag);
   group.userData.walkParts={arms,legs,phase:0,blend:0,target:0,baseY:0};
@@ -2076,6 +2090,20 @@ if(!window.THREE){
   weaponGroup.position.z=-weaponRecoil*.72;
   weaponGroup.rotation.x=weaponRecoil*.8+(reloadStartedAt?Math.sin(reloadProgress*Math.PI)*.22:0);
   weaponGroup.rotation.z=reloadStartedAt?Math.sin(reloadProgress*Math.PI)*.16:sway*.8;
+
+  // Animación de aura y energía para el jugador local y los avatares online.
+  const skinModels=[ownAvatar,...Array.from(remotePlayers.values(),entry=>entry.model)];
+  for(const model of skinModels){
+   const fx=model.userData.skinFx;
+   if(!fx)continue;
+   const pulse=.78+Math.sin(now*.0032)*.22;
+   fx.halo.rotation.y=now*.00055;
+   fx.halo.scale.setScalar(.96+Math.sin(now*.0024)*.055);
+   fx.orbit.rotation.y=now*.0008;
+   fx.orbit.rotation.x=Math.sin(now*.0014)*.16;
+   fx.waistRing.rotation.z=now*.0007;
+   if(fx.reactor.material)fx.reactor.material.emissiveIntensity=1.0+pulse*.7;
+  }
 
   // Animación procedural de caminata para todos los avatares online.
   for(const entry of remotePlayers.values()){
