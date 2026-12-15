@@ -631,6 +631,38 @@ io.on("connection", socket => {
     );
   });
 
+  /* Recoger objetos médicos: la vida y la distancia se validan en el servidor. */
+  socket.on("collectMedkit", data => {
+    const p = players.get(socket.id);
+    const id = String(data?.id || "");
+    const item = medkits.get(id);
+    if (!p || !p.alive || p.isCreator || !item) return;
+
+    const distance = Math.hypot(p.x - item.x, p.z - item.z);
+    if (distance > 4.2 || p.y > 4.5) return;
+
+    if (p.health >= MAX_HEALTH) {
+      socket.emit("medkitResult", { id, ok: false });
+      socket.emit("notice", "Tu vida ya está al máximo.");
+      return;
+    }
+
+    const amount = item.amount === 50 ? 50 : item.amount === 35 ? 35 : 20;
+    p.health = Math.min(MAX_HEALTH, p.health + amount);
+    medkits.delete(id);
+    socket.emit("medkitResult", { id, ok: true, health: p.health, amount });
+    io.emit("medkits", [...medkits.values()]);
+    broadcastState();
+
+    setTimeout(() => {
+      const pos = randomPosition();
+      const nextId = require("crypto").randomUUID();
+      const next = { id: nextId, x: pos.x, y: 0.8, z: pos.z, amount: [20, 35, 50][Math.floor(Math.random() * 3)] };
+      medkits.set(nextId, next);
+      io.emit("medkits", [...medkits.values()]);
+    }, 18000);
+  });
+
   socket.on("admin:getPlayers", () => {
     if (getCreator(socket)) {
       socket.emit("admin:players", adminPlayerList());
@@ -1375,17 +1407,12 @@ io.on("connection", socket => {
   });
 });
 
-/* Crear botiquines iniciales. */
-for (let i = 0; i < 5; i++) {
+/* Objetos médicos iniciales repartidos por la arena. */
+for (let i = 0; i < 15; i++) {
   const pos = randomPosition();
   const id = require("crypto").randomUUID();
-
-  medkits.set(id, {
-    id,
-    x: pos.x,
-    y: 0.8,
-    z: pos.z
-  });
+  const amount = [20, 35, 50][Math.floor(Math.random() * 3)];
+  medkits.set(id, { id, x: pos.x, y: 0.8, z: pos.z, amount });
 }
 
 /* Actualización periódica. */

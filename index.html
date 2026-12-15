@@ -995,6 +995,8 @@ if(!window.THREE){
  const solidRamps = [];
  const launchPads = [];
  const powerupItems = [];
+ const medkitItems = [];
+ const pendingMedkits = new Set();
  let speedBoostUntil = 0, jumpBoostUntil = 0, nextLaunchAt = 0;
 
  // Colisiones físicas de bloques y columnas: dimensiones y altura reales.
@@ -1319,7 +1321,7 @@ if(!window.THREE){
 
  // Cofres de suministros 3D con botín y reaparición.
  const supplyChests=[];
- const chestSpots=[[-48,-48],[48,-48],[-48,48],[48,48]];
+ const chestSpots=[[-48,-48],[48,-48],[-48,48],[48,48],[-96,-48],[96,-48],[-96,48],[96,48],[-48,-96],[48,-96],[-48,96],[48,96]];
  const chestBodyMat=new THREE.MeshStandardMaterial({color:0x24364c,metalness:.72,roughness:.28});
  const chestGoldMat=new THREE.MeshStandardMaterial({color:0xffc94f,metalness:.82,roughness:.2,emissive:0x9b5d08,emissiveIntensity:.55});
  const chestGlowMat=new THREE.MeshStandardMaterial({color:0x54efff,emissive:0x12cfff,emissiveIntensity:2.1,metalness:.35,roughness:.18});
@@ -1336,6 +1338,27 @@ if(!window.THREE){
   supplyChests.push({x,z,index,group,lid,ring,beacon,opened:false,availableAt:0});
  }
  chestSpots.forEach(([x,z],i)=>createSupplyChest(x,z,i));
+
+ // Botiquines visibles para todos: pequeño, energía y grande.
+ function renderMedkits(items){
+  for(const item of medkitItems) scene.remove(item.group);
+  medkitItems.length=0;
+  for(const data of (Array.isArray(items)?items:[])){
+   const group=new THREE.Group();
+   const amount=data.amount===50?50:data.amount===35?35:20;
+   const color=amount===50?0x48ff91:amount===35?0x45dfff:0xc8ff72;
+   const caseMat=new THREE.MeshStandardMaterial({color:0xe8f4f2,metalness:.18,roughness:.38,emissive:color,emissiveIntensity:.22});
+   const glowMat=new THREE.MeshBasicMaterial({color});
+   const body=new THREE.Mesh(new THREE.BoxGeometry(.9,.48,.62),caseMat);body.position.y=.48;group.add(body);
+   const crossV=new THREE.Mesh(new THREE.BoxGeometry(.16,.38,.08),glowMat);crossV.position.set(0,.49,.34);group.add(crossV);
+   const crossH=new THREE.Mesh(new THREE.BoxGeometry(.38,.14,.08),glowMat);crossH.position.set(0,.49,.34);group.add(crossH);
+   const ring=new THREE.Mesh(new THREE.TorusGeometry(.72,.045,8,24),glowMat);ring.rotation.x=Math.PI/2;ring.position.y=.12;group.add(ring);
+   const light=new THREE.PointLight(color,.9,4);light.position.y=1.1;group.add(light);
+   group.position.set(Number(data.x)||0,0,Number(data.z)||0);scene.add(group);
+   medkitItems.push({id:String(data.id),x:Number(data.x)||0,z:Number(data.z)||0,amount,group,light});
+  }
+ }
+
 
  // Límites de movimiento alineados con el nuevo perímetro de la arena.
  // Armas 3D de primera persona: siluetas y piezas distintas por categoría.
@@ -2146,6 +2169,17 @@ if(!window.THREE){
    updateWeaponAppearance();
    setToast("Creador verificado. Panel disponible con F2.");
   });
+    socket.on("medkits",items=>{
+   renderMedkits(items);
+   pendingMedkits.clear();
+  });
+  socket.on("medkitResult",result=>{
+   if(result?.id) pendingMedkits.delete(String(result.id));
+   if(result?.ok){
+    updateHealthBar(result.health);
+    setToast("💚 BOTIQUÍN: +"+result.amount+" VIDA");
+   }
+  });
     socket.on("state",data=>{
    const list=Array.isArray(data) ? data : data?.players;
    if(!Array.isArray(list)) return;
@@ -2562,6 +2596,17 @@ if(!window.THREE){
     }
    }
 
+   // Los objetos médicos se recogen con proximidad; el servidor valida la recogida.
+   for(const item of medkitItems){
+    item.group.rotation.y=now*.0007;
+    item.group.position.y=.08+Math.sin(now*.003+item.x)*.12;
+    item.light.intensity=.7+Math.sin(now*.005+item.z)*.25;
+    if(!pendingMedkits.has(item.id)&&health<100&&Math.hypot(player.x-item.x,player.z-item.z)<2.6&&player.y<4.5){
+     pendingMedkits.add(item.id);
+     socket?.emit("collectMedkit",{id:item.id});
+    }
+   }
+
    // Cofres: acercarse abre el contenedor y entrega una recompensa.
    for(const chest of supplyChests){
     const ready=now>=chest.availableAt;
@@ -2573,13 +2618,10 @@ if(!window.THREE){
      if(Math.hypot(player.x-chest.x,player.z-chest.z)<3.15&&player.y<4.2){
       chest.opened=true;chest.lid.rotation.x=-1.05;
       const loot=chest.index%4;
-      if(loot===0){
-       ammo=Math.min(WEAPONS[selectedWeapon].ammo,ammo+Math.ceil(WEAPONS[selectedWeapon].ammo*.65));
-       $("ammo").textContent=ammo;setToast("📦 COFRE: munición recargada");
-      }else if(loot===1){
-       health=Math.min(100,health+35);updateHealthBar(health);setToast("📦 COFRE: +35 de energía");
-      }else if(loot===2){speedBoostUntil=now+11000;setToast("📦 COFRE: TURBO activado");}
-      else{jumpBoostUntil=now+13000;setToast("📦 COFRE: salto mejorado");}
+      if(loot===0){speedBoostUntil=now+9000;setToast("📦 COFRE: TURBO activado");}
+      else if(loot===1){jumpBoostUntil=now+13000;setToast("📦 COFRE: salto mejorado");}
+      else if(loot===2){speedBoostUntil=now+11000;setToast("📦 COFRE: TURBO mejorado");}
+      else{jumpBoostUntil=now+16000;setToast("📦 COFRE: salto mejorado");}
       chest.availableAt=now+26000;
       const burst=new THREE.PointLight(0x55efff,4,9);burst.position.set(chest.x,1.6,chest.z);scene.add(burst);
       setTimeout(()=>scene.remove(burst),260);
