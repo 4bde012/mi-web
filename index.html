@@ -1532,6 +1532,68 @@ if(!window.THREE){
    legs.push({pivot,side});
   }
 
+  // Armadura legendaria: capas, reactor, placas y detalles exclusivos de cada skin.
+  const armorEdge=new THREE.MeshStandardMaterial({color:0xb8d7e5,metalness:.94,roughness:.19,emissive:skin.glow,emissiveIntensity:.16});
+  const carbon=new THREE.MeshStandardMaterial({color:0x050d18,metalness:.86,roughness:.28});
+  const crystal=new THREE.MeshStandardMaterial({color:skin.color,metalness:.28,roughness:.12,emissive:skin.glow,emissiveIntensity:1.25});
+  // Placas pectorales superpuestas y reactor central.
+  makePart(group,.27,.43,.075,-.205,1.18,.255,armorEdge);
+  makePart(group,.27,.43,.075,.205,1.18,.255,armorEdge);
+  makePart(group,.13,.34,.045,0,1.19,.31,carbon);
+  const reactor=new THREE.Mesh(new THREE.OctahedronGeometry(.115,1),crystal);
+  reactor.position.set(0,1.23,.365);reactor.scale.set(1,1.15,.48);group.add(reactor);
+  const reactorRing=new THREE.Mesh(new THREE.TorusGeometry(.145,.018,8,28),armorEdge);
+  reactorRing.position.set(0,1.23,.35);group.add(reactorRing);
+  // Hombreras facetadas con insignias luminosas.
+  for(const side of [-1,1]){
+   const shoulder=makeSphere(group,.24,side*.52,1.48,0,armorEdge,1.18,.72,1.05);
+   shoulder.rotation.z=side*-.16;
+   makePart(group,.12,.24,.30,side*.60,1.47,.035,crystal);
+   makePart(group,.075,.29,.22,side*.50,1.25,.02,carbon);
+   // Placa exterior del antebrazo.
+   makePart(group,.25,.09,.075,side*.51,.91,.205,armorEdge);
+  }
+  // Cinturón técnico y placas de rodilla.
+  makePart(group,.66,.13,.49,0,.70,.015,carbon);
+  makePart(group,.24,.11,.035,0,.70,.27,crystal);
+  for(const side of [-1,1]){
+   const knee=makePart(group,.29,.19,.075,side*.21,.40,.19,armorEdge);
+   knee.rotation.x=-.12;
+   makePart(group,.12,.045,.025,side*.21,.40,.235,crystal);
+  }
+  // Mochila compacta con dos módulos de energía visibles desde atrás.
+  makePart(group,.53,.48,.22,0,1.25,-.31,carbon);
+  makePart(group,.39,.34,.12,0,1.28,-.45,armorEdge);
+  for(const side of [-1,1]){
+   makePart(group,.12,.39,.16,side*.22,1.28,-.48,armor);
+   const pod=makeSphere(group,.085,side*.22,1.31,-.575,crystal,.72,1.55,.72);
+   pod.rotation.z=side*.12;
+  }
+  // Silueta especial: cada colección recibe un rasgo visual propio.
+  if(skinId==="cyber"){
+   for(const side of [-1,1]){
+    const fin=makePart(group,.09,.42,.13,side*.40,1.78,-.24,crystal);fin.rotation.z=side*-.24;
+   }
+  }else if(skinId==="shadow"){
+   for(const side of [-1,1]){
+    const fin=makePart(group,.13,.66,.12,side*.48,1.58,-.28,carbon);fin.rotation.z=side*-.30;
+    makePart(group,.045,.48,.06,side*.48,1.58,-.355,crystal);
+   }
+  }else if(skinId==="inferno"){
+   for(const side of [-1,1]){
+    const flame=makePart(group,.12,.52,.12,side*.42,1.72,-.25,crystal);flame.rotation.z=side*-.20;
+   }
+  }else if(skinId==="gold"||skinId==="creator"){
+   const crest=makePart(group,.12,.48,.10,0,1.79,-.25,gold);crest.rotation.z=.12;
+   for(const side of [-1,1]){
+    const wing=makePart(group,.10,.38,.11,side*.48,1.69,-.25,gold);wing.rotation.z=side*-.28;
+   }
+   if(skinId==="creator"){
+    const crown=new THREE.Mesh(new THREE.TorusGeometry(.24,.035,8,32),gold);
+    crown.position.set(0,2.35,0);crown.rotation.x=Math.PI/2;group.add(crown);
+   }
+  }
+
   const tag=makeNameTag(name,rank,skinId,sponsored);
   tag.position.y=2.92;group.add(tag);
   group.userData.walkParts={arms,legs,phase:0,blend:0,target:0,baseY:0};
