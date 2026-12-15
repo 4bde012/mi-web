@@ -642,6 +642,56 @@ input::placeholder{color:#8fa9bb;opacity:1}
  .weaponSlot{transition:none}
 }
 
+
+/* ADMIN COMMAND CENTER · visual responsive */
+#adminPanel{width:min(1240px,97vw);max-height:94vh;top:3vh;padding:clamp(14px,2.2vw,26px);background:radial-gradient(ellipse at 90% 0%,rgba(30,111,145,.2),transparent 38%),linear-gradient(145deg,rgba(8,20,37,.99),rgba(3,9,19,.995));border:1px solid rgba(255,211,91,.72);border-radius:20px;box-shadow:0 0 0 9999px rgba(0,3,10,.82),0 0 70px rgba(255,193,55,.17),inset 0 1px rgba(255,255,255,.07);scrollbar-width:thin;scrollbar-color:#4b7894 #071321}
+#adminPanel:before{content:"CREATOR CONTROL // LIVE SERVER";display:block;margin:-5px 0 13px;color:#71eaff;font:900 9px/1.4 ui-monospace,monospace;letter-spacing:2.2px}
+#adminPanel .adminHead{top:-26px;margin:0 -4px 14px;padding:13px 4px 16px;background:linear-gradient(180deg,#09182bf7 70%,transparent);border-bottom:1px solid #4ddff52b}
+#adminPanel .adminTitle{font-size:clamp(19px,2.4vw,27px);letter-spacing:1.7px;text-shadow:0 0 22px #ffc94b55}
+#adminPanel .adminSub{color:#8daabd;font-size:11px;letter-spacing:.25px}
+#adminPanel .adminGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0 17px}
+#adminPanel .adminStat{position:relative;overflow:hidden;min-height:83px;padding:15px;border:1px solid #3a6179;border-radius:12px;background:linear-gradient(145deg,#112b40,#091727 75%);box-shadow:inset 0 1px #ffffff0a,0 8px 20px #0002}
+#adminPanel .adminStat:after{content:"";position:absolute;right:-19px;bottom:-29px;width:72px;height:72px;border:1px solid #56e8ff30;border-radius:50%;box-shadow:0 0 0 9px #56e8ff08,0 0 0 19px #56e8ff05}
+#adminPanel .adminStat small{font-size:9px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#83a8bd}
+#adminPanel .adminStat strong{font-size:clamp(17px,2vw,23px);font-variant-numeric:tabular-nums;color:#f2fbff}
+#adminPanel .adminStat:nth-child(2) strong{color:#70f0bd}
+#adminPanel .adminStat:nth-child(3) strong,#adminPanel .adminStat:nth-child(4) strong{color:#74eaff}
+#adminPanel .adminActions{padding:11px;border:1px solid #2b4b61;border-radius:12px;background:#061321a8}
+#adminPanel .adminBtn{min-height:36px;border:1px solid #416b83;background:linear-gradient(180deg,#17344a,#0d2031);color:#e5f8ff;font-size:11px;font-weight:850;letter-spacing:.25px;transition:transform .15s,border-color .15s,filter .15s,box-shadow .15s}
+#adminPanel .adminBtn:hover{transform:translateY(-1px);border-color:#70eaff;filter:brightness(1.16);box-shadow:0 5px 16px #00cfff18}
+#adminPanel .adminBtn:focus-visible,#adminPanel input:focus-visible,#adminPanel select:focus-visible{outline:2px solid #75edff;outline-offset:2px}
+#adminPanel .adminBtn.gold{background:linear-gradient(135deg,#51401b,#28200f);border-color:#d8ad45;color:#ffe39a}
+#adminPanel .adminBtn.green{background:linear-gradient(135deg,#123d37,#0b2526);border-color:#42bd98;color:#8affd0}
+#adminPanel .adminBtn.danger{background:linear-gradient(135deg,#491d2a,#26121d);border-color:#c64c68;color:#ff9eae}
+#adminPanel .adminNotice{padding:12px 14px;border-color:#31536b;background:linear-gradient(100deg,#0c2032,#091522);color:#a9c5d5}
+#adminPanel .adminSectionTitle{display:flex;align-items:center;gap:9px;margin:20px 0 9px;font-size:11px;letter-spacing:1.5px}
+#adminPanel .adminSectionTitle:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#42dff755,transparent)}
+#adminPanel .adminToolbar{grid-template-columns:minmax(0,1fr) auto;padding:8px;border:1px solid #2c4d63;border-radius:12px;background:#061321a8}
+#adminPanel input,#adminPanel select{min-height:38px;border:1px solid #34566d;border-radius:8px;background:#071523;color:#e9faff}
+#adminPanel .adminToolbar input{margin:0}
+#adminPanel .adminStatus{padding:8px 11px;border-left:3px solid #57e6b2;border-radius:0 7px 7px 0;background:#0b2a292e;font-weight:800}
+#adminPanel .adminRosterHead{align-items:end;padding-top:14px;border-top:1px solid #31536a55}
+#adminPanel .adminRosterHead h2{font-size:14px;letter-spacing:1.1px}
+#adminPanel .adminRosterTools{gap:7px}
+#adminPanel .adminRosterTools input{width:min(290px,100%);margin:0;padding:9px 11px}
+#adminPanel .adminRosterTools select{padding:8px 10px}
+#adminPanel .adminRosterSummary{margin-top:10px;padding:9px 11px;border:1px solid #2b4c62;border-radius:8px;background:#071725;color:#9fc6d9;font-weight:750}
+#adminPanel .adminList{gap:9px;margin-top:10px}
+#adminPanel .adminPlayer{position:relative;grid-template-columns:minmax(0,1fr) minmax(210px,auto);gap:14px;padding:14px;border:1px solid #29475e;border-radius:12px;background:linear-gradient(110deg,#10243a,#081522 80%);box-shadow:inset 0 1px #ffffff08;transition:transform .15s,border-color .15s,background .15s}
+#adminPanel .adminPlayer:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 4px 4px 0;background:#42cde8;opacity:.5}
+#adminPanel .adminPlayer:hover{transform:translateY(-1px);border-color:#4b9db9;background:linear-gradient(110deg,#142f48,#0a1b2c)}
+#adminPanel .adminPlayer.selected{border-color:#ffd65a;background:linear-gradient(110deg,#302b1d,#0b1b2a);box-shadow:0 0 0 1px #ffd65a33,0 8px 22px #0003}
+#adminPanel .adminPlayer strong{font-size:14px;color:#f4fbff}
+#adminPanel .adminPlayer small{font-size:10px;line-height:1.5;color:#91aec1}
+#adminPanel .adminPlayerButtons{gap:6px;max-width:510px}
+#adminPanel .adminPlayerButtons .adminBtn{min-height:31px;padding:6px 9px;font-size:10px}
+#adminPanel .adminPlayerButtons select{min-height:31px;max-width:155px;padding:5px 7px;font-size:10px}
+#adminPanel .blueTick{box-shadow:0 0 12px #168bff88}
+#adminClose{min-width:100px}
+@media(max-width:760px){#adminPanel{top:2vh;max-height:96vh;width:98vw;border-radius:14px}#adminPanel .adminGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#adminPanel .adminPlayer{grid-template-columns:1fr}#adminPanel .adminPlayerButtons{justify-content:flex-start;max-width:none}#adminPanel .adminRosterTools{justify-content:stretch}#adminPanel .adminRosterTools input{width:100%;flex:1 1 100%}}
+@media(max-width:520px){#adminPanel{padding:12px}#adminPanel .adminHead{top:-12px}#adminPanel .adminActions{gap:6px}#adminPanel .adminActions .adminBtn{flex:1 1 42%;padding:8px 6px}#adminPanel .adminToolbar{grid-template-columns:1fr}#adminPanel .adminRosterHead{align-items:stretch}#adminPanel .adminRosterTools{display:grid;grid-template-columns:1fr 1fr}#adminPanel .adminRosterTools input{grid-column:1/-1}#adminPanel .adminRosterTools select{min-width:0;width:100%;font-size:10px}#adminPanel .adminPlayer{padding:12px 11px}#adminPanel .adminPlayerButtons .adminBtn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){#adminPanel *,#adminPanel *:before{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
