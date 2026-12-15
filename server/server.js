@@ -196,6 +196,7 @@ function publicPlayer(p) {
     z: p.z,
     yaw: p.yaw,
     parachuting: Boolean(p.parachuting),
+    parachuteOpen: Boolean(p.parachuteOpen),
 
     health: p.isCreator ? MAX_HEALTH : p.health,
     maxHealth: MAX_HEALTH,
@@ -318,6 +319,7 @@ function respawnPlayer(p) {
 
   Object.assign(p, pos, {
     parachuting: true,
+    parachuteOpen: false,
     health: MAX_HEALTH,
     alive: true,
     yaw: 0,
@@ -584,6 +586,7 @@ io.on("connection", socket => {
 
       ...pos,
       parachuting: !isCreator,
+      parachuteOpen: false,
 
       yaw: 0,
       health: MAX_HEALTH,
@@ -1111,6 +1114,7 @@ io.on("connection", socket => {
       ? Math.max(0, Math.min(30, y))
       : Math.max(0, Math.min(60, y));
     p.parachuting = !p.isCreator && p.y > 0.05;
+    p.parachuteOpen = !p.isCreator && Boolean(data.parachuteOpen) && p.y > 0.05;
 
     p.lastMoveAt = now;
   });
